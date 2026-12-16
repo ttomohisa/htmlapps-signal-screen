@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-11-14T01:02:43.5669101Z",
+  "generatedAtUtc": "2026-12-16T12:32:23.0585117Z",
   "source": {
     "path": "index.html",
-    "bytes": 92679,
-    "sha256": "da081a7ed152830102f3c7e6ab7d1e1e88f6532faddaa82d8da356f19f1a814a"
+    "bytes": 127792,
+    "sha256": "ce1ef5a3c8556bebab7e77641560f0f76076d0c759b31db97ea17ee7ac35a741"
   },
   "compressedPayload": {
     "format": "gzip",
-    "bytes": 26000,
-    "sha256": "01f97946a894e230e4aa5d6c3f78cd5cfcdd892bcf6e120055b74f105b3533eb",
+    "bytes": 34229,
+    "sha256": "bbbcc60ec0b66853eba465aca46d9598820241a238438533d4c6af6f9cc6acfd",
     "encoding": "base64"
   },
   "output": {
     "path": "index.self-extract.html",
-    "bytes": 40213,
-    "sha256": "f06b5bdf103c315c51ae1c9a6ed443a755151e05e60a475bd3147bb49c7852e7",
+    "bytes": 51186,
+    "sha256": "c8d7f8f67d7f88223eb6424073f3aad379f8258de08f74e7180bec51973244d9",
     "loaderEncoding": "ascii",
     "faviconInherited": true
   },

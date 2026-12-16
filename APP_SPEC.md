@@ -2,7 +2,7 @@
 
 ## 1. Product identity
 - **Name:** Signal Screen
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **Purpose:** Turn a phone or computer screen into a large, high-contrast visual signal.
 - **Primary users:** People who need a temporary sign for meetups, directions, events, travel, or emergencies.
 - **Release artifacts:** `dist/index.html`, `dist/index.self-extract.html`
@@ -13,21 +13,21 @@ A user can enter a short message or choose a preset, choose a signal color and o
 ## 3. Core user flow
 1. Open locally or on GitHub Pages.
 2. Choose Text & arrows or QR mode.
-3. In text mode, enter up to 60 characters or choose HERE / HELP / SOS / STOP / arrow presets. In QR mode, enter up to 300 UTF-8 bytes.
+3. In text mode, enter up to 60 UTF-16 code units, or tap a text preset or direction arrow to replace the draft. In QR mode, enter up to 300 UTF-8 bytes.
 4. In text mode, pick one of six high-contrast background colors.
 5. Optionally choose Slow, Beacon, or SOS flashing after the first-use safety confirmation. QR mode never flashes.
 6. Press **Show full screen**.
-7. Tap the stage to hide controls; exit when finished.
+7. Tap the stage to toggle controls. In text mode, step through saved signals by hand. Exit to return to the draft.
 
 ## 4. Functional requirements
 - Live preview.
 - Local QR generation for URLs and short UTF-8 text with a 4-module quiet zone.
 - QR mode uses fixed black modules on white and disables flashing for scan reliability.
 - Auto-fit message size in preview and stage using a stable content box; short (up to 12 characters) single-line messages are fitted on one line when readable, and otherwise wrap; explicit multiline input is preserved.
-- Presets for short messages and four directions.
-- Save up to three custom text/color signals in LocalStorage; selecting one restores its message and background without modifying the active flash mode. Removal requires confirmation.
-- QR Paste is activated only by the user, reads the Clipboard API when available, and falls back to manual paste guidance when unavailable or denied.
-- Mobile editor shows a compact preview, puts presets before freeform text entry, and exposes a preview Reset control.
+- One tap on a direction arrow replaces the entire draft with that arrow. Text presets also replace it. Quick controls do not interrupt an ongoing text composition.
+- Save up to three custom text/color signals in LocalStorage; selecting one restores its message and background without modifying the active flash mode. Removal requires confirmation. While showing a text sign, previous and next traverse saved signals in order with wraparound. A single saved entry needs only Show saved signal. Switches use steady mode and do not change editor text, color or flash settings. No saved selector in QR mode.
+- QR Paste is activated only by the user, reads the Clipboard API when available, and falls back to manual paste guidance when unavailable or denied. Keep QR on this device is on by default as before; disabling it removes the stored QR but keeps the current content in memory only. Reload or page exit clears temporary content. Clear QR only removes the QR without affecting the text, saved signals, mode, or preferences.
+- Mobile editor shows a taller preview on normal-height phones and a smaller one in short windows, puts text entry before the adjacent arrow and preset controls, and places Reset next to the mode switch, outside the sign.
 - Mobile action bar reacts to visual viewport occlusion by the on-screen keyboard.
 - Full-stage API/Wake Lock notifications are visible on the stage, and auto-dismiss.
 - Automatic white/black foreground contrast.
@@ -36,7 +36,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - First non-steady selection requires an in-app safety confirmation.
 - Fullscreen API is progressive enhancement.
 - Screen Wake Lock is progressive enhancement. Manual Off persists for the current display session, including tab visibility changes; obsolete acquisitions are released.
-- Settings, QR content, current text, and saved signals persist in LocalStorage.
+- Settings, current text, saved signals, and QR content with saving enabled persist where LocalStorage is available. A storage update failure must not be presented as a successful erasure. The initial message follows the browser language; changing the interface language preserves user input.
 - Japanese/English switch without reload; the header shows EN in Japanese and JA in English, with localized target-language and Help accessible names/titles.
 - Core functionality works from `file://`.
 
@@ -61,15 +61,16 @@ A user can enter a short message or choose a preset, choose a signal color and o
 ## 8. UX
 - Mobile-first from 320px.
 - Mobile primary action is safe-area-aware and fixed at the bottom.
-- Desktop shows preview/settings and usage tips side by side.
+- Desktop places the preview and Show button beside the controls, with usage tips below. The initial Show button fits in short desktop windows.
+- The header has a separate Help button and no version label. The last Help section uses config and build metadata for the version and UTC time, and includes both MIT notices offline. The desktop footer lists version, MIT License, and the repository. Phones hide the footer and local-processing badge.
 - Visible focus and keyboard access; display controls isolate keyboard focus from the editor and return focus to Show on exit.
 - Escape dismisses only the topmost confirmation before closing the display.
-- Reset discloses QR and saved-signal deletion, keeps the language, and restores a localized default message.
+- Reset discloses QR and saved-signal deletion, keeps the language and QR storage preference, and restores a localized default message.
 - Native modal dialogs lock both page scroll roots; only their bodies scroll. Reset and flashing confirmations reserve nonshrinking header/footer space in short windows.
 - Dialog dismissal restores the current visible opener without scrolling or activating it. If resizing hides Reset, fall back to a visible enabled Show control, then an available header control; delayed close events never steal newer valid focus or a newer modal.
 - The local-processing badge keeps its shield/check artwork; the app logo is unchanged. Its English label is “Fully local processing”, matching 完全ローカル処理.
 - No dark-mode switch.
-- Full-stage controls auto-hide after a short delay, unless focused or protected by an open dialog.
+- Full-stage controls auto-hide after a short delay, unless focused or protected by an open dialog. Hidden buttons cannot intercept taps. Keyboard focus reveals controls even after hiding.
 - Session-only Pin controls defaults off, exposes aria-pressed, and prevents both auto-hide and background-tap hiding until unpinned or closed.
 
 ## 9. Browser target
@@ -77,7 +78,7 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 
 ## 10. Release integrity
 - The GitHub Pages build is generated from the current source; checked-in distribution snapshots may lag behind a pull request.
-- The PR CI validates release packaging through `scripts/package-release.ps1` before merging. The post-merge release workflow publishes versioned HTML downloads, a ZIP, SHA-256 hashes, screenshots, and the first-party and third-party license notices after validation succeeds.
+- The PR CI validates release packaging through `scripts/package-release.ps1` before merging. The post-merge release workflow skips already published versions. A new release must use an unused tag or a tag that resolves to its exact main commit. For a new version it publishes versioned HTML downloads, a ZIP, SHA-256 hashes, screenshots, and the first-party and third-party license notices after validation succeeds.
 - README and the release must identify the same version and limitations.
 
 ## 11. Acceptance criteria
@@ -88,9 +89,10 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 - `connect-src 'none'` exists.
 - 320px layout has no horizontal overflow.
 - Short signals (e.g. ここです / HERE) stay on one line when readable at the available width; long messages and explicit newlines wrap.
-- Mobile Reset is reachable regardless of whether text or QR mode is active.
+- Mobile Reset is reachable in both modes and never obscures the QR quiet zone.
+- With reduced motion on, explicit line breaks still fit the preview and display without a font-size transition.
 - Saved signal create/apply/remove survives reload; storage is local; saved-signal removal and full Reset require confirmation.
-- Paste is a user-initiated clipboard read; denied or unsupported access never clears the existing QR input.
+- Paste is a user-initiated clipboard read; denied or unsupported access never clears the existing QR input. A late result must not overwrite a newer paste, edit, display session, mode change, QR clear, storage-preference change, or reset. Unrelated saves from stale copies of this version never restore older persisted QR content. QR storage is separate from editor storage; existing QR content is migrated when the app opens.
 - Warnings are visible while the full-screen stage is active.
 - Flashes never activate when reduced-motion is active.
 - At 393×252, Help outside-wheel input does not move the page; Reset and flashing confirmation Close/Cancel/action buttons remain reachable, with internal text scrolling.

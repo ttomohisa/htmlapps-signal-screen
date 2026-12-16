@@ -113,6 +113,10 @@ function createApp(filename, options = {}) {
   parseHtml(html, document.documentElement);
   document.body = document.querySelector('body'); document.head = document.querySelector('head'); document.activeElement = document.body;
   const appConfig = new Element('script'); appConfig.id = 'app-config'; appConfig.textContent = fs.readFileSync(path.join(__dirname, '..', 'app.config.json'), 'utf8'); document.body.append(appConfig);
+  const manifest = new Element('script'); manifest.id = 'build-manifest';
+  const json = html.match(/<script id="build-manifest"[^>]*>([^<]*)<\/script>/)[1];
+  manifest.textContent = json.trim().startsWith('{') ? json : JSON.stringify({generatedAtUtc:'2026-01-02T03:04:05Z'});
+  document.body.append(manifest);
   const window = new Target(); window.matchMedia = () => ({ matches: false }); window.scrollTo = () => {}; window.scrollY = 0;
   const setTimeout = fn => { timers.set(++timerId, fn); return timerId; }, clearTimeout = id => timers.delete(id);
   const globals = { console, Blob, TextDecoder, TextEncoder, Uint8Array, HTMLElement: Element, document, window, navigator: { language: options.language || 'en', ...options.navigator }, localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) }, crypto: require('node:crypto').webcrypto,

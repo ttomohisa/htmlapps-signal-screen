@@ -52,8 +52,15 @@ $manifest = [ordered]@{
 $bundle = [ordered]@{ schemaVersion = 1; dependencies = [ordered]@{} }
 $template = Read-Utf8 $TemplatePath
 $qrLibrary = Read-Utf8 $QrLibraryPath
+$appLicense = (Read-Utf8 (Join-Path $Root "LICENSE")).Trim()
+$notices = Read-Utf8 (Join-Path $Root "THIRD_PARTY_NOTICES.md")
+$qrOffset = $notices.IndexOf("Copyright (c) 2009 Kazuhiko Arase", [StringComparison]::Ordinal)
+if ($qrOffset -lt 0) { throw "The QRCode for JavaScript license is missing." }
+$qrLicense = $notices.Substring($qrOffset).Trim()
 $bundleJson = ConvertTo-SafeJson $bundle 10
 $replacements = [ordered]@{
+  "__APP_LICENSE_TEXT__" = [System.Net.WebUtility]::HtmlEncode($appLicense)
+  "__QR_LICENSE_TEXT__" = [System.Net.WebUtility]::HtmlEncode($qrLicense)
   "__QR_CODE_JS__" = $qrLibrary
   "__APP_CONFIG_JSON__" = ConvertTo-SafeJson $appConfig 20
   "__BUILD_MANIFEST_JSON__" = ConvertTo-SafeJson $manifest 20

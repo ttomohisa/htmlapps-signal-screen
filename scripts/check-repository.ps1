@@ -22,6 +22,7 @@ if ($changelog -notmatch $expectedHeading) { throw "CHANGELOG.md must contain re
 $builderBytes = [System.IO.File]::ReadAllBytes((Join-Path $Root "scripts\build-self-extract.ps1"))
 foreach ($byte in $builderBytes) { if ($byte -gt 0x7f) { throw "scripts\build-self-extract.ps1 must contain ASCII text only so Windows PowerShell 5.1 cannot corrupt loader text." } }
 
+& (Join-Path $Root "scripts/check-release-target.test.ps1")
 & (Join-Path $Root "build-standalone.ps1")
 $html = Get-Content -Raw -Encoding UTF8 (Join-Path $Root "dist\index.html")
 $requiredContent = @("Signal Screen","connect-src 'none'","stage-surface","flashConfirmDialog","prefers-reduced-motion","localStorage","SignalQRCode","qrModeButton","stageQr")

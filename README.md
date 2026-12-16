@@ -14,7 +14,9 @@ A privacy-focused single-HTML app that turns a phone or computer display into a 
 
 GitHub Pages delivers the initial HTML. After it loads, text display, QR generation, and settings persistence are processed locally on the device. The app does not upload your message or QR content.
 
-The checked-in [desktop screenshot](assets/screenshot-en.png) and [mobile screenshot](assets/screenshot-mobile.png) show v1.0.4. The v1.1.0 layout differs; the release package will include current screenshots.
+The [desktop](assets/screenshot-en.png) and [mobile](assets/screenshot-mobile.png) screenshots show a build of this source tree. The published release may look different.
+
+Open **?** and expand **About this app** at the end of Help to check the version, UTC build time, and licenses.
 
 ## Features
 
@@ -35,19 +37,20 @@ The checked-in [desktop screenshot](assets/screenshot-en.png) and [mobile screen
 - Fullscreen API support
 - Screen Wake Lock on supported browsers
 - Japanese and English in the same HTML
-- LocalStorage persistence for messages, QR content, colors, saved signals, and settings
-- Responsive desktop and smartphone layouts with a compact mobile preview, preset-first entry, mobile Reset, and on-screen keyboard positioning
+- Local browser storage for text, colors and saved signals, with optional QR storage
+- Responsive desktop and smartphone layouts with the message field above the arrow and preset controls, mobile Reset, and on-screen keyboard positioning
 - Full-stage feedback for unsupported Fullscreen or Wake Lock operations
 - Readable and gzip self-extracting single-HTML release variants
 
 ## Display controls and reset
 
+- If you saved signals, use the top arrows during a text display to switch between them. The next/previous buttons wrap around. Switching uses a steady display and leaves the editor unchanged.
 - Pin controls keeps display controls visible, including after background taps. Unpin resumes auto-hide while respecting keyboard focus and open dialogs. Pinning resets when the display closes.
 - Keep awake is requested when each display session opens. Turning it off stays off when you return to the tab; turn it back on explicitly to retry. A browser-released lock can be reacquired on return while keep-awake is still requested.
 
 - Tab and Shift+Tab stay within display controls; focused controls remain visible. Closing the display returns focus to Show full screen.
 - Escape dismisses an open confirmation first; a subsequent Escape closes the display.
-- Reset asks before restoring the localized HERE message, black background, steady display, and Text & arrows mode. It clears QR content, saved signals, and the flashing acknowledgement but keeps the selected language. Cancel changes nothing.
+- Reset asks before restoring the localized HERE message, black background, steady display, and Text & arrows mode. It clears QR content, saved signals, and the flashing acknowledgement but keeps the selected language and QR storage preference. Cancel changes nothing.
 
 ## Quick start
 
@@ -59,7 +62,7 @@ Just [open the demo](https://ttomohisa.github.io/htmlapps-signal-screen/). No in
 
 ### Use the downloaded HTML
 
-Download the versioned HTML file from [GitHub Releases](https://github.com/ttomohisa/htmlapps-signal-screen/releases/latest) and open it in a current Chromium-based browser, Firefox, or Safari. For v1.1.0 the release file is named `htmlapps-signal-screen-v1.1.0.html`.
+Download the versioned HTML file from [GitHub Releases](https://github.com/ttomohisa/htmlapps-signal-screen/releases/latest) and open it in a current Chromium-based browser, Firefox, or Safari. The readable file is named `htmlapps-signal-screen-v<version>.html`.
 
 The checked-in `dist/` and root `signal-screen.html` are build snapshots and may lag behind the source on a new PR. For the current release, use the versioned Release download or run `build-standalone.ps1` yourself.
 
@@ -76,13 +79,13 @@ The self-extracting variant requires `DecompressionStream`. Its loader is intent
 ### Show text or arrows
 
 1. Select **Text & arrows**.
-2. Enter a message or choose a HERE, SOS, or direction preset.
+2. Type your message, or tap a text preset or arrow to replace it. An arrow button shows just that arrow.
 3. Choose a background when needed.
 4. Enable Slow, Beacon, or SOS flashing only when the situation calls for it.
 5. Press **Show full screen**.
 6. Tap the stage to hide or reveal the controls.
 
-Tap Save current signal to save up to three favorite messages and their background colors. Restoring one does not change the flash mode. Removal and full Reset require confirmation. A mobile Reset button is also available at the top-right of the preview.
+Tap Save current signal to save up to three favorite messages and their background colors. Restoring one does not change the flash mode. Removal and full Reset require confirmation. On phones, Reset is next to the QR mode button, outside the sign.
 
 Text is automatically resized to fit the stage. Messages of up to 12 characters without explicit line breaks prefer a single line, but wrap if one-line text would become too small. Short messages and arrows can become even larger when a phone is rotated to landscape.
 
@@ -93,7 +96,9 @@ Text is automatically resized to fit the stage. Messages of up to 12 characters 
 3. The QR preview updates immediately.
 4. Press **Show full screen** to maximize the QR code for scanning.
 
-Clipboard text is read only when Paste is pressed. If access is denied or unavailable, long-press the input field to paste manually.
+The app reads the clipboard only when you press Paste. If access is unavailable, paste directly into the field. Editing the QR content or showing the sign while permission is pending cancels that paste.
+
+Turn off **Keep QR on this device** to remove the stored copy and keep the current QR until you leave or reload. Use **Clear QR only** to empty this field and remove its saved copy without deleting other signals. Neither action clears the device clipboard.
 
 QR generation happens entirely on the device. QR mode keeps a fixed black-on-white design and disables flashing to prioritize scanning reliability. The current input limit is 300 UTF-8 bytes.
 
@@ -109,7 +114,7 @@ Signal Screen does not provide a high-frequency strobe. If `prefers-reduced-moti
 
 ## Release and GitHub Pages
 
-On a push to `main`, the release workflow validates the code and creates a versioned GitHub Release when that version is not already published. The tag and release are never created while this PR is open. Release assets include normal/self-extract HTML, a ZIP, checksums, current screenshots, and the applicable license notices.
+On a push to `main`, the release workflow validates the code and creates a versioned GitHub Release when that version is not already published. A PR build does not create a tag or release. A pre-existing tag is permitted only if it points to the same commit. Release assets include normal/self-extract HTML, a ZIP, checksums, current screenshots, and the applicable license notices.
 
 ## Publish with GitHub Pages
 
@@ -134,6 +139,7 @@ If GitHub Pages has not been enabled yet, the workflow still builds the HTML but
 ├─ scripts/
 │  ├─ release-screenshots.browser.cjs  # Capture release screenshots
 │  ├─ package-release.ps1              # Versioned ZIP, license, and checksums
+│  ├─ check-release-target.ps1         # Validate any existing release tag target
 │  ├─ build-self-extract.ps1           # Self-extracting variant builder
 │  ├─ verify-standalone.ps1            # Readable HTML verification
 │  ├─ verify-self-extract.ps1          # Self-extract verification
@@ -180,7 +186,9 @@ Signal Screen is local-first.
 - No server API
 - Runtime CSP includes `connect-src 'none'`
 
-The GitHub Pages version needs an initial request to download the HTML, but Signal Screen does not transmit user-entered content during runtime. Clipboard access is requested only after pressing Paste. Browser storage may be deleted by the user or by browser storage-clearing policies.
+Opening the hosted app downloads the HTML from GitHub Pages. The GitHub link in the desktop footer opens the repository. Signal Screen does not upload your message or QR content.
+
+Persistence depends on your browser settings and how you open the file. On a shared device, turn off **Keep QR on this device** before entering a QR. Reset removes all Signal Screen content on this browser, but it does not clear the clipboard or temporary content in another open tab.
 
 ## Safety and limitations
 

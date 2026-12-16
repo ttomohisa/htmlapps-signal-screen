@@ -1,4 +1,4 @@
-# Signal Screen v1.1.0 — release checks
+# Signal Screen release checks
 
 This checklist distinguishes automatic validation from checks that require a physical phone or a separately installed browser. Do not treat a green CI result as proof of real-device behavior.
 
@@ -8,7 +8,7 @@ This checklist distinguishes automatic validation from checks that require a phy
 - [ ] Every behavior regression passes for source, readable, self-extracting, and root HTML.
 - [ ] Byte parity, favicon, ASCII-only loader, CSP `connect-src 'none'`, and offline asset checks pass.
 - [ ] Chromium checks pass for Japanese and English at desktop, 768px, 760px, 393px short landscape, and 320px.
-- [ ] QR paste, save/restore/delete/reset, keyboard-offset CSS, dialogs, reduced-motion, no horizontal overflow, and no external requests pass.
+- [ ] One-tap arrow presets and portrait preview sizing, saved-stage switching, temporary QR and QR-only deletion, keyboard positioning and focus, reduced motion, no horizontal overflow, and no external requests pass.
 - [ ] Fresh Japanese/English desktop and Japanese mobile screenshots are generated from the built HTML without external runtime requests.
 - [ ] The release packaging script produces a ZIP containing both standalone files and license notices, with SHA-256 hashes.
 - [ ] The PR preview is published and returns HTTP 200.
@@ -28,9 +28,12 @@ This checklist distinguishes automatic validation from checks that require a phy
 ## After the owner merges
 
 - [ ] `main` build and GitHub Pages deployment pass.
-- [ ] The release workflow creates **v1.1.0** only after the main-branch checks pass; it does not overwrite an existing release.
+- [ ] Check the version in `app.config.json`. The release workflow skips an already published version. An existing tag without a release may be used only if it resolves to the merged commit. For a new version, verify the tag target and that the release was created after validation.
+
+### Only for a new release
+
 - [ ] The GitHub Release contains normal and self-extracting HTML, ZIP, `SHA256SUMS.txt`, and three fresh screenshots, LICENSE, and THIRD_PARTY_NOTICES.md.
-- [ ] Check the downloaded file names, SHA-256 hashes, offline opening, version badge, and release notes.
+- [ ] Check the downloaded file names, SHA-256 hashes, offline opening, version and UTC build time in Help, and release notes.
 - [ ] Confirm the README's versioned Release link points to current downloads. Note: checked-in `dist/`, root HTML, and repository screenshot files can be older build snapshots; release assets are the versioned distribution.
 
 The assistant must not merge the PR. Cross-browser/physical-device items remain unchecked until they have actually been tested.

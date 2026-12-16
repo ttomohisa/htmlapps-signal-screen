@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.1.1
+
+- Put the message field first and keep one-tap arrows and text presets together. Keep the phone preview tall in portrait, with a compact layout on short screens.
+- Step through saved signals in full screen, without changing the editor or carrying over flashing.
+- Use a QR without saving it, or clear only the QR while keeping saved signals and other settings.
+- Stop release publication when an unreleased tag points at a different commit.
+
+- Put the desktop preview and Show button beside the controls. Keep mobile Reset outside the sign and show the initial message above the fixed button in short windows.
+- Move version, UTC build time and license notices into Help. Add a desktop footer and localize the first message, control names and tips.
+- Fix reduced-motion text fitting, invisible controls intercepting taps, and late fullscreen or clipboard responses undoing newer actions.
+- Keep unconfirmed stored flash settings off. Hide the flash warning when the display is steady.
+
 ## 1.1.0
 
 - Remove redundant hero title and inline hints; shorten the bilingual introduction.
