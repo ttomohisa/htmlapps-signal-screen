@@ -14,7 +14,9 @@ A privacy-focused single-HTML app that turns a phone or computer display into a 
 
 GitHub Pages delivers the initial HTML. After it loads, text display, QR generation, and settings persistence are processed locally on the device. The app does not upload your message or QR content.
 
-The checked-in [desktop screenshot](assets/screenshot-en.png) and [mobile screenshot](assets/screenshot-mobile.png) show v1.0.4. The v1.1.0 layout differs; the release package will include current screenshots.
+The [desktop](assets/screenshot-en.png) and [mobile](assets/screenshot-mobile.png) screenshots show a build of this source tree. The published release may look different.
+
+Open **?** and expand **About this app** at the end of Help to check the version, UTC build time, and licenses.
 
 ## Features
 
@@ -82,7 +84,7 @@ The self-extracting variant requires `DecompressionStream`. Its loader is intent
 5. Press **Show full screen**.
 6. Tap the stage to hide or reveal the controls.
 
-Tap Save current signal to save up to three favorite messages and their background colors. Restoring one does not change the flash mode. Removal and full Reset require confirmation. A mobile Reset button is also available at the top-right of the preview.
+Tap Save current signal to save up to three favorite messages and their background colors. Restoring one does not change the flash mode. Removal and full Reset require confirmation. On phones, Reset is next to the QR mode button, outside the sign.
 
 Text is automatically resized to fit the stage. Messages of up to 12 characters without explicit line breaks prefer a single line, but wrap if one-line text would become too small. Short messages and arrows can become even larger when a phone is rotated to landscape.
 
@@ -93,7 +95,7 @@ Text is automatically resized to fit the stage. Messages of up to 12 characters 
 3. The QR preview updates immediately.
 4. Press **Show full screen** to maximize the QR code for scanning.
 
-Clipboard text is read only when Paste is pressed. If access is denied or unavailable, long-press the input field to paste manually.
+The app reads the clipboard only when you press Paste. If access is unavailable, paste directly into the field. Editing the QR content or showing the sign while permission is pending cancels that paste.
 
 QR generation happens entirely on the device. QR mode keeps a fixed black-on-white design and disables flashing to prioritize scanning reliability. The current input limit is 300 UTF-8 bytes.
 
@@ -180,7 +182,9 @@ Signal Screen is local-first.
 - No server API
 - Runtime CSP includes `connect-src 'none'`
 
-The GitHub Pages version needs an initial request to download the HTML, but Signal Screen does not transmit user-entered content during runtime. Clipboard access is requested only after pressing Paste. Browser storage may be deleted by the user or by browser storage-clearing policies.
+Opening the hosted app downloads the HTML from GitHub Pages. The GitHub link in the desktop footer opens the repository. Signal Screen does not upload your message or QR content.
+
+Persistence depends on browser settings and how you open the file. On a shared device, use Reset when you finish.
 
 ## Safety and limitations
 

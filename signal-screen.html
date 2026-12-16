@@ -12,8 +12,8 @@
     :root{
       color-scheme:light;
       --bg:#f5f5f2;--surface:#fff;--surface-muted:#eeeeea;--text:#20211f;--muted:#686b65;
-      --line:#d8dad4;--line-strong:#bfc2ba;--accent:#166552;--accent-hover:#0f5141;--accent-soft:#e3f1ec;
-      --danger:#ad2e28;--warning:#8a5a00;--shadow:0 8px 28px rgba(24,28,24,.08);--radius:16px;
+      --line:#d8dad4;--line-strong:#bfc2ba;--accent:#16624f;--accent-hover:#0f5141;--accent-soft:#e3f1ec;
+      --danger:#ad2e28;--warning:#8a5a00;--shadow:0 8px 28px rgba(24,28,24,.08);
       --safe-bottom:max(14px,env(safe-area-inset-bottom));--safe-top:max(10px,env(safe-area-inset-top));
     }
     *{box-sizing:border-box}
@@ -21,66 +21,122 @@
     body{font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
     button,input,textarea,select{font:inherit;color:inherit}
     button{cursor:pointer}
-    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid rgba(57,126,187,.38);outline-offset:2px}
+    button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #397ebb;outline-offset:2px}
     .app-header{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(216,218,212,.88);background:rgba(245,245,242,.94);backdrop-filter:blur(16px)}
     .header-inner{width:min(1120px,100%);min-height:64px;margin:auto;padding:9px clamp(14px,2.7vw,28px);display:flex;align-items:center;gap:12px}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
-    .brand-mark{width:38px;height:38px;border-radius:25%;background:transparent;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(22,101,82,.18)}
-    .brand-mark svg{width:100%;height:100%}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.15;white-space:nowrap}
-    .version{display:inline-flex;align-items:center;margin-left:7px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;background:var(--surface-muted);color:var(--muted);font-size:11px;font-weight:650;vertical-align:2px}
+    .brand-mark{width:38px;height:38px;flex:none;display:grid;place-items:center}
+    .brand-mark svg{width:100%;height:100%}.brand-copy{min-width:0}.brand-name{margin:0;font-size:17px;line-height:1.25;font-weight:650;white-space:nowrap}
     .brand-meta{margin:3px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
-    .plain-button{border:0;background:transparent;padding:5px 2px;color:var(--muted);font-size:12px;font-weight:750}
-    .plain-button:hover{color:var(--text)}.icon-button{width:36px;height:36px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;border-radius:9px}
-.dialog-close{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
-.dialog-close svg{width:18px;height:18px}
-    .icon-button:hover{background:var(--surface-muted);color:var(--text)}.icon-button svg{width:20px;height:20px}
-    main{width:min(1120px,100%);margin:auto;padding:24px clamp(14px,2.7vw,28px) 72px}
-    .intro{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
-    .intro h1{margin:0;font-size:clamp(25px,3vw,34px);letter-spacing:-.035em;line-height:1.22}.intro p{margin:6px 0 0;color:var(--muted);font-size:13px}
-    .local-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;margin-top:3px;padding:7px 0;border:0;border-radius:0;background:transparent;color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}
+    .header-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+    .plain-button,.icon-button,.dialog-close{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+    .plain-button{font-size:13px;font-weight:700}
+    .plain-button:hover,.icon-button:hover,.dialog-close:hover{color:var(--text);background:var(--surface-muted)}
+    .icon-button svg{width:20px;height:20px}.dialog-close svg{width:18px;height:18px}
+    main{width:min(1120px,100%);margin:auto;padding:16px clamp(14px,2.7vw,28px) 28px}
+    .intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+    .intro p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+    .local-badge{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;color:var(--accent);font-size:12px;font-weight:500;white-space:nowrap}
     .local-badge svg{width:15px;height:15px}
-    .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:16px;align-items:start}
-    .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:0 2px 9px rgba(25,28,24,.04);overflow:hidden}
-    .panel-body{padding:18px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-title h2{margin:0;font-size:17px}.small-note{color:var(--muted);font-size:11px}
-    .preview-shell{margin:0 14px;padding:12px;border:1px solid #e1e2dd;border-radius:14px;background:#e9e9e4}
-    .preview{position:relative;display:grid;place-items:center;min-height:345px;overflow:hidden;border-radius:14px;background:#111;color:#fff;isolation:isolate}
-    .preview-message{position:absolute;min-width:0;padding:0;text-align:center;font-weight:900;line-height:.98;letter-spacing:-.035em;overflow-wrap:anywhere;font-size:clamp(40px,8vw,88px);white-space:pre-wrap}
+    .editor{
+      display:grid;grid-template-columns:minmax(0,1.16fr) minmax(320px,1fr);
+      grid-template-areas:"sign mode" "sign fields" "actions fields";
+      grid-template-rows:auto 1fr auto;gap:14px 24px;
+      padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px
+    }
+    .mode-tools{grid-area:mode;display:flex;align-items:center;gap:8px}
+    .mode-switch{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;border-radius:8px;background:var(--surface-muted)}
+    .mode-button{min-height:44px;border:0;border-radius:6px;background:transparent;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px}
+    .mode-button[aria-pressed="true"]{background:#fff;color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+    .mode-button svg{width:17px;height:17px}#qrModeButton svg{width:19px;height:19px}
+    .preview-reset{display:none;flex:0 0 44px;height:44px;place-items:center;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+    .preview-reset:hover{background:var(--surface-muted);color:var(--text)}
+    .preview-reset svg{width:20px;height:20px}
+    .preview{grid-area:sign;position:relative;display:grid;place-items:center;min-height:300px;min-width:0;overflow:hidden;border-radius:8px;background:#111;color:#fff;isolation:isolate}
+    .preview-message{position:absolute;min-width:0;padding:0;text-align:center;font-weight:900;line-height:1.05;letter-spacing:-.035em;overflow-wrap:anywhere;font-size:clamp(40px,8vw,88px);white-space:pre-wrap}
     .preview.flash-off{opacity:0}
-    .preview-label{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.13);color:inherit;font-size:10px;font-weight:700;backdrop-filter:blur(4px)}
-    .field{margin-top:15px}.field:first-child{margin-top:0}.label-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.field label,.field legend{font-size:12px;font-weight:760}.hint{font-size:11px;color:var(--muted)}
-    textarea{width:100%;min-height:112px;padding:12px 13px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:#fbfbf9;line-height:1.55}
-    textarea:hover{border-color:var(--line-strong)}
-    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-    .preset{min-height:42px;padding:8px 7px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:720;font-size:12px}
-    .preset:hover{background:var(--surface-muted);border-color:var(--line-strong)}.preset.arrow{font-size:21px;line-height:1}
+    .panel-body{grid-area:fields;min-width:0}
+    .subtle-button{min-height:44px;padding:5px 9px;border:0;border-radius:6px;background:transparent;color:var(--accent);font-size:13px;font-weight:700}
+    .subtle-button:hover{background:var(--accent-soft)}
+    .subtle-button:disabled{color:var(--muted);opacity:.7;cursor:not-allowed}
+    .qr-tools{display:flex;align-items:center;gap:8px}
+    .saved-list{display:grid;gap:4px}
+    .saved-list:empty{display:none}
+    .saved-item{display:flex;align-items:stretch;min-width:0;min-height:44px;background:#f7f7f4;border-radius:6px}
+    .saved-apply{display:flex;align-items:center;gap:9px;min-width:0;flex:1;padding:9px 10px;border:0;border-radius:6px;background:transparent;text-align:left;font-size:13px}
+    .saved-apply:hover,.saved-remove:hover{background:var(--surface-muted)}
+    .saved-swatch{display:block;width:16px;height:16px;border:1px solid rgba(0,0,0,.18);border-radius:3px;flex:0 0 auto}
+    .saved-text{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .saved-remove{display:grid;place-items:center;width:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--muted)}
+    .saved-remove svg{width:17px;height:17px}
+    .field{margin-top:12px}.field:first-child,#qrField{margin-top:0}
+    .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .field label{font-size:13px;font-weight:700}.hint{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+    #savedField .label-row{margin-bottom:0}#savedField+#flashField{margin-top:8px}
+    textarea{display:block;width:100%;min-height:78px;padding:10px 12px;resize:vertical;border:1px solid var(--line-strong);border-radius:6px;background:#fff;font-size:16px;line-height:1.45}
+    textarea:hover{border-color:var(--muted)}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .preset{min-height:44px;padding:7px 4px;border:0;border-radius:6px;background:#f2f3f0;font-weight:680;font-size:13px}
+    .preset:hover{background:var(--accent-soft);color:var(--accent)}.preset.arrow{font-size:24px;line-height:1}
     .color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-    .color-button{position:relative;min-height:42px;border:2px solid transparent;border-radius:10px;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-    .color-button[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px #fff,inset 0 0 0 1px rgba(0,0,0,.12)}
-    .segmented{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px;border-radius:11px;background:var(--surface-muted)}
-    .segment{min-height:38px;border:0;border-radius:8px;background:transparent;font-size:12px;font-weight:720}.segment[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);color:var(--accent)}
-    .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:14px 14px 12px;border:1px solid #e1e2dd;border-radius:12px;background:var(--surface-muted)}
-    .mode-button{min-height:42px;border:0;border-radius:9px;background:transparent;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px}
-    .mode-button[aria-pressed="true"]{background:#fff;color:var(--accent);box-shadow:0 1px 5px rgba(0,0,0,.08)}
-    .mode-button svg{width:17px;height:17px}
-    .qr-preview-wrap{width:min(78%,286px);aspect-ratio:1;padding:12px;border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;place-items:center}
-    .qr-preview-wrap[hidden]{display:none}.qr-preview-wrap svg{display:block;width:100%;height:100%}
-    .qr-empty{width:min(78%,286px);aspect-ratio:1;border:2px dashed rgba(255,255,255,.34);border-radius:12px;display:grid;place-items:center;padding:20px;color:rgba(255,255,255,.72);font-size:12px;text-align:center}
-    .qr-empty[hidden]{display:none}.qr-note{margin-top:7px;color:var(--muted);font-size:11px}.qr-note.error{color:var(--danger)}
-    .warning{display:flex;gap:9px;margin-top:12px;padding:10px 11px;border:1px solid #ead7b2;border-radius:11px;background:#fff8e8;color:#654500;font-size:11px;line-height:1.55}
+    .color-button{position:relative;min-height:44px;border:0;border-radius:6px;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+    .color-button[aria-pressed="true"]::after{content:"";position:absolute;top:46%;left:50%;width:7px;height:14px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+    .segmented{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:3px;border-radius:8px;background:var(--surface-muted)}
+    .segment{min-height:44px;padding:4px 2px;border:0;border-radius:6px;background:transparent;font-size:12px;font-weight:680}
+    .segment[aria-pressed="true"]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);color:var(--accent)}
+    .qr-preview-wrap{position:absolute;height:min(90%,286px);max-width:90%;aspect-ratio:1;background:#fff;display:grid;place-items:center}
+    .qr-preview-wrap[hidden]{display:none}#qrPreview,.qr-preview-wrap svg{display:block;width:100%;height:100%}
+    .qr-empty{position:absolute;width:min(88%,300px);text-align:center;color:#fff;font-size:14px;line-height:1.65}
+    .qr-note{margin-top:7px;color:var(--muted);font-size:12px}.qr-note:empty{margin-top:0}.qr-note.error{color:var(--danger)}
+    .warning{display:flex;gap:9px;margin-top:12px;padding:10px 11px;border-radius:6px;background:#fff8e8;color:#654500;font-size:12px;line-height:1.55}
+    .warning[hidden]{display:none}
     .warning svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px}
-    .action-row{display:flex;gap:8px;margin-top:16px}.button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:760}.button:hover{background:var(--surface-muted);border-color:var(--line-strong)}
-    .button.primary{flex:1;border-color:var(--accent);background:var(--accent);color:#fff}.button.primary:hover{background:var(--accent-hover)}.button:disabled{opacity:.46;cursor:not-allowed}
-    .tip-list{display:grid;gap:10px}.tip{display:flex;gap:11px;padding:11px;border-radius:12px;background:var(--surface-muted)}.tip-icon{width:30px;height:30px;border-radius:9px;background:#fff;display:grid;place-items:center;color:var(--accent);flex:0 0 auto}.tip-icon svg{width:17px;height:17px}.tip strong{display:block;font-size:12px}.tip p{margin:2px 0 0;color:var(--muted);font-size:11px}
-    .status-line{margin-top:15px;color:var(--muted);font-size:11px;text-align:center}
+    .actions{grid-area:actions;align-self:start;min-width:0}
+    .action-row{display:flex;gap:10px}
+    .button{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;font-weight:650}
+    .button:hover{background:var(--surface-muted);border-color:var(--line-strong)}
+    .button.primary{flex:1;border-color:var(--accent);background:var(--accent);color:#fff}
+    .button.primary:hover{background:var(--accent-hover)}.button:disabled{opacity:.46;cursor:not-allowed}
+    #showButton{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px}
+    #showButton svg{width:18px;height:18px}
+    .desktop-tips{margin-top:23px}
+    .desktop-tips h2{font-size:15px;margin:0 0 12px}
+    .tip-list{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .tip{display:flex;gap:8px}.tip-icon{color:var(--accent);flex:0 0 auto}.tip-icon svg{width:18px;height:18px;margin-top:1px}
+    .tip strong{display:block;font-size:13px}.tip p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+    .status-line{margin-top:10px;color:var(--muted);font-size:13px;text-align:center}.status-line:empty{margin-top:0}
     .status-line[data-tone="warn"]{color:var(--warning)}
     html:has(dialog:modal),body:has(dialog:modal){overflow:hidden;overscroll-behavior:none}
     dialog{width:min(620px,calc(100% - 26px));max-height:calc(100dvh - 28px);padding:0;border:1px solid var(--line);border-radius:17px;background:#fff;color:var(--text);box-shadow:var(--shadow);overflow:hidden}
     dialog::backdrop{background:rgba(13,17,14,.52);backdrop-filter:blur(3px)}
-    .dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 17px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:16px}.dialog-body{padding:18px;overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - 94px)}.dialog-body h3{font-size:13px;margin:20px 0 6px}.dialog-body h3:first-child{margin-top:0}.dialog-body p,.dialog-body li{color:var(--muted);font-size:12px;line-height:1.7}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 17px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+    .dialog-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:16px}.dialog-body{padding:18px;overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - 94px)}.dialog-body h3{font-size:14px;margin:18px 0 5px}.dialog-body h3:first-child{margin-top:0}.dialog-body p,.dialog-body li{margin:0;color:var(--muted);font-size:13px;line-height:1.7}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 17px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
     .confirmation-dialog[open]{display:flex;flex-direction:column}
     .confirmation-dialog .dialog-head,.confirmation-dialog .dialog-actions{flex:0 0 auto}
     .confirmation-dialog .dialog-body{flex:1 1 auto;min-height:0;max-height:none;overflow:auto}
+    .build-details { border:0;border-radius:0;background:transparent; margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line); }
+    .build-details>summary { display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 2px;cursor:pointer;list-style:none;font-size:14px;font-weight:650;color:var(--text); }
+    .build-details>summary::-webkit-details-marker { display:none; }
+    .build-details>summary:hover { color:var(--accent); }
+    .about-icon { width:19px;height:19px;flex:0 0 auto;color:var(--accent); }
+    .about-chevron { width:16px;height:16px;flex:0 0 auto;margin-left:auto;color:var(--muted); }
+    .build-details[open] .about-chevron { transform:rotate(180deg); }
+    .about-list { margin:0;padding:0 2px 10px; }
+    .about-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:baseline;gap:8px 14px;padding:11px 0; }
+    .about-row+.about-row { border-top:1px solid var(--line); }
+    .about-row dt { color:var(--muted);font-size:12px; }
+    .about-row dd { margin:0;min-width:0;overflow-wrap:anywhere;text-align:right;font-size:13px;font-weight:550; }
+    .about-row dd#buildVersion { font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums; }
+    .about-row dd#builtAt { font-size:12px;font-variant-numeric:tabular-nums; }
+    .license-details { border:0;border-radius:0;background:transparent; border-top:1px solid var(--line); }
+    .license-details>summary { min-height:44px;padding:12px 2px;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600; }
+    .license-text, .dialog-body .license-text { margin:0 0 14px;padding:0 2px;color:var(--muted);font-family:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere; }
+    footer { width:min(1120px,100%);margin:0 auto;padding:0 clamp(14px,2.7vw,28px) 32px;color:var(--muted);font-size:12px; }
+    .footer-inner { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;border-top:1px solid var(--line);padding-top:12px; }
+    .footer-meta { display:flex;align-items:center;gap:8px; }
+    .footer-link { display:inline-flex;align-items:center;gap:5px;color:inherit;text-decoration:none; }
+    .footer-link:hover { text-decoration:underline; }
+    .footer-link:focus-visible { outline:3px solid var(--accent);outline-offset:3px; }
+    .footer-link svg { width:15px;height:15px; }
     /* APP:BEGIN */
     .stage{position:fixed;inset:0;z-index:100;display:none;overflow:hidden;background:#111;color:#fff;touch-action:manipulation;user-select:none}
     .stage.active{display:block}.stage-surface{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(18px,4vw,50px);background:var(--stage-bg,#111);color:var(--stage-fg,#fff);transition:opacity .08s linear}
@@ -88,6 +144,7 @@
     .stage-qr{display:none;width:min(82vw,82dvh);height:min(82vw,82dvh);padding:clamp(10px,2.4vmin,24px);background:#fff;border-radius:clamp(8px,1.8vmin,18px);box-shadow:0 12px 40px rgba(0,0,0,.24)}
     .stage-qr svg{display:block;width:100%;height:100%}.stage.qr-mode .stage-text{display:none}.stage.qr-mode .stage-qr{display:block}.stage.qr-mode .stage-surface{--stage-bg:#fff!important;--stage-fg:#111!important}.stage.qr-mode #stageFlashButton{display:none}
     .stage-ui{position:absolute;inset:0;pointer-events:none;transition:opacity .22s ease}.stage-ui.hidden:not(:focus-within){opacity:0}.stage-ui button{pointer-events:auto}
+    .stage-ui.hidden:not(:focus-within) button{pointer-events:none}
     .stage-top{position:absolute;top:var(--safe-top);left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
     .stage-chip{padding:7px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(12,12,12,.42);color:#fff;font-size:11px;font-weight:700;backdrop-filter:blur(7px)}
     .stage-close{width:42px;height:42px;border:1px solid rgba(255,255,255,.26);border-radius:13px;background:rgba(12,12,12,.42);color:#fff;display:grid;place-items:center;backdrop-filter:blur(7px)}
@@ -96,21 +153,65 @@
     .stage-control[aria-pressed="true"]{border-color:#fff;background:rgba(12,12,12,.85);box-shadow:inset 0 0 0 1px #fff}
     .stage-control{min-width:82px;min-height:42px;padding:8px 11px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(12,12,12,.48);color:#fff;font-size:11px;font-weight:750;backdrop-filter:blur(8px)}
     .stage-hint{position:absolute;left:50%;bottom:calc(var(--safe-bottom) + 56px);transform:translateX(-50%);padding:6px 9px;border-radius:999px;background:rgba(12,12,12,.35);color:#fff;font-size:10px;white-space:nowrap;transition:opacity .3s}
+    .stage-notice{position:absolute;z-index:4;left:50%;bottom:calc(var(--safe-bottom) + 100px);transform:translateX(-50%);max-width:min(92vw,440px);padding:10px 14px;border-radius:12px;background:rgba(20,24,23,.93);color:#fff;font-size:13px;font-weight:650;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.2);pointer-events:none}
+    .stage-notice[hidden]{display:none}
+    @media (max-width:960px){
+      .editor{gap:12px 16px;padding:14px}
+      .tip-list{grid-template-columns:repeat(2,1fr)}
+    }
     @media (max-width:760px){
-      .header-inner{min-height:58px;padding-top:7px;padding-bottom:7px}.brand-mark{width:35px;height:35px}.brand-meta{display:none}.header-actions{gap:9px}
-      main{padding-top:17px;padding-bottom:calc(92px + env(safe-area-inset-bottom))}.intro{margin-bottom:13px}.intro h1{font-size:25px}.intro p{max-width:310px}.local-badge{display:none}
-      .layout{grid-template-columns:1fr;gap:12px}.preview{min-height:250px}.panel-body{padding:15px}.mode-switch{margin:10px 10px 10px}.preview-shell{margin:0 10px;padding:10px;border-radius:13px}.quick-grid{grid-template-columns:repeat(4,1fr)}
-      .color-grid{grid-template-columns:repeat(6,1fr)}.action-row{position:fixed;z-index:28;left:0;right:0;bottom:0;margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(245,245,242,.95);border-top:1px solid var(--line);backdrop-filter:blur(15px)}
-      .action-row .button:not(.primary){display:none}.button.primary{min-height:50px;border-radius:13px}.desktop-tips{display:none}
-      dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0}
+      html{scroll-padding:66px 0 calc(84px + env(safe-area-inset-bottom) + var(--keyboard-offset,0px))}
+      .header-inner{min-height:56px;padding-block:6px}.brand-mark{width:34px;height:34px}.brand-meta,.local-badge,.desktop-tips,footer{display:none}
+      main{padding-top:12px;padding-bottom:calc(92px + env(safe-area-inset-bottom) + var(--keyboard-offset,0px))}.intro{margin-bottom:12px}
+      .editor{background:none;border:0;border-radius:0;padding:0;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"mode" "sign" "fields";grid-template-rows:auto auto 1fr}
+      .mode-switch,.segmented{background:#e6e8e3}
+      .preview-reset{display:grid}.preview{min-height:0;height:clamp(144px,26dvh,220px)}
+      .preset{background:#fff;border:1px solid var(--line)}
+      .saved-item{background:var(--surface)}
+      .qr-tools{gap:5px}
+      .actions{display:contents}
+      .action-row{position:fixed;z-index:28;left:0;right:0;bottom:var(--keyboard-offset,0px);pointer-events:auto;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(245,245,242,.96);border-top:1px solid var(--line);backdrop-filter:blur(15px)}
+      .action-row .button:not(.primary){display:none}
+      .status-line:not(:empty){position:fixed;z-index:29;bottom:calc(75px + env(safe-area-inset-bottom) + var(--keyboard-offset,0px));left:0;right:0;pointer-events:none;width:fit-content;max-width:calc(100% - 24px);margin:0 auto;padding:8px 12px;border-radius:7px;background:#20211f;color:#fff}
+      dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:14px 14px 0 0;border-left:0;border-right:0;border-bottom:0}
+      .about-row{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:8px}
       .stage-text{max-width:94vw}.stage-bottom{gap:5px}.stage-control{min-width:0;flex:1;max-width:120px}
     }
-    @media (max-width:360px){.quick-grid{grid-template-columns:repeat(4,1fr);gap:5px}.preset{font-size:11px;padding:7px 4px}.segmented{gap:3px}.segment{font-size:11px}.color-grid{gap:5px}.panel-body{padding:13px}.intro p{font-size:12px}}
+    @media (max-width:500px) and (min-height:521px){
+      main{padding-top:10px}.intro{margin-bottom:10px}.editor{gap:10px}
+      .editor:has(#messageModeButton[aria-pressed="true"]) .preview{height:clamp(100px,17dvh,180px)}
+      #messageInput{min-height:68px}
+    }
+    @media (max-width:360px){
+      .quick-grid,.color-grid{gap:5px}.preset,.mode-button{font-size:12px}.segment{font-size:11px}.intro p{font-size:13px}
+      .hint{font-size:11px}#qrField .label-row{gap:3px}.subtle-button{padding-inline:6px}
+    }
+    @media (max-height:520px){
+      .app-header{position:static}.header-inner{min-height:50px;padding-block:3px}
+      .brand-meta,.desktop-tips{display:none}
+      main{padding-top:8px}.intro{margin-bottom:8px}
+    }
+    @media (min-width:761px) and (min-height:521px){
+      /* Keep Show in view as saved signals grow in the adjacent column. */
+      .editor:has(#messageModeButton[aria-pressed="true"]){grid-template-rows:50px clamp(238px,calc(100dvh - 295px),394px) auto}
+    }
+    @media (min-width:761px) and (max-height:520px){
+      .editor{grid-template-rows:50px clamp(92px,calc(100dvh - 266px),260px) auto}
+      .preview{min-height:0}
+    }
+    @media (max-height:520px) and (pointer:coarse){.local-badge,footer{display:none}}
+    @media (max-width:760px) and (max-height:420px){
+      .preview{height:clamp(112px,38dvh,160px)}
+      .editor{gap:8px}
+    }
+    @media (max-width:760px) and (max-height:360px){
+      main{padding-top:4px}.intro{display:none}
+      .editor{gap:6px}
+      .preview{height:clamp(68px,calc(100dvh - 184px - env(safe-area-inset-bottom)),120px)}
+    }
     @media (orientation:landscape) and (max-height:520px){.stage-text{max-height:76dvh}.stage-bottom{bottom:8px}.stage-top{top:8px}.stage-hint{display:none}}
-    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}.preview,.stage-surface{transition:none}}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
     /* APP:END */
-  footer{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,2.8vw,30px) 34px;color:var(--muted);font-size:12px;text-align:left}
-@media (max-width:760px){footer{display:none}}
 </style>
 </head>
 <body>
@@ -124,106 +225,109 @@
   <path d="m34 25.5 6.8 6.5-6.8 6.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="m45.5 14 2.6-3.4M51 17.6l4.3-1.4M51.7 22.3l4.2 1.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
 </svg></div>
-      <div class="brand-copy"><h1 class="brand-name">Signal Screen <span class="version" id="versionBadge">v1.0.4</span></h1><p class="brand-meta" data-i18n="brandMeta">スマホ画面を、大きな合図に</p></div>
+      <div class="brand-copy"><h1 class="brand-name">Signal Screen</h1><p class="brand-meta" data-i18n="brandMeta">待ち合わせや会場の案内に</p></div>
     </div>
     <div class="header-actions">
       <button class="plain-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-      <button class="icon-button" id="helpButton" type="button" aria-label="使い方と注意事項" title="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.7 9a2.45 2.45 0 1 1 3.66 2.13c-.88.52-1.36.94-1.36 1.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></button>
+      <button class="icon-button" id="helpButton" type="button" aria-haspopup="dialog" aria-controls="helpDialog" aria-label="使い方と注意事項" title="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.7 9a2.45 2.45 0 1 1 3.66 2.13c-.88.52-1.36.94-1.36 1.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></button>
     </div>
   </div>
 </header>
 
 <main>
-  <section class="intro">
-    <div><h1 data-i18n="headline">画面いっぱいに伝える</h1><p data-i18n="intro">待ち合わせ、誘導、緊急時の合図。文字・矢印・QRを大きく表示します。</p></div>
-    <div class="local-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="localOnly">完全ローカル処理</span></div>
+  <div class="intro">
+    <p data-i18n="intro">文字や矢印、QRコードを大きく表示します。</p>
+    <div class="local-badge"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="localOnly">完全ローカル処理</span></div>
+  </div>
+
+  <section class="editor">
+    <div class="mode-tools">
+      <div class="mode-switch" role="group" aria-label="表示モード">
+        <button class="mode-button" id="messageModeButton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h12M4 18h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="modeMessage">文字・矢印</span></button>
+        <button class="mode-button" id="qrModeButton" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.3 5.3h2.4v2.4H5.3zM16.3 5.3h2.4v2.4h-2.4zM5.3 16.3h2.4v2.4H5.3zM14 14h3v3h-3zM19 14h2v2h-2zM19 18h2v3h-2zM14 19h3v2h-3z" fill="currentColor"/></svg><span data-i18n="modeQr">QR</span></button>
+      </div>
+      <button class="preview-reset" id="mobileResetButton" type="button" data-i18n-title="reset" aria-label="リセット" title="リセット"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 10a8 8 0 1 1-.1 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.5 4.5V10H10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="preview" id="preview" role="region" aria-label="プレビュー">
+      <div class="preview-message" id="previewMessage">ここです</div>
+      <div class="qr-preview-wrap" id="qrPreviewWrap" hidden><div id="qrPreview"></div></div>
+      <div class="qr-empty" id="qrEmpty" hidden data-i18n="qrEmpty">URLか短い文章を入力してください</div>
+    </div>
+    <div class="panel-body">
+      <div class="field" id="quickField">
+        <div class="label-row"><label data-i18n="quickLabel">すぐ使う</label></div>
+        <div class="quick-grid" id="presetGrid">
+          <button class="preset" type="button" data-value="ここです" data-value-en="HERE" data-i18n="presetHere">ここです</button>
+          <button class="preset" type="button" data-value="助けて" data-value-en="HELP" data-i18n="presetHelp">助けて</button>
+          <button class="preset" type="button" data-value="SOS">SOS</button>
+          <button class="preset" type="button" data-value="止まって" data-value-en="STOP" data-i18n="presetStop">止まって</button>
+          <button class="preset arrow" type="button" data-value="←">←</button>
+          <button class="preset arrow" type="button" data-value="↑">↑</button>
+          <button class="preset arrow" type="button" data-value="↓">↓</button>
+          <button class="preset arrow" type="button" data-value="→">→</button>
+        </div>
+      </div>
+      <div class="field" id="messageField">
+        <div class="label-row"><label for="messageInput" data-i18n="messageLabel">表示する文字</label><span class="hint" id="charCount">4 / 60</span></div>
+        <textarea id="messageInput" maxlength="60" spellcheck="false">ここです</textarea>
+      </div>
+      <div class="field" id="qrField" hidden>
+        <div class="label-row"><label for="qrInput" data-i18n="qrLabel">QRに入れる内容</label><div class="qr-tools"><span class="hint" id="qrByteCount">0 / 300 bytes</span><button class="subtle-button" id="pasteQrButton" type="button" data-i18n="paste">貼り付け</button></div></div>
+        <textarea id="qrInput" maxlength="300" spellcheck="false" inputmode="url" placeholder="https://browser-kitty.com/"></textarea>
+        <div class="qr-note" id="qrNote" role="status" aria-live="polite"></div>
+      </div>
+      <div class="field" id="colorField">
+        <div class="label-row"><label data-i18n="colorLabel">背景色</label></div>
+        <div class="color-grid" id="colorGrid">
+          <button class="color-button" type="button" style="--swatch:#101110" data-color="#101110" aria-label="Black" aria-pressed="true"></button>
+          <button class="color-button" type="button" style="--swatch:#ffffff" data-color="#ffffff" aria-label="White" aria-pressed="false"></button>
+          <button class="color-button" type="button" style="--swatch:#d7261e" data-color="#d7261e" aria-label="Red" aria-pressed="false"></button>
+          <button class="color-button" type="button" style="--swatch:#ffd400" data-color="#ffd400" aria-label="Yellow" aria-pressed="false"></button>
+          <button class="color-button" type="button" style="--swatch:#0a7a45" data-color="#0a7a45" aria-label="Green" aria-pressed="false"></button>
+          <button class="color-button" type="button" style="--swatch:#1769d1" data-color="#1769d1" aria-label="Blue" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="field" id="savedField">
+        <div class="label-row"><label data-i18n="savedTitle">保存した合図</label><button class="subtle-button" id="saveSignalButton" type="button" data-i18n="saveSignal">今の合図を保存</button></div>
+        <div class="saved-list" id="savedList" aria-label="保存した合図"></div>
+      </div>
+      <div class="field" id="flashField">
+        <div class="label-row"><label data-i18n="flashLabel">点滅</label></div>
+        <div class="segmented" id="flashSegments">
+          <button class="segment" type="button" data-flash="steady" aria-pressed="true" data-i18n="flashOff">なし</button>
+          <button class="segment" type="button" data-flash="slow" aria-pressed="false" data-i18n="flashSlow">ゆっくり</button>
+          <button class="segment" type="button" data-flash="beacon" aria-pressed="false" data-i18n="flashBeacon">ビーコン</button>
+          <button class="segment" type="button" data-flash="sos" aria-pressed="false">SOS</button>
+        </div>
+        <div class="warning" id="flashWarning" hidden>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2.8 20h18.4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-i18n="flashWarning">光に敏感な方が近くにいるときは、点滅を使わないでください。</span>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="action-row">
+        <button class="button" id="resetButton" type="button" data-i18n="reset">リセット</button>
+        <button class="button primary" id="showButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg><span data-i18n="showFullscreen">全画面で表示</span></button>
+      </div>
+      <div class="status-line" id="statusLine" aria-live="polite"></div>
+    </div>
   </section>
 
-  <div class="layout">
-    <section class="panel">
-      <div class="mode-switch" role="group" aria-label="Display mode">
-        <button class="mode-button" id="messageModeButton" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h12M4 18h9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i18n="modeMessage">文字・矢印</span></button>
-        <button class="mode-button" id="qrModeButton" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 14h2v2h-2zM18 14h2v5h-2zM14 18h3v2h-3z" stroke="currentColor" stroke-width="1.7"/></svg><span data-i18n="modeQr">QR</span></button>
-      </div>
-      <div class="preview-shell">
-        <div class="preview" id="preview">
-          <span class="preview-label" data-i18n="previewLabel">プレビュー</span>
-          <div class="preview-message" id="previewMessage">ここです</div>
-          <div class="qr-preview-wrap" id="qrPreviewWrap" hidden><div id="qrPreview"></div></div>
-          <div class="qr-empty" id="qrEmpty" hidden data-i18n="qrEmpty">URLやテキストを入力するとQRを表示します</div>
-        </div>
-      </div>
-      <div class="panel-body">
-        <div class="field" id="messageField">
-          <div class="label-row"><label for="messageInput" data-i18n="messageLabel">表示する文字</label><span class="hint" id="charCount">4 / 60</span></div>
-          <textarea id="messageInput" maxlength="60" spellcheck="false">ここです</textarea>
-        </div>
-        <div class="field" id="qrField" hidden>
-          <div class="label-row"><label for="qrInput" data-i18n="qrLabel">QRに入れる内容</label><span class="hint" id="qrByteCount">0 / 300 bytes</span></div>
-          <textarea id="qrInput" maxlength="300" spellcheck="false" inputmode="url" placeholder="https://browser-kitty.com/"></textarea>
-          <div class="qr-note" id="qrNote" data-i18n="qrNote">QRは読み取りやすさを優先し、黒色・白背景・十分な余白で表示します。</div>
-        </div>
-        <div class="field" id="quickField">
-          <div class="label-row"><label data-i18n="quickLabel">すぐ使う</label><span class="hint" data-i18n="quickHint">タップで切替</span></div>
-          <div class="quick-grid" id="presetGrid">
-            <button class="preset" type="button" data-value="ここです" data-value-en="HERE" data-i18n="presetHere">ここです</button>
-            <button class="preset" type="button" data-value="助けて" data-value-en="HELP" data-i18n="presetHelp">助けて</button>
-            <button class="preset" type="button" data-value="SOS">SOS</button>
-            <button class="preset" type="button" data-value="止まって" data-value-en="STOP" data-i18n="presetStop">止まって</button>
-            <button class="preset arrow" type="button" data-value="←">←</button>
-            <button class="preset arrow" type="button" data-value="↑">↑</button>
-            <button class="preset arrow" type="button" data-value="↓">↓</button>
-            <button class="preset arrow" type="button" data-value="→">→</button>
-          </div>
-        </div>
-        <div class="field" id="colorField">
-          <div class="label-row"><label data-i18n="colorLabel">背景色</label><span class="hint" data-i18n="contrastAuto">文字色は自動</span></div>
-          <div class="color-grid" id="colorGrid">
-            <button class="color-button" type="button" style="--swatch:#101110" data-color="#101110" aria-label="Black" aria-pressed="true"></button>
-            <button class="color-button" type="button" style="--swatch:#ffffff" data-color="#ffffff" aria-label="White" aria-pressed="false"></button>
-            <button class="color-button" type="button" style="--swatch:#d7261e" data-color="#d7261e" aria-label="Red" aria-pressed="false"></button>
-            <button class="color-button" type="button" style="--swatch:#ffd400" data-color="#ffd400" aria-label="Yellow" aria-pressed="false"></button>
-            <button class="color-button" type="button" style="--swatch:#0a7a45" data-color="#0a7a45" aria-label="Green" aria-pressed="false"></button>
-            <button class="color-button" type="button" style="--swatch:#1769d1" data-color="#1769d1" aria-label="Blue" aria-pressed="false"></button>
-          </div>
-        </div>
-        <div class="field" id="flashField">
-          <div class="label-row"><label data-i18n="flashLabel">点滅</label><span class="hint" id="flashHint" data-i18n="flashHint">必要なときだけ</span></div>
-          <div class="segmented" id="flashSegments">
-            <button class="segment" type="button" data-flash="steady" aria-pressed="true" data-i18n="flashOff">なし</button>
-            <button class="segment" type="button" data-flash="slow" aria-pressed="false" data-i18n="flashSlow">ゆっくり</button>
-            <button class="segment" type="button" data-flash="beacon" aria-pressed="false" data-i18n="flashBeacon">ビーコン</button>
-            <button class="segment" type="button" data-flash="sos" aria-pressed="false">SOS</button>
-          </div>
-          <div class="warning" id="flashWarning" hidden>
-            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2.8 20h18.4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-i18n="flashWarning">点滅する光が苦手な方の近くでは使用しないでください。点滅速度は安全側に抑えています。</span>
-          </div>
-        </div>
-        <div class="action-row">
-          <button class="button" id="resetButton" type="button" data-i18n="reset">リセット</button>
-          <button class="button primary" id="showButton" type="button"><span data-i18n="showFullscreen">全画面で表示</span></button>
-        </div>
-        <div class="status-line" id="statusLine" aria-live="polite" data-i18n="savedLocally">設定はこの端末に自動保存されます</div>
-      </div>
-    </section>
-
-    <aside class="panel desktop-tips">
-      <div class="panel-body">
-        <div class="panel-title"><h2 data-i18n="tipsTitle">見やすく使うコツ</h2><span class="small-note">Signal Screen</span></div>
-        <div class="tip-list">
-          <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong data-i18n="tipLandscapeTitle">横向きもおすすめ</strong><p data-i18n="tipLandscape">短い文字や矢印は横向きにするとさらに大きく表示できます。</p></div></div>
-          <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong data-i18n="tipBrightnessTitle">明るさは端末側で調整</strong><p data-i18n="tipBrightness">ブラウザーから画面輝度は変更できません。屋外では端末の明るさを上げてください。</p></div></div>
-          <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></div><div><strong data-i18n="tipContrastTitle">読みやすさを優先</strong><p data-i18n="tipContrast">文字は背景に応じて高コントラスト、QRは黒・白固定で表示します。</p></div></div>
-          <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></div><div><strong data-i18n="tipWakeTitle">表示中はスリープを防止</strong><p data-i18n="tipWake">対応ブラウザーでは、全画面表示中に画面が消えにくいようWake Lockを使用します。</p></div></div>
-        </div>
-      </div>
-    </aside>
-  </div>
+  <aside class="desktop-tips">
+    <h2 data-i18n="tipsTitle">見やすく使うコツ</h2>
+    <div class="tip-list">
+      <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="6" y="3" width="12" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong data-i18n="tipLandscapeTitle">横向きで表示</strong><p data-i18n="tipLandscape">短い案内は、端末を横にすると大きく表示できます。</p></div></div>
+      <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><div><strong data-i18n="tipBrightnessTitle">画面の明るさ</strong><p data-i18n="tipBrightness">屋外では端末の設定で明るさを調整してください。</p></div></div>
+      <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/></svg></div><div><strong data-i18n="tipContrastTitle">文字と背景の色</strong><p data-i18n="tipContrast">文字色は背景に合わせて自動で切り替わります。</p></div></div>
+      <div class="tip"><div class="tip-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.8"/><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></div><div><strong data-i18n="tipWakeTitle">スリープを防ぐ</strong><p data-i18n="tipWake">対応端末では、表示中の「画面維持」でスリープを防げます。</p></div></div>
+    </div>
+  </aside>
 </main>
-  <footer><span id="footerName">Signal Screen</span> · MIT License · <span data-i18n="footer">合図の表示はブラウザー内で完結</span></footer>
+  <footer><div class="footer-inner"><div class="footer-meta"><span id="footerVersion">—</span><span aria-hidden="true">·</span><span>MIT License</span></div><a class="footer-link" href="https://github.com/ttomohisa/htmlapps-signal-screen" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></div></footer>
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="全画面で表示" aria-hidden="true" tabindex="-1">
+  <div class="stage-notice" id="stageNotice" role="status" aria-live="polite" hidden></div>
   <div class="stage-surface" id="stageSurface">
     <div class="stage-text" id="stageText">ここです</div>
     <div class="stage-qr" id="stageQr"></div>
@@ -243,35 +347,98 @@
   </div>
 </div>
 
-<dialog id="helpDialog">
-  <div class="dialog-head"><h2 data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" type="button" data-close-dialog="helpDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" type="button" data-close-dialog="helpDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
   <div class="dialog-body">
     <!-- APP:HELP:BEGIN -->
     <h3 data-i18n="helpUseTitle">基本操作</h3>
-    <p data-i18n="helpUse">文字を入力するかプリセットを選び、背景色と点滅を設定して「全画面で表示」を押します。全画面表示中は画面をタップすると操作ボタンを隠せます。「操作を固定」で表示を維持でき、固定は表示を閉じると解除されます。「画面維持」をオフにすると、タブに戻ってもオフのままです。Tabで表示中の操作ボタンを移動し、Escで閉じます。確認ダイアログが開いている場合、Escはそのダイアログだけを閉じます。</p>
-
-
+    <p data-i18n="helpUse">文字を入力するか矢印を選び、背景色を決めて「全画面で表示」を押します。文字と背景色の組み合わせは3件まで保存できます。</p>
+    <h3 data-i18n="helpStageTitle">表示中の操作</h3>
+    <p data-i18n="helpStage">画面をタップすると操作ボタンが表示・非表示になります。「操作を固定」でボタンを残せます。「画面維持」をオフにすると、タブに戻ってもオフのままです。表示を閉じるとどちらも初期状態に戻ります。</p>
     <h3 data-i18n="helpQrTitle">QR表示</h3>
-    <p data-i18n="helpQr">QRモードではURLや短いテキストを端末内でQRへ変換します。読み取りやすさを優先するため、QRは黒・白で固定し、点滅は使用しません。</p>
+    <p data-i18n="helpQr">URLや短い文章を入力します（UTF-8で300バイトまで）。「貼り付け」を押したときだけクリップボードを読み取ります。QRコードは白地に黒で表示し、点滅しません。</p>
     <h3 data-i18n="helpFlashTitle">点滅について</h3>
-    <p data-i18n="helpFlash">点滅する光に敏感な方の近くでは使用しないでください。prefers-reduced-motion が有効な端末では点滅設定を自動で「なし」に戻します。</p>
+    <p data-i18n="helpFlash">光に敏感な方が近くにいるときは、点滅を使わないでください。端末で動きを減らす設定が有効なときは点滅しません。</p>
     <h3 data-i18n="helpPrivacyTitle">プライバシー</h3>
-    <p data-i18n="helpPrivacy">入力した文字と設定はこの端末のLocalStorageに保存されます。外部への送信、解析、アカウント登録はありません。</p>
+    <p data-i18n="helpPrivacy">入力した文字やQRの内容、保存した合図、設定はこのブラウザーに保存されます。外部には送信しません。共有端末では使い終わったらリセットしてください。</p>
     <h3 data-i18n="helpLimitsTitle">制限事項</h3>
-    <p data-i18n="helpLimits">ブラウザーから端末の画面輝度を変更することはできません。Fullscreen / Wake Lockはブラウザーや開き方によって利用できない場合があります。</p>
+    <p data-i18n="helpLimits">画面の明るさは端末側で調整してください。ブラウザーによっては全画面表示や画面維持を使えません。緊急時の正式な信号の代わりには使えません。</p>
+    <details class="build-details">
+      <summary>
+        <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
+        <span id="aboutTitle" data-i18n="buildInfo">アプリ情報</span>
+        <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <dl class="about-list">
+        <div class="about-row"><dt data-i18n="appVersion">バージョン</dt><dd id="buildVersion">—</dd></div>
+        <div class="about-row"><dt data-i18n="appLicense">ライセンス</dt><dd>MIT License</dd></div>
+        <div class="about-row"><dt data-i18n="builtAt">生成日時</dt><dd id="builtAt">—</dd></div>
+      </dl>
+      <details class="license-details">
+        <summary data-i18n="licenseTextTitle">ライセンス全文</summary>
+        <pre class="license-text" id="appLicenseText" lang="en">MIT License
+
+Copyright (c) 2026 ttomohisa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</pre>
+      </details>
+      <details class="license-details">
+        <summary data-i18n="thirdPartyTitle">使用ライブラリ・ライセンス</summary>
+        <p><strong>QRCode for JavaScript</strong> · MIT License</p>
+        <p data-i18n="qrSource">QRコードの生成には、qrcode-terminal 0.12.0 に含まれるコードをUTF-8対応に変更して使用しています。</p>
+        <p data-i18n="qrTrademark">QRコードは株式会社デンソーウェーブの登録商標です。</p>
+        <pre class="license-text" id="qrLicenseText" lang="en">Copyright (c) 2009 Kazuhiko Arase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+      </details>
+    </details>
     <!-- APP:HELP:END -->
   </div>
 </dialog>
 
-<dialog id="flashConfirmDialog" class="confirmation-dialog">
-  <div class="dialog-head"><h2 data-i18n="flashDialogTitle">点滅を使用しますか？</h2><button class="dialog-close" type="button" data-close-dialog="flashConfirmDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
+<dialog id="flashConfirmDialog" aria-labelledby="flashDialogTitle" class="confirmation-dialog">
+  <div class="dialog-head"><h2 id="flashDialogTitle" data-i18n="flashDialogTitle">点滅を使用しますか？</h2><button class="dialog-close" type="button" data-close-dialog="flashConfirmDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
   <div class="dialog-body"><p data-i18n="flashDialogBody">点滅する画面は、人によって不快感や体調への影響を起こすことがあります。周囲に配慮して使用してください。</p></div>
   <div class="dialog-actions"><button class="button" id="flashCancelButton" type="button" data-i18n="cancel">キャンセル</button><button class="button primary" id="flashAllowButton" type="button" data-i18n="enableFlash">点滅を使う</button></div>
 </dialog>
 
-<dialog id="resetDialog" class="confirmation-dialog">
-  <div class="dialog-head"><h2 data-i18n="resetTitle">設定をリセットしますか？</h2><button class="dialog-close" type="button" data-close-dialog="resetDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
-  <div class="dialog-body"><p data-i18n="resetBody">文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容と点滅の確認も消去します。言語は変更しません。</p></div>
+<dialog id="removeSavedDialog" aria-labelledby="removeSavedTitle" class="confirmation-dialog">
+  <div class="dialog-head"><h2 id="removeSavedTitle" data-i18n="removeSavedTitle">保存した合図を削除しますか？</h2><button class="dialog-close" type="button" data-close-dialog="removeSavedDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
+  <div class="dialog-body"><p data-i18n="removeSavedBody">保存した合図を1件削除します。入力中の文字は変わりません。</p></div>
+  <div class="dialog-actions"><button class="button" type="button" data-close-dialog="removeSavedDialog" data-i18n="cancel">キャンセル</button><button class="button" id="removeSavedConfirmButton" type="button" data-i18n="removeSaved" style="color:var(--danger)">削除</button></div>
+</dialog>
+
+<dialog id="resetDialog" aria-labelledby="resetTitle" class="confirmation-dialog">
+  <div class="dialog-head"><h2 id="resetTitle" data-i18n="resetTitle">設定をリセットしますか？</h2><button class="dialog-close" type="button" data-close-dialog="resetDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
+  <div class="dialog-body"><p data-i18n="resetBody">文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語は変更しません。</p></div>
   <div class="dialog-actions"><button class="button" type="button" data-close-dialog="resetDialog" data-i18n="cancel">キャンセル</button><button class="button" id="resetConfirmButton" type="button" style="color:var(--danger)" data-i18n="reset">リセット</button></div>
 </dialog>
 
@@ -280,6 +447,24 @@
  * QRCode for JavaScript - Copyright (c) 2009 Kazuhiko Arase
  * MIT License. Adapted from the copy vendored by qrcode-terminal 0.12.0.
  * The byte encoder is modified here to use UTF-8 via TextEncoder.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
  */
 (function(global){
   "use strict";
@@ -1544,53 +1729,61 @@ module.exports = QRCode;
 })(window);
 
 </script>
-<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.0.4","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
-<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-11-14T01:02:43.2802192Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.0.4"},"dependencies":[]}</script>
+<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.0","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
+<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-16T10:59:26.9685697Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.0"},"dependencies":[]}</script>
 <script id="embedded-assets" type="application/octet-stream">eyJzY2hlbWFWZXJzaW9uIjoxLCJkZXBlbmRlbmNpZXMiOnt9fQ==</script>
 <script>
 (() => {
   "use strict";
   const config = JSON.parse(document.getElementById("app-config").textContent);
   const STORAGE_KEY = "signal-screen:v1";
-  const DEFAULTS = {mode:"message",message:"ここです",qrText:"",color:"#101110",flash:"steady",flashAcknowledged:false,language:"auto"};
+  const DEFAULTS = {mode:"message",message:"ここです",qrText:"",color:"#101110",flash:"steady",flashAcknowledged:false,language:"auto",savedSignals:[]};
   const translations = {
     ja:{
-      brandMeta:"スマホ画面を、大きな合図に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLやテキストを入力するとQRを表示します",qrNote:"QRは読み取りやすさを優先し、黒色・白背景・十分な余白で表示します。",qrTooLong:"QRの内容はUTF-8で300 bytes以内にしてください。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",headline:"画面いっぱいに伝える",intro:"待ち合わせ、誘導、緊急時の合図。文字・矢印・QRを大きく表示します。",localOnly:"完全ローカル処理",footer:"合図の表示はブラウザー内で完結",
-      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"すぐ使う",quickHint:"タップで切替",presetHere:"ここです",presetHelp:"助けて",presetStop:"止まって",
-      colorLabel:"背景色",contrastAuto:"文字色は自動",flashLabel:"点滅",flashHint:"必要なときだけ",flashOff:"なし",flashSlow:"ゆっくり",flashBeacon:"ビーコン",
-      flashWarning:"点滅する光が苦手な方の近くでは使用しないでください。点滅速度は安全側に抑えています。",reset:"リセット",showFullscreen:"全画面で表示",
-      savedLocally:"設定はこの端末に自動保存されます",tipsTitle:"見やすく使うコツ",tipLandscapeTitle:"横向きもおすすめ",tipLandscape:"短い文字や矢印は横向きにするとさらに大きく表示できます。",
-      tipBrightnessTitle:"明るさは端末側で調整",tipBrightness:"ブラウザーから画面輝度は変更できません。屋外では端末の明るさを上げてください。",
-      tipContrastTitle:"読みやすさを優先",tipContrast:"文字は背景に応じて高コントラスト、QRは黒・白固定で表示します。",tipWakeTitle:"表示中はスリープを防止",tipWake:"対応ブラウザーでは、全画面表示中に画面が消えにくいようWake Lockを使用します。",
+      buildInfo:"アプリ情報",appVersion:"バージョン",appLicense:"ライセンス",builtAt:"生成日時",licenseTextTitle:"ライセンス全文",thirdPartyTitle:"使用ライブラリ・ライセンス",
+      qrSource:"QRコードの生成には、qrcode-terminal 0.12.0 に含まれるコードをUTF-8対応に変更して使用しています。",qrTrademark:"QRコードは株式会社デンソーウェーブの登録商標です。",
+      displayMode:"表示モード",colors:["黒","白","赤","黄","緑","青"],arrows:["左矢印","上矢印","下矢印","右矢印"],
+      helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが表示・非表示になります。「操作を固定」でボタンを残せます。「画面維持」をオフにすると、タブに戻ってもオフのままです。表示を閉じるとどちらも初期状態に戻ります。",
+      brandMeta:"待ち合わせや会場の案内に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLか短い文章を入力してください",qrTooLong:"QRコードに入れる内容はUTF-8で300バイトまでです。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",intro:"文字や矢印、QRコードを大きく表示します。",localOnly:"完全ローカル処理",
+      savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
+      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"すぐ使う",presetHere:"ここです",presetHelp:"助けて",presetStop:"止まって",
+      colorLabel:"背景色",flashLabel:"点滅",flashOff:"なし",flashSlow:"ゆっくり",flashBeacon:"ビーコン",
+      flashWarning:"光に敏感な方が近くにいるときは、点滅を使わないでください。",reset:"リセット",showFullscreen:"全画面で表示",
+      tipsTitle:"見やすく使うコツ",tipLandscapeTitle:"横向きで表示",tipLandscape:"短い案内は、端末を横にすると大きく表示できます。",
+      tipBrightnessTitle:"画面の明るさ",tipBrightness:"屋外では端末の設定で明るさを調整してください。",
+      tipContrastTitle:"文字と背景の色",tipContrast:"文字色は背景に合わせて自動で切り替わります。",tipWakeTitle:"スリープを防ぐ",tipWake:"対応端末では、表示中の「画面維持」でスリープを防げます。",
       stageHint:"画面をタップすると操作ボタンを表示 / 非表示",stagePinnedHint:"操作ボタンを固定中。解除すると自動で隠れます",pinControls:"操作を固定",stageFlash:"点滅切替",fullscreen:"全画面",keepAwake:"画面維持",modeQrStage:"QR表示",modeSteady:"固定表示",modeSlow:"ゆっくり点滅",modeBeacon:"ビーコン",modeSos:"SOS点滅",
-      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するかプリセットを選び、背景色と点滅を設定して「全画面で表示」を押します。全画面表示中は画面をタップすると操作ボタンを隠せます。「操作を固定」で表示を維持でき、固定は表示を閉じると解除されます。「画面維持」をオフにすると、タブに戻ってもオフのままです。Tabで表示中の操作ボタンを移動し、Escで閉じます。確認ダイアログが開いている場合、Escはそのダイアログだけを閉じます。",
-
-      helpQrTitle:"QR表示",helpQr:"QRモードではURLや短いテキストを端末内でQRへ変換します。読み取りやすさを優先するため、QRは黒・白で固定し、点滅は使用しません。",
-      helpFlashTitle:"点滅について",helpFlash:"点滅する光に敏感な方の近くでは使用しないでください。prefers-reduced-motion が有効な端末では点滅設定を自動で「なし」に戻します。",
-      helpPrivacyTitle:"プライバシー",helpPrivacy:"入力した文字と設定はこの端末のLocalStorageに保存されます。外部への送信、解析、アカウント登録はありません。",
-      helpLimitsTitle:"制限事項",helpLimits:"ブラウザーから端末の画面輝度を変更することはできません。Fullscreen / Wake Lockはブラウザーや開き方によって利用できない場合があります。",
+      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するか矢印を選び、背景色を決めて「全画面で表示」を押します。文字と背景色の組み合わせは3件まで保存できます。",
+      helpQrTitle:"QR表示",helpQr:"URLや短い文章を入力します（UTF-8で300バイトまで）。「貼り付け」を押したときだけクリップボードを読み取ります。QRコードは白地に黒で表示し、点滅しません。",
+      helpFlashTitle:"点滅について",helpFlash:"光に敏感な方が近くにいるときは、点滅を使わないでください。端末で動きを減らす設定が有効なときは点滅しません。",
+      helpPrivacyTitle:"プライバシー",helpPrivacy:"入力した文字やQRの内容、保存した合図、設定はこのブラウザーに保存されます。外部には送信しません。共有端末では使い終わったらリセットしてください。",
+      helpLimitsTitle:"制限事項",helpLimits:"画面の明るさは端末側で調整してください。ブラウザーによっては全画面表示や画面維持を使えません。緊急時の正式な信号の代わりには使えません。",
       flashDialogTitle:"点滅を使用しますか？",flashDialogBody:"点滅する画面は、人によって不快感や体調への影響を起こすことがあります。周囲に配慮して使用してください。",cancel:"キャンセル",enableFlash:"点滅を使う",
-      resetTitle:"設定をリセットしますか？",resetBody:"文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容と点滅の確認も消去します。言語は変更しません。",statusReduced:"端末の「視差効果を減らす」設定に合わせ、点滅を無効にしました。",
+      resetTitle:"設定をリセットしますか？",resetBody:"文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語は変更しません。",statusReduced:"端末の「視差効果を減らす」設定に合わせ、点滅を無効にしました。",
       statusWakeOn:"画面維持を有効にしました",statusWakeOff:"画面維持を解除しました",statusWakeUnavailable:"このブラウザーでは画面維持を利用できません",statusFullscreenUnavailable:"このブラウザーでは全画面表示を利用できません",
       emptyFallback:"ここです"
     },
     en:{
-      brandMeta:"Turn your phone into a big visual signal",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or text to generate a QR code",qrNote:"For reliable scanning, QR codes use fixed black modules, a white background, and a full quiet zone.",qrTooLong:"Keep QR content within 300 UTF-8 bytes.",qrGenerateError:"Could not generate the QR code. Try shorter content.",headline:"Say it across the room",intro:"For meetups, directions, and urgent signals. Show text, arrows, or QR codes as large as possible.",localOnly:"Fully local processing",footer:"Signal display stays in the browser",
-      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signals",quickHint:"Tap to use",presetHere:"HERE",presetHelp:"HELP",presetStop:"STOP",
-      colorLabel:"Background",contrastAuto:"Text contrast is automatic",flashLabel:"Flash pattern",flashHint:"Use only when needed",flashOff:"Off",flashSlow:"Slow",flashBeacon:"Beacon",
-      flashWarning:"Do not use flashing light near people who are sensitive to it. Flash rates are intentionally kept low.",reset:"Reset",showFullscreen:"Show full screen",
-      savedLocally:"Settings are saved automatically on this device",tipsTitle:"Tips for visibility",tipLandscapeTitle:"Try landscape",tipLandscape:"Short messages and arrows can appear even larger in landscape orientation.",
-      tipBrightnessTitle:"Adjust brightness on the device",tipBrightness:"A browser cannot change screen brightness. Increase device brightness for outdoor use.",
-      tipContrastTitle:"Optimized for readability",tipContrast:"Text uses automatic high contrast; QR codes stay black on white for reliable scanning.",tipWakeTitle:"Keep the screen awake",tipWake:"On supported browsers, Wake Lock helps keep the display on while the signal is shown.",
+      buildInfo:"About this app",appVersion:"Version",appLicense:"License",builtAt:"Built at",licenseTextTitle:"Full license text",thirdPartyTitle:"Third-party library & license",
+      qrSource:"The QR encoder comes from qrcode-terminal 0.12.0 and was modified to support UTF-8.",qrTrademark:"QR Code is a registered trademark of DENSO WAVE INCORPORATED.",
+      displayMode:"Display mode",colors:["Black","White","Red","Yellow","Green","Blue"],arrows:["Left arrow","Up arrow","Down arrow","Right arrow"],
+      helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide the buttons. Pin controls keeps them visible. If you turn off Keep awake, it stays off when you return to the tab. Both options reset when you close the display.",
+      brandMeta:"For meetups and event signs",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or short message",qrTooLong:"Use up to 300 UTF-8 bytes for a QR code.",qrGenerateError:"Could not generate the QR code. Try shorter content.",intro:"Show text, arrows, or a QR code full screen.",localOnly:"Fully local processing",
+      savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
+      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signals",presetHere:"HERE",presetHelp:"HELP",presetStop:"STOP",
+      colorLabel:"Background",flashLabel:"Flash pattern",flashOff:"Off",flashSlow:"Slow",flashBeacon:"Beacon",
+      flashWarning:"Avoid flashing light around people who are sensitive to it.",reset:"Reset",showFullscreen:"Show full screen",
+      tipsTitle:"Tips for visibility",tipLandscapeTitle:"Try landscape",tipLandscape:"Turn the screen sideways to give a short message more room.",
+      tipBrightnessTitle:"Screen brightness",tipBrightness:"Adjust the brightness on your device, especially outdoors.",
+      tipContrastTitle:"Text and background",tipContrast:"Text switches between black and white to suit the background.",tipWakeTitle:"Keep awake",tipWake:"On supported devices, Keep awake helps prevent sleep.",
       stageHint:"Tap the screen to show or hide controls",stagePinnedHint:"Controls are pinned. Unpin to resume auto-hide",pinControls:"Pin controls",stageFlash:"Flash mode",fullscreen:"Full screen",keepAwake:"Keep awake",modeQrStage:"QR display",modeSteady:"Steady",modeSlow:"Slow flash",modeBeacon:"Beacon",modeSos:"SOS pattern",
-      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Enter a message or choose a preset, select a background and flash pattern, then press Show full screen. Tap the signal screen to hide or reveal controls. Pin controls keeps them visible until you unpin or close the display. Turning Keep awake off stays off when you return to the tab. Tab moves between display controls and Escape closes the display. If a confirmation dialog is open, Escape closes only that dialog.",
-
-      helpQrTitle:"QR display",helpQr:"QR mode converts a URL or short text into a QR code locally on the device. For reliable scanning, QR codes stay black on white and never flash.",
-      helpFlashTitle:"Flashing light",helpFlash:"Do not use flashing light near people who are sensitive to it. When prefers-reduced-motion is enabled, flashing is automatically turned off.",
-      helpPrivacyTitle:"Privacy",helpPrivacy:"Your message and settings are stored in this device's LocalStorage. There is no upload, analytics, account, or tracking.",
-      helpLimitsTitle:"Limitations",helpLimits:"Browsers cannot change device screen brightness. Fullscreen and Wake Lock availability depends on the browser and how the file is opened.",
+      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message or pick a preset, choose a background, then select Show full screen. Save up to three messages with their colors.",
+      helpQrTitle:"QR display",helpQr:"Enter a URL or short message (up to 300 UTF-8 bytes). Only Paste reads the clipboard. QR codes stay black on white and never flash.",
+      helpFlashTitle:"Flashing light",helpFlash:"Avoid flashing light around people who are sensitive to it. Flashing is disabled when your device requests reduced motion.",
+      helpPrivacyTitle:"Privacy",helpPrivacy:"This browser stores your message, QR content, saved signs, and settings locally. Nothing you enter is uploaded. Reset after use on a shared device.",
+      helpLimitsTitle:"Limitations",helpLimits:"Adjust brightness on your device. Full screen and Keep awake may be unavailable in some browsers. This app is not a substitute for emergency equipment.",
       flashDialogTitle:"Enable flashing?",flashDialogBody:"Flashing screens can cause discomfort or health effects for some people. Use this feature with consideration for people nearby.",cancel:"Cancel",enableFlash:"Enable flashing",
-      resetTitle:"Reset settings?",resetBody:"This restores HERE, a black background, and no flashing; switches to Text & arrows; and clears QR content and the flashing acknowledgement. Your language stays the same.",statusReduced:"Flashing was disabled to respect your reduced-motion preference.",
+      resetTitle:"Reset settings?",resetBody:"This restores HERE, a black background, and no flashing; switches to Text & arrows; and clears QR content, saved signals, and the flashing acknowledgement. Your language stays the same.",statusReduced:"Flashing was disabled to respect your reduced-motion preference.",
       statusWakeOn:"Keep-awake enabled",statusWakeOff:"Keep-awake released",statusWakeUnavailable:"Keep-awake is not supported in this browser",statusFullscreenUnavailable:"Full screen is not supported in this browser",
       emptyFallback:"HERE"
     }
@@ -1601,24 +1794,39 @@ module.exports = QRCode;
     languageButton:$("languageButton"),helpButton:$("helpButton"),helpDialog:$("helpDialog"),messageInput:$("messageInput"),charCount:$("charCount"),
     messageModeButton:$("messageModeButton"),qrModeButton:$("qrModeButton"),messageField:$("messageField"),quickField:$("quickField"),colorField:$("colorField"),flashField:$("flashField"),qrField:$("qrField"),qrInput:$("qrInput"),qrByteCount:$("qrByteCount"),qrNote:$("qrNote"),
     preview:$("preview"),previewMessage:$("previewMessage"),qrPreviewWrap:$("qrPreviewWrap"),qrPreview:$("qrPreview"),qrEmpty:$("qrEmpty"),colorGrid:$("colorGrid"),flashSegments:$("flashSegments"),flashWarning:$("flashWarning"),
-    showButton:$("showButton"),resetButton:$("resetButton"),resetDialog:$("resetDialog"),resetConfirmButton:$("resetConfirmButton"),statusLine:$("statusLine"),
+    showButton:$("showButton"),resetButton:$("resetButton"),mobileResetButton:$("mobileResetButton"),resetDialog:$("resetDialog"),resetConfirmButton:$("resetConfirmButton"),statusLine:$("statusLine"),
+    savedField:$("savedField"),savedList:$("savedList"),saveSignalButton:$("saveSignalButton"),removeSavedDialog:$("removeSavedDialog"),removeSavedConfirmButton:$("removeSavedConfirmButton"),pasteQrButton:$("pasteQrButton"),
     stage:$("stage"),stageSurface:$("stageSurface"),stageText:$("stageText"),stageQr:$("stageQr"),stageUi:$("stageUi"),stageCloseButton:$("stageCloseButton"),stageModeChip:$("stageModeChip"),
-    stageFlashButton:$("stageFlashButton"),stageFullscreenButton:$("stageFullscreenButton"),stageWakeButton:$("stageWakeButton"),stagePinButton:$("stagePinButton"),stageHint:$("stageHint"),
+    stageFlashButton:$("stageFlashButton"),stageFullscreenButton:$("stageFullscreenButton"),stageWakeButton:$("stageWakeButton"),stagePinButton:$("stagePinButton"),stageHint:$("stageHint"),stageNotice:$("stageNotice"),
     flashConfirmDialog:$("flashConfirmDialog"),flashCancelButton:$("flashCancelButton"),flashAllowButton:$("flashAllowButton")
   };
   const dialogOpeners = new WeakMap();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let pasteRequest = 0;
   let state = loadState();
   let lang = resolveLanguage(state.language);
   let flashTimer = 0, flashTimeout = 0, wakeLock = null, stageUiTimer = 0, pendingFlash = null;
   let controlsPinned = false, wakeWanted = false, wakeGeneration = 0, wakePending = null;
-  let stageReturnFocus = null, stageBackground = [], stageOverflow = "", stageSession = 0;
+  let stageReturnFocus = null, stageBackground = [], stageOverflow = "", stageSession = 0, pendingSavedRemoval = -1;
 
   function loadState(){
     try{
-      const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-      return {...DEFAULTS,...saved};
-    }catch{return {...DEFAULTS};}
+      const parsed=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+      const saved=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{};
+      const colors=new Set(["#101110","#ffffff","#d7261e","#ffd400","#0a7a45","#1769d1"]);
+      const savedSignals=Array.isArray(saved.savedSignals)?saved.savedSignals.filter(item=>item&&typeof item.message==="string"&&item.message.trim()&&item.message.length<=60&&colors.has(item.color)).slice(0,3).map(item=>({message:item.message,color:item.color})):[];
+      const language=["ja","en"].includes(saved.language)?saved.language:DEFAULTS.language;
+      return {
+        mode:saved.mode==="qr"?"qr":"message",
+        message:typeof saved.message==="string"?saved.message.slice(0,60):translations[resolveLanguage(language)].emptyFallback,
+        qrText:typeof saved.qrText==="string"?saved.qrText.slice(0,300):DEFAULTS.qrText,
+        color:colors.has(saved.color)?saved.color:DEFAULTS.color,
+        flash:saved.flashAcknowledged===true&&["steady","slow","beacon","sos"].includes(saved.flash)?saved.flash:DEFAULTS.flash,
+        flashAcknowledged:saved.flashAcknowledged===true,
+        language,
+        savedSignals
+      };
+    }catch{return {...DEFAULTS,message:translations[resolveLanguage(DEFAULTS.language)].emptyFallback,savedSignals:[]};}
   }
   function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}}
   function resolveLanguage(value){if(value==="ja"||value==="en")return value;return navigator.language.toLowerCase().startsWith("ja")?"ja":"en";}
@@ -1632,9 +1840,18 @@ module.exports = QRCode;
     els.languageButton.setAttribute("title",languageTarget);
     els.helpButton.setAttribute("aria-label",t("helpTitle"));
     els.helpButton.setAttribute("title",t("helpTitle"));
-    document.querySelectorAll(".icon-button[data-close-dialog]").forEach(b=>b.setAttribute("aria-label",lang==="ja"?"閉じる":"Close"));
+    document.querySelector(".mode-switch").setAttribute("aria-label",t("displayMode"));
+    els.preview.setAttribute("aria-label",t("previewLabel"));
+    document.querySelectorAll(".color-button").forEach((b,i)=>{
+      b.setAttribute("aria-label",t("colors")[i]);
+      b.style.setProperty("--ink",foregroundFor(b.dataset.color));
+    });
+    document.querySelectorAll(".arrow").forEach((b,i)=>b.setAttribute("aria-label",t("arrows")[i]));
+    document.querySelectorAll(".dialog-close").forEach(b=>b.setAttribute("aria-label",lang==="ja"?"閉じる":"Close"));
     els.stageCloseButton.setAttribute("aria-label",lang==="ja"?"閉じる":"Close");
     els.stage.setAttribute("aria-label",t("showFullscreen"));
+    els.mobileResetButton.setAttribute("aria-label",t("reset"));els.mobileResetButton.setAttribute("title",t("reset"));
+    els.savedList.setAttribute("aria-label",t("savedTitle"));renderSaved();
     updateModeChip();updateStageControls();
   }
   function luminance(hex){
@@ -1654,16 +1871,17 @@ module.exports = QRCode;
     return `<svg viewBox="0 0 ${total} ${total}" role="img" aria-label="QR code" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="${total}" height="${total}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
   }
   function renderMode(){
+    pasteRequest++;
     const isQr=state.mode==="qr";
     els.messageModeButton.setAttribute("aria-pressed",String(!isQr));els.qrModeButton.setAttribute("aria-pressed",String(isQr));
-    els.messageField.hidden=isQr;els.quickField.hidden=isQr;els.colorField.hidden=isQr;els.flashField.hidden=isQr;els.qrField.hidden=!isQr;
+    els.messageField.hidden=isQr;els.quickField.hidden=isQr;els.savedField.hidden=isQr;els.colorField.hidden=isQr;els.flashField.hidden=isQr;els.qrField.hidden=!isQr;
     els.previewMessage.hidden=isQr;els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=true;els.stage.classList.toggle("qr-mode",isQr);els.stageFlashButton.hidden=isQr;
-    if(isQr){stopFlash();els.preview.style.background="#171817";els.preview.style.color="#fff";}
+    if(isQr){stopFlash();els.preview.style.background="#171817";els.preview.style.color="#fff";}renderSaved();
     updatePreview();updateModeChip();
   }
   function updateQrPreview(){
     const value=els.qrInput.value.trim(),bytes=qrBytes(),tooLong=bytes>300;
-    els.qrByteCount.textContent=`${bytes} / 300 bytes`;els.qrNote.textContent=tooLong?t("qrTooLong"):t("qrNote");els.qrNote.classList.toggle("error",tooLong);
+    els.qrByteCount.textContent=`${bytes} / 300 bytes`;els.qrNote.textContent=tooLong?t("qrTooLong"):"";els.qrNote.classList.toggle("error",tooLong);
     if(!value||tooLong){els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=false;els.qrEmpty.textContent=tooLong?t("qrTooLong"):t("qrEmpty");els.stageQr.innerHTML="";els.showButton.disabled=true;return;}
     try{const svg=makeQrSvg(value);els.qrPreview.innerHTML=svg;els.stageQr.innerHTML=svg;els.qrPreviewWrap.hidden=false;els.qrEmpty.hidden=true;els.showButton.disabled=false;}catch{els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=false;els.qrEmpty.textContent=t("qrGenerateError");els.qrNote.textContent=t("qrGenerateError");els.qrNote.classList.add("error");els.stageQr.innerHTML="";els.showButton.disabled=true;}
   }
@@ -1674,7 +1892,7 @@ module.exports = QRCode;
     els.previewMessage.hidden=false;els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=true;els.previewMessage.textContent=msg;els.preview.style.background=state.color;els.preview.style.color=fg;
     els.stageText.textContent=msg;els.stageSurface.style.setProperty("--stage-bg",state.color);els.stageSurface.style.setProperty("--stage-fg",fg);
     els.charCount.textContent=`${els.messageInput.value.length} / 60`;
-    fitText(els.previewMessage,els.preview,94);
+    fitText(els.previewMessage,els.preview,Math.min(180,els.preview.clientHeight*.66));
     if(els.stage.classList.contains("active"))requestAnimationFrame(()=>fitText(els.stageText,els.stageSurface,Math.min(innerWidth,innerHeight)*.34));
   }
   function fitText(textEl,container,max){
@@ -1685,13 +1903,64 @@ module.exports = QRCode;
     const maxH=Math.floor(Math.min(container.clientHeight*.78,container.clientHeight-vertical));
     if(maxW<=0||maxH<=0)return;
     textEl.style.width=maxW+"px";
-    // Measure wrapped content in one fixed box, never against a narrower box.
-    let low=1,high=Math.max(1,Math.floor(max)),best=1;
-    while(low<=high){
-      const size=Math.floor((low+high)/2);textEl.style.fontSize=size+"px";
-      if(textEl.scrollWidth<=maxW&&textEl.scrollHeight<=maxH){best=size;low=size+1;}else{high=size-1;}
+    // Tiny signs should not depend on scroll measurement when the preview is compact.
+    const chars=[...textEl.textContent],explicitBreak=textEl.textContent.includes("\n");
+    if(!explicitBreak&&chars.length<=6){
+      textEl.style.whiteSpace="nowrap";
+      textEl.style.fontSize=Math.max(1,Math.floor(Math.min(max,maxH/.98,maxW/(chars.length*1.1))))+"px";
+      return;
     }
+    // Keep short signals on one line; explicit line breaks and longer messages retain wrapping.
+    textEl.style.whiteSpace=!textEl.textContent.includes("\n")&&[...textEl.textContent].length<=12?"nowrap":"pre-wrap";
+    // Measure wrapped content in one fixed box, never against a narrower box.
+    const solveFit=(whiteSpace)=>{
+      textEl.style.whiteSpace=whiteSpace;
+      let low=1,high=Math.max(1,Math.floor(max)),best=1;
+      while(low<=high){
+        const size=Math.floor((low+high)/2);textEl.style.fontSize=size+"px";
+        if(textEl.scrollWidth<=maxW&&textEl.scrollHeight<=maxH){best=size;low=size+1;}else{high=size-1;}
+      }
+      return best;
+    };
+    let best=solveFit(textEl.style.whiteSpace);
+    // Do not trade readable type size for a single line on narrow screens.
+    if(textEl.style.whiteSpace==="nowrap"&&[...textEl.textContent].length>6&&best<Math.min(34,max*.4))best=solveFit("pre-wrap");
     textEl.style.fontSize=best+"px";
+  }
+  function renderSaved(){
+    els.savedList.replaceChildren();
+    const entries=state.savedSignals;
+    els.saveSignalButton.disabled=entries.length>=3;
+    for(const [index,item] of entries.entries()){
+      const row=document.createElement("div");row.className="saved-item";
+      const apply=document.createElement("button");apply.className="saved-apply";apply.setAttribute("type","button");apply.setAttribute("aria-label",t("useSaved")+": "+item.message);
+      const swatch=document.createElement("span");swatch.className="saved-swatch";swatch.style.backgroundColor=item.color;
+      const name=document.createElement("span");name.className="saved-text";name.textContent=item.message.replace(/\s+/g," ").trim();
+      apply.append(swatch,name);
+      apply.addEventListener("click",()=>{els.messageInput.value=item.message;state.message=item.message;setColor(item.color);saveState();updatePreview();});
+      const remove=document.createElement("button");remove.className="saved-remove";remove.setAttribute("type","button");remove.setAttribute("aria-label",t("removeSaved")+": "+item.message);
+      remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M8 7l1 12h6l1-12M11 10v6M13 10v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      remove.addEventListener("click",()=>{pendingSavedRemoval=index;openDialog(els.removeSavedDialog,remove);});
+      row.append(apply,remove);els.savedList.append(row);
+    }
+  }
+  function saveSignal(){
+    const item={message:displayMessage(),color:state.color};
+    if(state.savedSignals.some(saved=>saved.message===item.message&&saved.color===item.color)){showStatus(t("alreadySaved"));return;}
+    if(state.savedSignals.length>=3){showStatus(t("saveLimit"),"warn");return;}
+    state.savedSignals.push(item);saveState();renderSaved();showStatus(t("savedDone"));
+  }
+  async function pasteQr(){
+    const request=++pasteRequest;
+    if(!navigator.clipboard?.readText){showStatus(t("pasteUnavailable"),"warn");return;}
+    try{
+      const value=(await navigator.clipboard.readText()).trim();
+      // A pending permission prompt must not overwrite a newer edit, paste, reset or sign.
+      if(request!==pasteRequest||state.mode!=="qr")return;
+      if(!value){showStatus(t("pasteEmpty"),"warn");return;}
+      if(new TextEncoder().encode(value).length>300){showStatus(t("qrTooLong"),"warn");return;}
+      els.qrInput.value=value;state.qrText=value;saveState();updatePreview();showStatus(t("pasteDone"));
+    }catch{if(request===pasteRequest)showStatus(t("pasteUnavailable"),"warn");}
   }
   function setColor(color){
     state.color=color;saveState();
@@ -1751,7 +2020,17 @@ module.exports = QRCode;
     const key={steady:"modeSteady",slow:"modeSlow",beacon:"modeBeacon",sos:"modeSos"}[state.flash];
     els.stageModeChip.textContent=t(key);
   }
-  function showStatus(message,tone=""){els.statusLine.textContent=message;els.statusLine.dataset.tone=tone;clearTimeout(showStatus.timer);showStatus.timer=setTimeout(()=>{els.statusLine.textContent=t("savedLocally");els.statusLine.dataset.tone=""},2800);}
+  function showStatus(message,tone=""){
+    const inStage=els.stage.classList.contains("active");
+    // A later successful Wake Lock request must not obscure a fullscreen failure.
+    if(inStage&&tone!=="warn"&&!els.stageNotice.hidden&&els.stageNotice.dataset.tone==="warn")return;
+    clearTimeout(showStatus.timer);
+    els.statusLine.textContent="";els.statusLine.dataset.tone="";
+    els.stageNotice.hidden=true;els.stageNotice.textContent="";els.stageNotice.dataset.tone="";
+    if(inStage){els.stageNotice.textContent=message;els.stageNotice.dataset.tone=tone;els.stageNotice.hidden=false;}
+    else{els.statusLine.textContent=message;els.statusLine.dataset.tone=tone;}
+    showStatus.timer=setTimeout(()=>{els.statusLine.textContent="";els.statusLine.dataset.tone="";els.stageNotice.textContent="";els.stageNotice.dataset.tone="";els.stageNotice.hidden=true;},2800);
+  }
   function updateStageControls(){
     els.stagePinButton.setAttribute("aria-pressed",String(controlsPinned));
     els.stageHint.textContent=t(controlsPinned?"stagePinnedHint":"stageHint");
@@ -1786,21 +2065,25 @@ module.exports = QRCode;
   async function openStage(){
     if(els.stage.classList.contains("active"))return;
     updatePreview();if(els.showButton.disabled)return;
-    const session=++stageSession;
+    pasteRequest++;
+    stageSession++;
     controlsPinned=false;wakeWanted=true;wakeGeneration++;updateStageControls();
+    if(typeof document.activeElement?.blur==="function")document.activeElement.blur();
+    updateKeyboardOffset();
     stageReturnFocus=els.showButton;stageOverflow=document.body.style.overflow;
-    stageBackground=[...document.querySelectorAll("header,main")].map(el=>({el,inert:el.inert}));
+    stageBackground=[...document.querySelectorAll("header,main,footer")].map(el=>({el,inert:el.inert}));
     stageBackground.forEach(({el})=>{el.inert=true;});
     els.stage.classList.add("active");els.stage.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
     els.stageUi.classList.remove("hidden");els.stage.focus({preventScroll:true});
     els.stage.classList.toggle("qr-mode",state.mode==="qr");
     if(state.mode!=="qr"){requestAnimationFrame(()=>fitText(els.stageText,els.stageSurface,Math.min(innerWidth,innerHeight)*.34));startFlash();}else{stopFlash();}
-    updateModeChip();const fullscreenRequest=requestFullscreen();const wakeRequest=requestWake();await Promise.allSettled([fullscreenRequest,wakeRequest]);
-    if(session===stageSession&&els.stage.classList.contains("active"))scheduleStageUiHide();
+    // Start the timer now. A slow browser permission prompt must not undo a later tap to hide controls.
+    updateModeChip();scheduleStageUiHide();
+    await Promise.allSettled([requestFullscreen(),requestWake()]);
   }
   async function closeStage(){
     if(!els.stage.classList.contains("active"))return;
-    const session=++stageSession;stopFlash();els.stage.classList.remove("active");els.stage.setAttribute("aria-hidden","true");document.body.style.overflow=stageOverflow;clearTimeout(stageUiTimer);
+    const session=++stageSession;stopFlash();els.stageNotice.hidden=true;els.stageNotice.textContent="";els.stageNotice.dataset.tone="";els.stage.classList.remove("active");els.stage.setAttribute("aria-hidden","true");document.body.style.overflow=stageOverflow;clearTimeout(stageUiTimer);
     controlsPinned=false;updateStageControls();
     stageBackground.forEach(({el,inert})=>{el.inert=inert;});stageBackground=[];
     const target=stageReturnFocus?.isConnected&&!stageReturnFocus.disabled?stageReturnFocus:els.showButton;
@@ -1814,16 +2097,47 @@ module.exports = QRCode;
   }
   function cycleFlash(){if(state.mode==="qr")return;const modes=["steady","slow","beacon","sos"];setFlash(modes[(modes.indexOf(state.flash)+1)%modes.length],{invoker:els.stageFlashButton});scheduleStageUiHide();}
   function resetAll(){
-    state={...DEFAULTS,message:t("emptyFallback"),language:state.language};els.messageInput.value=state.message;els.qrInput.value=state.qrText;setColor(state.color);setFlash("steady",{skipConfirm:true});saveState();renderMode();els.resetDialog.close();
+    state={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language};els.messageInput.value=state.message;els.qrInput.value=state.qrText;setColor(state.color);setFlash("steady",{skipConfirm:true});saveState();renderMode();renderSaved();els.resetDialog.close();
   }
 
+  function updateKeyboardOffset(){
+    const viewport=window.visualViewport;
+    const focused=document.activeElement;
+    const editing=focused&&(focused.tagName==="TEXTAREA"||focused.tagName==="INPUT");
+    const overlap=viewport?Math.max(0,innerHeight-viewport.height-viewport.offsetTop):0;
+    const offset=editing&&innerWidth<=760&&overlap>=120?overlap:0;
+    document.documentElement.style.setProperty("--keyboard-offset",offset+"px");
+    // Set the fixed bar directly as well, so a stale computed custom property cannot hide it under the keyboard.
+    const bar=els.showButton.closest(".action-row");
+    if(bar)bar.style.bottom=innerWidth<=760?offset+"px":"";
+  }
+  if(window.visualViewport){window.visualViewport.addEventListener("resize",updateKeyboardOffset);window.visualViewport.addEventListener("scroll",updateKeyboardOffset);}
+  document.addEventListener("focusin",updateKeyboardOffset);document.addEventListener("focusout",()=>requestAnimationFrame(updateKeyboardOffset));
   if(reduceMotion.matches&&state.flash!=="steady"){state.flash="steady";saveState();}
   els.messageInput.value=state.message;els.qrInput.value=state.qrText||"";
   applyLanguage();setColor(state.color);renderFlashButtons();renderMode();
-  $("versionBadge").textContent="v"+config.version;
+  $("footerVersion").textContent="v"+config.version;
+  $("buildVersion").textContent=config.version;
+  const built=new Date(JSON.parse($("build-manifest").textContent).generatedAtUtc);
+  $("builtAt").textContent=Number.isFinite(built.getTime())?built.toISOString().slice(0,16).replace("T"," ")+" UTC":"—";
+  // Refit when the preview resizes, including switches between editor layouts.
+  if(typeof ResizeObserver==="function"){
+    new ResizeObserver(()=>{
+      if(state.mode==="message")fitText(els.previewMessage,els.preview,Math.min(180,els.preview.clientHeight*.66));
+    }).observe(els.preview);
+  }
 
   els.messageInput.addEventListener("input",()=>{state.message=els.messageInput.value;saveState();updatePreview();});
-  els.qrInput.addEventListener("input",()=>{state.qrText=els.qrInput.value;saveState();updatePreview();});
+  els.qrInput.addEventListener("input",()=>{pasteRequest++;state.qrText=els.qrInput.value;saveState();updatePreview();});
+  els.pasteQrButton.addEventListener("click",pasteQr);
+  els.saveSignalButton.addEventListener("click",saveSignal);
+  els.removeSavedConfirmButton.addEventListener("click",()=>{
+    if(pendingSavedRemoval>=0&&pendingSavedRemoval<state.savedSignals.length){
+      state.savedSignals.splice(pendingSavedRemoval,1);saveState();renderSaved();
+    }
+    pendingSavedRemoval=-1;dialogOpeners.set(els.removeSavedDialog,els.saveSignalButton);els.removeSavedDialog.close();
+  });
+  els.removeSavedDialog.addEventListener("close",()=>{pendingSavedRemoval=-1;});
   els.messageModeButton.addEventListener("click",()=>{state.mode="message";saveState();renderMode();});
   els.qrModeButton.addEventListener("click",()=>{state.mode="qr";saveState();renderMode();});
   document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{const value=lang==="en"&&b.dataset.valueEn?b.dataset.valueEn:b.dataset.value;els.messageInput.value=value;state.message=value;saveState();updatePreview();}));
@@ -1832,8 +2146,12 @@ module.exports = QRCode;
   els.flashCancelButton.addEventListener("click",()=>{pendingFlash=null;els.flashConfirmDialog.close();});
   els.flashConfirmDialog.addEventListener("close",()=>{pendingFlash=null;if(els.stage.classList.contains("active"))scheduleStageUiHide();});
   els.flashAllowButton.addEventListener("click",()=>{state.flashAcknowledged=true;saveState();const mode=pendingFlash||"slow";pendingFlash=null;els.flashConfirmDialog.close();setFlash(mode,{skipConfirm:true});});
-  els.showButton.addEventListener("click",openStage);els.stageCloseButton.addEventListener("click",closeStage);els.resetButton.addEventListener("click",()=>openDialog(els.resetDialog,els.resetButton));els.resetConfirmButton.addEventListener("click",resetAll);
-  els.helpButton.addEventListener("click",()=>openDialog(els.helpDialog,els.helpButton));
+  els.showButton.addEventListener("click",openStage);els.stageCloseButton.addEventListener("click",closeStage);els.resetButton.addEventListener("click",()=>openDialog(els.resetDialog,els.resetButton));els.mobileResetButton.addEventListener("click",()=>openDialog(els.resetDialog,els.mobileResetButton));els.resetConfirmButton.addEventListener("click",resetAll);
+  els.helpButton.addEventListener("click",()=>{
+    els.helpDialog.querySelectorAll("details[open]").forEach(item=>{item.open=false;});
+    openDialog(els.helpDialog,els.helpButton);
+    els.helpDialog.querySelector(".dialog-body").scrollTop=0;
+  });
   els.languageButton.addEventListener("click",()=>{lang=lang==="ja"?"en":"ja";state.language=lang;saveState();applyLanguage();renderMode();});
   document.querySelectorAll("[data-close-dialog]").forEach(b=>b.addEventListener("click",()=>$(b.dataset.closeDialog).close()));
   document.querySelectorAll("dialog").forEach(d=>{
@@ -1843,13 +2161,13 @@ module.exports = QRCode;
   els.stage.addEventListener("click",e=>{if(e.target.closest("button")||controlsPinned)return;els.stage.focus({preventScroll:true});els.stageUi.classList.toggle("hidden");if(!els.stageUi.classList.contains("hidden"))scheduleStageUiHide();});
   els.stageUi.addEventListener("focusin",scheduleStageUiHide);
   els.stageFlashButton.addEventListener("click",cycleFlash);
-  els.stageFullscreenButton.addEventListener("click",async()=>{if(document.fullscreenElement)await leaveFullscreen();else await requestFullscreen();scheduleStageUiHide();});
+  els.stageFullscreenButton.addEventListener("click",async()=>{scheduleStageUiHide();if(document.fullscreenElement)await leaveFullscreen();else await requestFullscreen();});
   els.stagePinButton.addEventListener("click",()=>{controlsPinned=!controlsPinned;updateStageControls();scheduleStageUiHide();});
   els.stageWakeButton.addEventListener("click",async()=>{
-    if(wakeWanted)await releaseWake();else{wakeWanted=true;updateStageControls();await requestWake();}
     scheduleStageUiHide();
+    if(wakeWanted)await releaseWake();else{wakeWanted=true;updateStageControls();await requestWake();}
   });
-  addEventListener("resize",()=>updatePreview());
+  addEventListener("resize",()=>{updatePreview();updateKeyboardOffset();});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&wakeWanted&&els.stage.classList.contains("active")&&!wakeLock)requestWake();});
   reduceMotion.addEventListener?.("change",()=>{if(reduceMotion.matches&&state.flash!=="steady")setFlash("steady",{skipConfirm:true});});
   document.addEventListener("keydown",e=>{

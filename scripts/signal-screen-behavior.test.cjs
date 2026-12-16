@@ -213,7 +213,10 @@ for (const initial of ['en', 'ja']) test(`${initial}: header remains localized t
     assert.equal(app.el('helpButton').getAttribute('aria-label'), help);
     assert.equal(app.el('helpButton').getAttribute('title'), help);
     assert.equal(app.document.querySelector('[data-i18n="localOnly"]').textContent, ja ? '完全ローカル処理' : 'Fully local processing');
-    assert.equal(app.el('versionBadge').textContent, 'v' + require('../app.config.json').version);
+    assert.equal(app.el('footerVersion').textContent, 'v' + require('../app.config.json').version);
+    assert.equal(app.el('buildVersion').textContent, require('../app.config.json').version);
+    const utc = JSON.parse(app.el('build-manifest').textContent).generatedAtUtc;
+    assert.equal(app.el('builtAt').textContent,new Date(utc).toISOString().slice(0,16).replace('T',' ')+' UTC');
     app.el('helpButton').click(); assert.equal(app.el('helpDialog').open, true);
     app.el('helpDialog').querySelector('[data-close-dialog]').click(); assert.equal(app.el('helpDialog').open, false);
     app.el('languageButton').click();
@@ -463,6 +466,17 @@ test('QR paste refuses oversized UTF-8 data without discarding the current QR', 
   assert.equal(app.el('qrInput').value,'https://example.test/preserved');
   assert.equal(app.run('state.qrText'),'https://example.test/preserved');
 });
+test('late fullscreen completion leaves manually hidden controls hidden', async () => {
+  const app=setup();
+  let finish;
+  app.document.documentElement.requestFullscreen=()=>new Promise(done=>{finish=done;});
+  await open(app);
+  app.el('stageSurface').click();
+  assert.equal(app.el('stageUi').classList.contains('hidden'),true);
+  finish();await app.settle();
+  assert.equal(app.el('stageUi').classList.contains('hidden'),true);
+});
+
 test('delayed clipboard read cannot overwrite text after leaving QR mode', async () => {
   let resolve;const app=setup('en',{navigator:{clipboard:{readText:()=>new Promise(done=>{resolve=done;})}}});
   app.el('qrModeButton').click();app.input(app.el('qrInput'),'original');app.el('pasteQrButton').click();
@@ -481,5 +495,71 @@ test('mobile preset-first order matches document and focus order', () => {
   const field=app.document.querySelector('.panel-body');
   assert.ok(field.children.indexOf(app.el('quickField'))<field.children.indexOf(app.el('messageField')));
 });
+
+
+for (const language of ['ja','en']) {
+  test(language + ': fresh defaults and accessible editor controls follow the locale', () => {
+    const app = setup(language);
+    const ja = language === 'ja';
+    assert.equal(app.el('messageInput').value, ja ? 'ここです' : 'HERE');
+    assert.equal(app.document.querySelector('.mode-switch').getAttribute('aria-label'), ja ? '表示モード' : 'Display mode');
+    assert.equal(app.document.querySelector('.color-button').getAttribute('aria-label'), ja ? '黒' : 'Black');
+    assert.equal(app.document.querySelector('.arrow').getAttribute('aria-label'), ja ? '左矢印' : 'Left arrow');
+    for (const close of app.document.querySelectorAll('.dialog-close')) assert.equal(close.getAttribute('aria-label'), ja ? '閉じる' : 'Close');
+    const reloaded = setup(language, {storage:[['signal-screen:v1',JSON.stringify({message:'集合 A'})]]});
+    assert.equal(reloaded.el('messageInput').value, '集合 A', 'never translate entered content');
+  });
+  test(language + ': About is the final Help item; the repository link cannot join stage focus', async () => {
+    const app = setup(language);
+    const footer = app.document.querySelector('footer');
+    assert.equal(app.document.querySelector('header').querySelector('#versionBadge'), null);
+    assert.equal(footer.querySelector('#footerVersion')?.textContent, 'v'+require('../app.config.json').version);
+    assert.equal(footer.querySelector('a').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-signal-screen');
+    const about = app.el('helpDialog').querySelector('.dialog-body').children.at(-1);
+    assert.equal(about.classList.contains('build-details'), true);
+    assert.equal(about.querySelector('#aboutTitle').textContent, language==='ja'?'アプリ情報':'About this app');
+    assert.equal(about.querySelector('#buildVersion').textContent, require('../app.config.json').version);
+    assert.match(about.querySelector('#builtAt').textContent,/^\d{4}-\d\d-\d\d \d\d:\d\d UTC$/);
+    assert.match(about.textContent,/QRCode for JavaScript/);
+    await open(app);
+    assert.equal(footer.inert, true);
+    app.el('stageCloseButton').click(); await app.settle();
+    assert.equal(footer.inert, false);
+  });
+}
+test('a restored non-steady setting without acknowledgement cannot bypass first-use confirmation', () => {
+  const app=setup('ja',{storage:[['signal-screen:v1',JSON.stringify({flash:'slow',flashAcknowledged:false})]]});
+  assert.equal(app.run('state.flash'),'steady');
+  app.document.querySelector('[data-flash="slow"]').click();
+  assert.equal(app.el('flashConfirmDialog').open,true);
+});
+test('deferred QR paste does not replace newer manual input or a reset session', async () => {
+  for (const action of ['edit','reset','stage','leave-and-return','newer-paste']) {
+    let resolve;
+    const app=setup('en',{navigator:{clipboard:{readText:()=>new Promise(done=>{resolve=done;})}}});
+    app.el('qrModeButton').click(); app.input(app.el('qrInput'),'A');
+    app.el('pasteQrButton').click(); const first=resolve;
+    if(action==='edit')app.input(app.el('qrInput'),'B');
+    if(action==='reset'){app.el('resetButton').click();app.el('resetConfirmButton').click();app.el('qrModeButton').click();}
+    if(action==='stage')await open(app);
+    if(action==='leave-and-return'){app.el('messageModeButton').click();app.el('qrModeButton').click();}
+    if(action==='newer-paste'){app.el('pasteQrButton').click();resolve('B');await app.settle();}
+    const expected=action==='reset'?'':(action==='edit'||action==='newer-paste')?'B':'A';
+    first('late'); await app.settle();
+    assert.equal(app.el('qrInput').value,expected,action);
+    assert.equal(app.run('state.qrText'),expected,action);
+  }
+});
+test('whitespace-only clipboard text preserves the QR; surrounding whitespace cannot truncate it on reload', async () => {
+  let text=' \n ';
+  const app=setup('en',{navigator:{clipboard:{readText:async()=>text}}});
+  app.el('qrModeButton').click();app.input(app.el('qrInput'),'original');app.el('pasteQrButton').click();await app.settle();
+  assert.equal(app.el('qrInput').value,'original');
+  text='  '+'A'.repeat(300)+'\n';
+  app.el('pasteQrButton').click();await app.settle();
+  const reloaded=setup('en',{storage:[...app.storage]});
+  assert.equal(reloaded.el('qrInput').value.trim(),'A'.repeat(300));
+});
+
 
 (async () => { let failed = 0; for (const {name,body} of tests) { try { await body(); console.log('ok - '+name); } catch (error) { failed++; console.error('not ok - '+name+'\n'+error.stack); } } console.log(`${tests.length-failed}/${tests.length} passed`); process.exitCode = failed ? 1 : 0; })();

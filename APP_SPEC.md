@@ -27,7 +27,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - Presets for short messages and four directions.
 - Save up to three custom text/color signals in LocalStorage; selecting one restores its message and background without modifying the active flash mode. Removal requires confirmation.
 - QR Paste is activated only by the user, reads the Clipboard API when available, and falls back to manual paste guidance when unavailable or denied.
-- Mobile editor shows a compact preview, puts presets before freeform text entry, and exposes a preview Reset control.
+- Mobile editor shows a compact preview, puts presets before freeform text entry, and places Reset next to the mode switch, outside the sign.
 - Mobile action bar reacts to visual viewport occlusion by the on-screen keyboard.
 - Full-stage API/Wake Lock notifications are visible on the stage, and auto-dismiss.
 - Automatic white/black foreground contrast.
@@ -36,7 +36,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - First non-steady selection requires an in-app safety confirmation.
 - Fullscreen API is progressive enhancement.
 - Screen Wake Lock is progressive enhancement. Manual Off persists for the current display session, including tab visibility changes; obsolete acquisitions are released.
-- Settings, QR content, current text, and saved signals persist in LocalStorage.
+- Settings, QR content, current text, and saved signals persist where LocalStorage is available. The initial message follows the browser language; changing the interface language preserves user input.
 - Japanese/English switch without reload; the header shows EN in Japanese and JA in English, with localized target-language and Help accessible names/titles.
 - Core functionality works from `file://`.
 
@@ -61,7 +61,8 @@ A user can enter a short message or choose a preset, choose a signal color and o
 ## 8. UX
 - Mobile-first from 320px.
 - Mobile primary action is safe-area-aware and fixed at the bottom.
-- Desktop shows preview/settings and usage tips side by side.
+- Desktop places the preview and Show button beside the controls, with usage tips below. The initial Show button fits in short desktop windows.
+- The header has a separate Help button and no version label. The last Help section uses config and build metadata for the version and UTC time, and includes both MIT notices offline. The desktop footer lists version, MIT License, and the repository. Phones hide the footer and local-processing badge.
 - Visible focus and keyboard access; display controls isolate keyboard focus from the editor and return focus to Show on exit.
 - Escape dismisses only the topmost confirmation before closing the display.
 - Reset discloses QR and saved-signal deletion, keeps the language, and restores a localized default message.
@@ -69,7 +70,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - Dialog dismissal restores the current visible opener without scrolling or activating it. If resizing hides Reset, fall back to a visible enabled Show control, then an available header control; delayed close events never steal newer valid focus or a newer modal.
 - The local-processing badge keeps its shield/check artwork; the app logo is unchanged. Its English label is “Fully local processing”, matching 完全ローカル処理.
 - No dark-mode switch.
-- Full-stage controls auto-hide after a short delay, unless focused or protected by an open dialog.
+- Full-stage controls auto-hide after a short delay, unless focused or protected by an open dialog. Hidden buttons cannot intercept taps. Keyboard focus reveals controls even after hiding.
 - Session-only Pin controls defaults off, exposes aria-pressed, and prevents both auto-hide and background-tap hiding until unpinned or closed.
 
 ## 9. Browser target
@@ -77,7 +78,7 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 
 ## 10. Release integrity
 - The GitHub Pages build is generated from the current source; checked-in distribution snapshots may lag behind a pull request.
-- The PR CI validates release packaging through `scripts/package-release.ps1` before merging. The post-merge release workflow publishes versioned HTML downloads, a ZIP, SHA-256 hashes, screenshots, and the first-party and third-party license notices after validation succeeds.
+- The PR CI validates release packaging through `scripts/package-release.ps1` before merging. The post-merge release workflow skips already published versions. For a new version it publishes versioned HTML downloads, a ZIP, SHA-256 hashes, screenshots, and the first-party and third-party license notices after validation succeeds.
 - README and the release must identify the same version and limitations.
 
 ## 11. Acceptance criteria
@@ -88,9 +89,10 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 - `connect-src 'none'` exists.
 - 320px layout has no horizontal overflow.
 - Short signals (e.g. ここです / HERE) stay on one line when readable at the available width; long messages and explicit newlines wrap.
-- Mobile Reset is reachable regardless of whether text or QR mode is active.
+- Mobile Reset is reachable in both modes and never obscures the QR quiet zone.
+- With reduced motion on, explicit line breaks still fit the preview and display without a font-size transition.
 - Saved signal create/apply/remove survives reload; storage is local; saved-signal removal and full Reset require confirmation.
-- Paste is a user-initiated clipboard read; denied or unsupported access never clears the existing QR input.
+- Paste is a user-initiated clipboard read; denied or unsupported access never clears the existing QR input. A late result must not overwrite a newer paste, edit, display session, mode change, or reset.
 - Warnings are visible while the full-screen stage is active.
 - Flashes never activate when reduced-motion is active.
 - At 393×252, Help outside-wheel input does not move the page; Reset and flashing confirmation Close/Cancel/action buttons remain reachable, with internal text scrolling.

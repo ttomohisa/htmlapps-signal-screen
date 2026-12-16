@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "builder": "single-html-app-template/1.0",
-  "generatedAtUtc": "2026-11-14T01:02:43.2802192Z",
+  "generatedAtUtc": "2026-12-16T10:59:26.9685697Z",
   "app": {
     "name": "Signal Screen",
     "slug": "signal-screen",
-    "version": "1.0.4"
+    "version": "1.1.0"
   },
   "dependencies": []
 }

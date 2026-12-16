@@ -38,13 +38,16 @@ async function main() {
         if (await page.locator('html').getAttribute('lang') !== shot.lang) {
           await page.locator('#languageButton').click();
         }
-        assert.equal(await page.locator('#versionBadge').innerText(),
-          'v' + JSON.parse(fs.readFileSync(path.join(root, 'app.config.json'), 'utf8')).version);
+        const version = JSON.parse(fs.readFileSync(path.join(root, 'app.config.json'), 'utf8')).version;
+        assert.equal(await page.locator('header').innerText().then(text => text.includes(version)), false);
+        assert.equal(await page.locator('#footerVersion').textContent(), 'v' + version);
+        assert.equal(await page.locator('#helpDialog #buildVersion').textContent(), version);
+        assert.equal(await page.locator('#previewMessage').innerText(), shot.lang === 'ja' ? 'ここです' : 'HERE');
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           shot.file + ': horizontal overflow');
         await page.screenshot({
           path: path.join(root, 'assets', shot.file),
-          fullPage: true,
+          fullPage: !shot.mobile,
           animations: 'disabled'
         });
         assert.deepEqual(errors, [], shot.file + ': browser exceptions');
