@@ -11,7 +11,7 @@ const appUrl = pathToFileURL(path.join(root, 'dist', 'index.html')).href;
 const shots = [
   { file: 'screenshot.png', lang: 'ja', width: 1360, height: 900, mobile: false },
   { file: 'screenshot-en.png', lang: 'en', width: 1360, height: 900, mobile: false },
-  { file: 'screenshot-mobile.png', lang: 'ja', width: 393, height: 852, mobile: true }
+  { file: 'screenshot-mobile.png', lang: 'ja', width: 412, height: 915, mobile: true }
 ];
 
 async function main() {

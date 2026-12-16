@@ -21,6 +21,10 @@ async function main() {
         await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
         await page.locator('#languageButton').waitFor();
         if(await page.locator('html').getAttribute('lang')!==language)await page.locator('#languageButton').click();
+        if(width<=760&&height>=780){
+          const sign=await page.locator('#preview').boundingBox();
+          assert.ok(sign.height>=230&&sign.height<=234,label+': match the taller published preview');
+        }
         const badge=page.locator('[data-i18n="localOnly"]');
         assert.equal(await badge.innerText(),language==='ja'?'完全ローカル処理':'Fully local processing');
         assert.equal(await badge.isVisible(), width > 760, label+': preserve existing mobile badge hiding');
@@ -38,9 +42,9 @@ async function main() {
           const arrow=await page.locator('#arrowGrid .arrow').first().boundingBox(),bar=await page.locator('.action-row').boundingBox();
           assert.ok(arrow.y+arrow.height<=bar.y,label+': phone actions do not cover arrows on arrival');
           const presets=await page.locator('#presetGrid').boundingBox();
-          assert.ok(presets.y+presets.height<=bar.y,label+': phone actions do not cover presets on arrival');
+          if(height>=700)assert.ok(presets.y+presets.height<=bar.y,label+': phone actions do not cover presets on arrival');
           if(width<=500) {
-            const field=await page.locator(height>=852?'#colorField':'#messageInput').boundingBox();
+            const field=await page.locator('#messageInput').boundingBox();
             assert.ok(field.y+field.height<=bar.y,label+': initial controls above the fixed action');
           }
         }
@@ -97,15 +101,14 @@ async function main() {
 
         const left=page.locator('#arrowGrid .arrow').first(), next=page.locator('#stageSavedNext');
         const input=page.locator('#messageInput');
+        assert.equal(await page.locator('#arrowOnlyButton').count(),0,label+': no second arrow mode');
         await input.fill('Gate A\n集合');
         await left.click();
-        assert.equal(await input.inputValue(),'Gate A\n集合 ←',label+': append preserves lines and prior text');
-        await page.locator('#arrowOnlyButton').click();
-        await left.click();
-        assert.equal(await input.inputValue(),'←',label+': arrow-only replacement');
-        await input.fill('A'.repeat(59));
-        await left.click();await left.click();
-        assert.equal(await input.inputValue(),'A'.repeat(59)+'←',label+': never truncate at the limit');
+        assert.equal(await input.inputValue(),'←',label+': one tap replaces a multiline message');
+        await input.fill('A'.repeat(60));await left.click();
+        assert.equal(await input.inputValue(),'←',label+': one tap also replaces a full message');
+        await page.locator('#presetGrid .preset').first().click();
+        assert.equal(await input.inputValue(),language==='ja'?'ここです':'HERE',label+': a scrolled-to preset works');
         await input.evaluate(field=>{
           field.dispatchEvent(new CompositionEvent('compositionstart'));
           field.value='しゅうごう';
@@ -115,7 +118,7 @@ async function main() {
           field.value='集合';
           field.dispatchEvent(new CompositionEvent('compositionend',{data:'集合'}));
         });
-        await left.click();assert.equal(await input.inputValue(),'集合 ←',label+': append after composition');
+        await left.click();assert.equal(await input.inputValue(),'←',label+': replace after composition');
 
         // Under reduced motion, a CSS transition must not interfere with synchronous fit measurement.
         await page.locator('#messageInput').fill('Gate A\nGate B\nGate C\nGate D');

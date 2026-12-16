@@ -504,7 +504,7 @@ for (const language of ['ja','en']) {
     assert.equal(app.el('messageInput').value, ja ? 'ここです' : 'HERE');
     assert.equal(app.document.querySelector('.mode-switch').getAttribute('aria-label'), ja ? '表示モード' : 'Display mode');
     assert.equal(app.document.querySelector('.color-button').getAttribute('aria-label'), ja ? '黒' : 'Black');
-    assert.equal(app.document.querySelector('.arrow').getAttribute('aria-label'), ja ? '左矢印を追加' : 'Add left arrow');
+    assert.equal(app.document.querySelector('.arrow').getAttribute('aria-label'), ja ? '左矢印に置き換え' : 'Replace with left arrow');
     for (const close of app.document.querySelectorAll('.dialog-close')) assert.equal(close.getAttribute('aria-label'), ja ? '閉じる' : 'Close');
     const reloaded = setup(language, {storage:[['signal-screen:v1',JSON.stringify({message:'集合 A'})]]});
     assert.equal(reloaded.el('messageInput').value, '集合 A', 'never translate entered content');
@@ -571,47 +571,31 @@ const drafts = [
   {message:'Gate C', color:'#0a7a45'}
 ];
 const testInput = (app,selection) => app.document.querySelector(selection);
-const appendButton = app=>testInput(app,'.arrow[data-value="→"]');
+const rightArrow = app=>testInput(app,'.arrow[data-value="→"]');
 const seed = extra => [[storageKey,JSON.stringify({savedSignals:drafts,...extra})]];
-
-test('arrows append without replacing text, preserve newlines, and can be used alone', () => {
-  const app=setup('ja'), input=app.el('messageInput'), button=appendButton(app);
-  for(const [start,end] of [['集合','集合 →'],['集合\nA','集合\nA →'],['集合\n','集合\n→'],[' Gate A  ',' Gate A  →'],['','→'],[' \t ','→']]){
-    app.input(input,start);button.click();
-    assert.equal(input.value,end);
-    assert.equal(persisted(app).message,end);
-    assert.equal(app.el('previewMessage').textContent,end.trim());
+test('every direction is a one-tap preset that replaces the entire draft', () => {
+  const app=setup('ja'), input=app.el('messageInput');
+  assert.equal(app.el('arrowOnlyButton'),null,'no alternate mode or toggle');
+  for(const [index,direction] of ['←','↑','↓','→'].entries()){
+    const inputButton=app.document.querySelectorAll('.arrow')[index];
+    for(const previous of ['','集合 A','集合 A\nGate B','😀'.repeat(30)]){
+      app.input(input,previous);inputButton.click();
+      assert.equal(input.value,direction);assert.equal(persisted(app).message,direction);
+      assert.equal(app.el('previewMessage').textContent,direction);
+    }
   }
-  const preset=testInput(app,'.preset');
-  preset.click();assert.equal(input.value,'ここです','preset intentionally replaces the message');
+  rightArrow(app).click();
+  const reopened=setup('ja',{storage:[...app.storage]});assert.equal(reopened.el('messageInput').value,'→');
+  testInput(app,'.preset').click();assert.equal(input.value,'ここです','word preset also replaces the message');
 });
 
-test('explicit arrow-only mode replaces text and typing resets to append', () => {
-  const app=setup('ja'), field=app.el('messageInput');
-  app.input(field,'集合 A');app.el('arrowOnlyButton').click();appendButton(app).click();
-  assert.equal(field.value,'→');assert.equal(persisted(app).message,'→');
-  assert.equal(app.el('arrowOnlyButton').getAttribute('aria-pressed'),'true');
-  app.input(field,'集合 B');assert.equal(app.el('arrowOnlyButton').getAttribute('aria-pressed'),'false');
-  appendButton(app).click();assert.equal(field.value,'集合 B →');
-});
-
-test('arrow length limit handles UTF-16 pairs and never trims non-empty user text', () => {
-  const app=setup(), input=app.el('messageInput'), button=appendButton(app);
-  const text='😀'.repeat(29)+'A';
-  app.input(input,text);button.click();
-  assert.equal(input.value,text+'→');assert.equal(input.value.length,60);
-  button.click();assert.equal(input.value,text+'→');
-  assert.equal(persisted(app).message,text+'→');
-  assert.match(app.el('statusLine').textContent,/60/);
-});
-
-test('a composition is preserved if a toolbar click occurs before the conversion completes',()=>{
+test('quick presets do not interrupt an ongoing composition',()=>{
   const app=setup('ja'), field=app.el('messageInput');
   field.dispatch('compositionstart');app.input(field,'しゅうごう');
-  appendButton(app).click();testInput(app,'.preset').click();
+  rightArrow(app).click();testInput(app,'.preset').click();
   assert.equal(field.value,'しゅうごう');assert.equal(persisted(app).message,'ここです');
-  field.value='集合';field.dispatch('compositionend');appendButton(app).click();
-  assert.equal(field.value,'集合 →');
+  field.value='集合';field.dispatch('compositionend');rightArrow(app).click();
+  assert.equal(field.value,'→');assert.equal(persisted(app).message,'→');
 });
 
 for (const language of ['ja','en']) {

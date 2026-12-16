@@ -13,7 +13,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 ## 3. Core user flow
 1. Open locally or on GitHub Pages.
 2. Choose Text & arrows or QR mode.
-3. In text mode, enter up to 60 UTF-16 code units, append a direction arrow, optionally choose Arrow only, or replace the text with a preset. In QR mode, enter up to 300 UTF-8 bytes.
+3. In text mode, enter up to 60 UTF-16 code units, or tap a text preset or direction arrow to replace the draft. In QR mode, enter up to 300 UTF-8 bytes.
 4. In text mode, pick one of six high-contrast background colors.
 5. Optionally choose Slow, Beacon, or SOS flashing after the first-use safety confirmation. QR mode never flashes.
 6. Press **Show full screen**.
@@ -24,10 +24,10 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - Local QR generation for URLs and short UTF-8 text with a 4-module quiet zone.
 - QR mode uses fixed black modules on white and disables flashing for scan reliability.
 - Auto-fit message size in preview and stage using a stable content box; short (up to 12 characters) single-line messages are fitted on one line when readable, and otherwise wrap; explicit multiline input is preserved.
-- A separate append-arrow row preserves existing text and line breaks. At the limit, it never trims the draft. Appending or replacing does not interrupt a composition. Arrow-only mode explicitly replaces the text and resets to append when the user types or picks a preset.
+- One tap on a direction arrow replaces the entire draft with that arrow. Text presets also replace it. Quick controls do not interrupt an ongoing text composition.
 - Save up to three custom text/color signals in LocalStorage; selecting one restores its message and background without modifying the active flash mode. Removal requires confirmation. While showing a text sign, previous and next traverse saved signals in order with wraparound. A single saved entry needs only Show saved signal. Switches use steady mode and do not change editor text, color or flash settings. No saved selector in QR mode.
 - QR Paste is activated only by the user, reads the Clipboard API when available, and falls back to manual paste guidance when unavailable or denied. Keep QR on this device is on by default as before; disabling it removes the stored QR but keeps the current content in memory only. Reload or page exit clears temporary content. Clear QR only removes the QR without affecting the text, saved signals, mode, or preferences.
-- Mobile editor shows a compact preview, puts text entry before the adjacent arrow and preset controls, and places Reset next to the mode switch, outside the sign.
+- Mobile editor shows a taller preview on normal-height phones and a smaller one in short windows, puts text entry before the adjacent arrow and preset controls, and places Reset next to the mode switch, outside the sign.
 - Mobile action bar reacts to visual viewport occlusion by the on-screen keyboard.
 - Full-stage API/Wake Lock notifications are visible on the stage, and auto-dismiss.
 - Automatic white/black foreground contrast.

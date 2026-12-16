@@ -75,21 +75,14 @@
     #savedField .label-row{margin-bottom:0}#savedField+#flashField{margin-top:8px}
     textarea{display:block;width:100%;min-height:78px;padding:10px 12px;resize:vertical;border:1px solid var(--line-strong);border-radius:6px;background:#fff;font-size:16px;line-height:1.45}
     textarea:hover{border-color:var(--muted)}
-    .message-tools{margin-top:2px}
-    .arrow-tools{display:flex;align-items:center;gap:6px;margin-top:4px}
-    .arrow-tools .tool-grid{flex:1;min-width:0}
-    .group-title{font-size:12px;font-weight:700;color:var(--muted)}
-    #arrowLabel{display:block;color:var(--text);line-height:18px}
+    .message-tools{margin-top:10px}
+    .quick-label{font-size:13px;font-weight:700}
+    .quick-rows{display:grid;gap:5px}
     .tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-    .arrow,.preset,.arrow-mode{min-height:44px;padding:6px 4px;border:0;border-radius:5px;font-size:13px;font-weight:650}
+    .arrow,.preset{min-height:44px;padding:6px 4px;border:0;border-radius:5px;font-size:13px;font-weight:650}
     .arrow{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
     .arrow svg{width:22px;height:22px}
     .arrow:hover{background:#d3e9e1}
-    .arrow-mode{flex:0 0 auto;min-width:74px;padding-inline:7px;background:transparent;color:var(--muted);font-size:12px}
-    .arrow-mode:hover{background:var(--surface-muted)}
-    .arrow-mode[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-    .preset-tools{margin-top:8px}
-    .preset-tools .group-title{display:block;margin-bottom:4px}
     .preset{background:var(--surface-muted)}
     .preset:hover{background:#e4e6e1}
     .qr-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;margin-top:6px}
@@ -191,7 +184,7 @@
       main{padding-top:12px;padding-bottom:calc(92px + env(safe-area-inset-bottom) + var(--keyboard-offset,0px))}.intro{margin-bottom:12px}
       .editor{background:none;border:0;border-radius:0;padding:0;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"mode" "sign" "fields";grid-template-rows:auto auto 1fr}
       .mode-switch,.segmented{background:#e6e8e3}
-      .preview-reset{display:grid}.preview{min-height:0;height:clamp(144px,26dvh,220px)}
+      .preview-reset{display:grid}.preview{min-height:0;height:clamp(180px,32dvh,232px)}
       .preset{background:#e9ebe6}
       .saved-item{background:var(--surface)}
       .qr-tools{gap:5px}
@@ -205,15 +198,14 @@
     }
     @media (max-width:500px) and (min-height:521px){
       main{padding-top:10px}.intro{margin-bottom:10px}.editor{gap:10px}
-      .editor:has(#messageModeButton[aria-pressed="true"]) .preview{height:clamp(100px,17dvh,180px)}
       #messageInput{min-height:68px}
     }
     @media (max-width:360px){
       .tool-grid,.color-grid{gap:5px}.preset,.mode-button{font-size:12px}.segment{font-size:11px}.intro p{font-size:13px}
       .hint{font-size:11px}#qrField .label-row{gap:3px}.subtle-button{padding-inline:6px}
-      .message-tools{margin-top:0}.arrow-tools{margin-top:3px}
-      .preset-tools{margin-top:6px}.preset-tools .group-title{margin-bottom:3px}
+      .message-tools{margin-top:8px}
       #qrInput{min-height:66px}
+      .qr-options{margin-top:0}
     }
     @media (max-height:520px){
       .app-header{position:static}.header-inner{min-height:50px;padding-block:3px}
@@ -229,6 +221,9 @@
       .preview{min-height:0}
     }
     @media (max-height:520px) and (pointer:coarse){.local-badge,footer{display:none}}
+    @media (max-width:760px) and (max-height:619px){
+      .preview{height:clamp(132px,calc(100dvh - 416px),188px)}
+    }
     @media (max-width:760px) and (max-height:420px){
       .preview{height:clamp(112px,38dvh,160px)}
       .editor{gap:8px}
@@ -287,20 +282,19 @@
         <div class="label-row"><label for="messageInput" data-i18n="messageLabel">表示する文字</label><span class="hint" id="charCount">4 / 60</span></div>
         <textarea id="messageInput" maxlength="60" spellcheck="false" aria-describedby="charCount">ここです</textarea>
       </div>
-      <div class="field message-tools" id="quickField">
-        <span class="group-title" id="arrowLabel">矢印を追加</span>
-        <div class="arrow-tools">
-          <div class="tool-grid" id="arrowGrid" role="group" aria-labelledby="arrowLabel">
+      <div class="field message-tools" id="quickField" role="group" aria-labelledby="quickLabel" aria-describedby="quickHint">
+        <div class="label-row">
+          <span class="quick-label" id="quickLabel" data-i18n="quickLabel">定型文・矢印</span>
+          <span class="hint" id="quickHint" data-i18n="quickHint">入力を置き換え</span>
+        </div>
+        <div class="quick-rows">
+          <div class="tool-grid" id="arrowGrid">
             <button class="arrow" type="button" data-value="←"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
             <button class="arrow" type="button" data-value="↑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
             <button class="arrow" type="button" data-value="↓"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
             <button class="arrow" type="button" data-value="→"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
           </div>
-          <button class="arrow-mode" id="arrowOnlyButton" type="button" aria-pressed="false" aria-controls="arrowGrid" data-i18n="arrowOnly">矢印だけ</button>
-        </div>
-        <div class="preset-tools">
-          <span class="group-title" id="presetLabel" data-i18n="quickLabel">定型文に置き換え</span>
-          <div class="tool-grid" id="presetGrid" role="group" aria-labelledby="presetLabel">
+          <div class="tool-grid" id="presetGrid">
             <button class="preset" type="button" data-value="ここです" data-value-en="HERE" data-i18n="presetHere">ここです</button>
             <button class="preset" type="button" data-value="助けて" data-value-en="HELP" data-i18n="presetHelp">助けて</button>
             <button class="preset" type="button" data-value="SOS">SOS</button>
@@ -475,8 +469,8 @@ __QR_CODE_JS__
       helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが出ます。上部の矢印で保存した合図に切り替えられます。切り替えた合図は点滅せず、編集中の文字と色は変わりません。操作の固定と画面維持は表示を閉じると元に戻ります。",
       brandMeta:"待ち合わせや会場の案内に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLか短い文章を入力してください",qrTooLong:"QRコードに入れる内容はUTF-8で300バイトまでです。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",intro:"文字や矢印、QRコードを大きく表示します。",localOnly:"完全ローカル処理",
       savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
-      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"定型文に置き換え",
-      arrowLabel:"矢印を追加",arrowReplaceLabel:"矢印に置き換え",arrowOnly:"矢印だけ",arrowLimit:"60文字までです。文字を減らして矢印を追加してください。",addArrow:"{direction}を追加",replaceArrow:"{direction}に置き換え",
+      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"定型文・矢印",quickHint:"入力を置き換え",
+      replaceArrow:"{direction}に置き換え",
       rememberQr:"QRの内容を保存",clearQr:"QRだけ消去",qrTemporary:"ページを閉じるか再読み込みすると消えます。",qrCleared:"QRの内容を消去しました",qrStorageUnavailable:"ブラウザーの保存内容を更新できませんでした。開き直すと以前のQRが残っている場合があります。",
       savedPrev:"前の合図",savedNext:"次の合図",savedShow:"保存した合図を表示",savedAvailable:"保存 {n}件",presetHere:"ここです",presetHelp:"助けて",presetStop:"止まって",
       colorLabel:"背景色",flashLabel:"点滅",flashOff:"なし",flashSlow:"ゆっくり",flashBeacon:"ビーコン",
@@ -485,7 +479,7 @@ __QR_CODE_JS__
       tipBrightnessTitle:"画面の明るさ",tipBrightness:"屋外では端末の設定で明るさを調整してください。",
       tipContrastTitle:"文字と背景の色",tipContrast:"文字色は背景に合わせて自動で切り替わります。",tipWakeTitle:"スリープを防ぐ",tipWake:"対応端末では、表示中の「画面維持」でスリープを防げます。",
       stageHint:"画面をタップすると操作ボタンを表示 / 非表示",stagePinnedHint:"操作ボタンを固定中。解除すると自動で隠れます",pinControls:"操作を固定",stageFlash:"点滅切替",fullscreen:"全画面",keepAwake:"画面維持",modeQrStage:"QR表示",modeSteady:"固定表示",modeSlow:"ゆっくり点滅",modeBeacon:"ビーコン",modeSos:"SOS点滅",
-      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力し、必要に応じて矢印を足します。「矢印だけ」や定型文を選ぶと文字を置き換えられます。文字と背景色の組み合わせは3件まで保存できます。",
+      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するか、定型文・矢印を選びます。定型文や矢印を押すと、入力中の文字は置き換わります。文字と背景色の組み合わせは3件まで保存できます。",
       helpQrTitle:"QR表示",helpQr:"URLや短い文章を入力します（UTF-8で300バイトまで）。「貼り付け」を押したときだけクリップボードを読み取ります。QRコードは白地に黒で表示し、点滅しません。",
       helpFlashTitle:"点滅について",helpFlash:"光に敏感な方が近くにいるときは、点滅を使わないでください。端末で動きを減らす設定が有効なときは点滅しません。",
       helpPrivacyTitle:"プライバシー",helpPrivacy:"入力内容を外部に送信しません。QRの保存をオフにすると、このページを閉じるか再読み込みするまでだけ使えます。「QRだけ消去」では、ほかの合図は消えません。",
@@ -502,8 +496,8 @@ __QR_CODE_JS__
       helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide controls. Use the top arrows to switch saved signals without flashing or changing the editor. Pin controls and Keep awake reset when you close the display.",
       brandMeta:"For meetups and event signs",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or short message",qrTooLong:"Use up to 300 UTF-8 bytes for a QR code.",qrGenerateError:"Could not generate the QR code. Try shorter content.",intro:"Show text, arrows, or a QR code full screen.",localOnly:"Fully local processing",
       savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
-      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Replace with a preset",
-      arrowLabel:"Add an arrow",arrowReplaceLabel:"Replace with an arrow",arrowOnly:"Arrow only",arrowLimit:"Remove some text to add an arrow (60-character limit).",addArrow:"Add {direction}",replaceArrow:"Replace with {direction}",
+      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signs",quickHint:"Replaces the text",
+      replaceArrow:"Replace with {direction}",
       rememberQr:"Keep QR on this device",clearQr:"Clear QR only",qrTemporary:"Cleared when you close or reload this page.",qrCleared:"QR content cleared",qrStorageUnavailable:"Could not update browser storage. The old QR may still appear when you reopen this page.",
       savedPrev:"Previous saved signal",savedNext:"Next saved signal",savedShow:"Show saved signal",savedAvailable:"{n} saved",presetHere:"HERE",presetHelp:"HELP",presetStop:"STOP",
       colorLabel:"Background",flashLabel:"Flash pattern",flashOff:"Off",flashSlow:"Slow",flashBeacon:"Beacon",
@@ -512,7 +506,7 @@ __QR_CODE_JS__
       tipBrightnessTitle:"Screen brightness",tipBrightness:"Adjust the brightness on your device, especially outdoors.",
       tipContrastTitle:"Text and background",tipContrast:"Text switches between black and white to suit the background.",tipWakeTitle:"Keep awake",tipWake:"On supported devices, Keep awake helps prevent sleep.",
       stageHint:"Tap the screen to show or hide controls",stagePinnedHint:"Controls are pinned. Unpin to resume auto-hide",pinControls:"Pin controls",stageFlash:"Flash mode",fullscreen:"Full screen",keepAwake:"Keep awake",modeQrStage:"QR display",modeSteady:"Steady",modeSlow:"Slow flash",modeBeacon:"Beacon",modeSos:"SOS pattern",
-      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message, then add an arrow if you need one. Arrow only and text presets replace your text. You can save up to three messages with their colors.",
+      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message or tap a preset or arrow to replace the text. You can save up to three messages with their colors.",
       helpQrTitle:"QR display",helpQr:"Enter a URL or short message (up to 300 UTF-8 bytes). Only Paste reads the clipboard. QR codes stay black on white and never flash.",
       helpFlashTitle:"Flashing light",helpFlash:"Avoid flashing light around people who are sensitive to it. Flashing is disabled when your device requests reduced motion.",
       helpPrivacyTitle:"Privacy",helpPrivacy:"Nothing you enter is uploaded. Turn off QR storage to keep the current QR only until you leave or reload. Clear QR only leaves your other signals alone.",
@@ -526,7 +520,7 @@ __QR_CODE_JS__
 
   const $ = (id) => document.getElementById(id);
   const els = {
-    languageButton:$("languageButton"),helpButton:$("helpButton"),helpDialog:$("helpDialog"),messageInput:$("messageInput"),charCount:$("charCount"),arrowLabel:$("arrowLabel"),arrowOnlyButton:$("arrowOnlyButton"),
+    languageButton:$("languageButton"),helpButton:$("helpButton"),helpDialog:$("helpDialog"),messageInput:$("messageInput"),charCount:$("charCount"),
     messageModeButton:$("messageModeButton"),qrModeButton:$("qrModeButton"),messageField:$("messageField"),quickField:$("quickField"),colorField:$("colorField"),flashField:$("flashField"),qrField:$("qrField"),qrInput:$("qrInput"),qrByteCount:$("qrByteCount"),qrNote:$("qrNote"),rememberQr:$("rememberQr"),clearQrButton:$("clearQrButton"),qrTemporary:$("qrTemporary"),
     preview:$("preview"),previewMessage:$("previewMessage"),qrPreviewWrap:$("qrPreviewWrap"),qrPreview:$("qrPreview"),qrEmpty:$("qrEmpty"),colorGrid:$("colorGrid"),flashSegments:$("flashSegments"),flashWarning:$("flashWarning"),
     showButton:$("showButton"),resetButton:$("resetButton"),mobileResetButton:$("mobileResetButton"),resetDialog:$("resetDialog"),resetConfirmButton:$("resetConfirmButton"),statusLine:$("statusLine"),
@@ -537,7 +531,7 @@ __QR_CODE_JS__
   };
   const dialogOpeners = new WeakMap();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let pasteRequest = 0, composingMessage = false, arrowOnly = false;
+  let pasteRequest = 0, composingMessage = false;
   let stageSavedIndex = -1, stageFlashOverride = null;
   let state = loadState();
   let lang = resolveLanguage(state.language);
@@ -618,31 +612,11 @@ __QR_CODE_JS__
     els.rememberQr.checked=state.rememberQr;
     els.qrTemporary.hidden=state.rememberQr;
   }
-  function updateArrowMode(){
-    const key=arrowOnly?"replaceArrow":"addArrow";
-    els.arrowLabel.textContent=t(arrowOnly?"arrowReplaceLabel":"arrowLabel");
-    els.arrowOnlyButton.setAttribute("aria-pressed",String(arrowOnly));
-    document.querySelectorAll(".arrow").forEach((button,i)=>{
-      const direction=t("arrows")[i];
-      button.setAttribute("aria-label",t(key).replace("{direction}",lang==="en"?direction.toLowerCase():direction));
-    });
-  }
   function replaceMessage(value){
     els.messageInput.value=value;state.message=value;saveState();updatePreview();
   }
   function commitMessageEdit(){
-    if(arrowOnly){arrowOnly=false;updateArrowMode();}
     state.message=els.messageInput.value;saveState();updatePreview();
-  }
-  function useArrow(arrow){
-    if(composingMessage)return;
-    if(arrowOnly){replaceMessage(arrow);return;}
-    const input=els.messageInput.value;
-    const message=input.trim()?input:"";
-    // Preserve the existing text and line breaks; separate the arrow only if there is room.
-    if(message.length>=60){showStatus(t("arrowLimit"),"warn");return;}
-    const space=message&&message.length<59&&!/\s$/.test(message)?" ":"";
-    replaceMessage(message+space+arrow);
   }
   function resolveLanguage(value){if(value==="ja"||value==="en")return value;return navigator.language.toLowerCase().startsWith("ja")?"ja":"en";}
   function t(key){return translations[lang][key]||key;}
@@ -661,7 +635,10 @@ __QR_CODE_JS__
       b.setAttribute("aria-label",t("colors")[i]);
       b.style.setProperty("--ink",foregroundFor(b.dataset.color));
     });
-    updateArrowMode();
+    document.querySelectorAll(".arrow").forEach((button,i)=>{
+      const direction=t("arrows")[i];
+      button.setAttribute("aria-label",t("replaceArrow").replace("{direction}",lang==="en"?direction.toLowerCase():direction));
+    });
     document.querySelectorAll(".dialog-close").forEach(b=>b.setAttribute("aria-label",lang==="ja"?"閉じる":"Close"));
     els.stageCloseButton.setAttribute("aria-label",lang==="ja"?"閉じる":"Close");
     els.stage.setAttribute("aria-label",t("showFullscreen"));
@@ -791,7 +768,6 @@ __QR_CODE_JS__
       apply.append(swatch,name);
       apply.addEventListener("click",()=>{
         if(composingMessage)return;
-        arrowOnly=false;updateArrowMode();
         els.messageInput.value=item.message;state.message=item.message;setColor(item.color);
       });
       const remove=document.createElement("button");remove.className="saved-remove";remove.setAttribute("type","button");remove.setAttribute("aria-label",t("removeSaved")+": "+item.message);
@@ -981,7 +957,7 @@ __QR_CODE_JS__
   function cycleFlash(){if(state.mode==="qr")return;const modes=["steady","slow","beacon","sos"];setFlash(modes[(modes.indexOf(currentStageFlash())+1)%modes.length],{invoker:els.stageFlashButton});scheduleStageUiHide();}
   function resetAll(){
     state={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language,rememberQr:state.rememberQr};
-    arrowOnly=false;updateArrowMode();discardQrText();
+    discardQrText();
     const saved=saveQr("clear");
     els.messageInput.value=state.message;setColor(state.color);setFlash("steady",{skipConfirm:true});
     renderMode();els.resetDialog.close();
@@ -1021,8 +997,6 @@ __QR_CODE_JS__
     if(composingMessage||event.isComposing){updatePreview();return;}
     commitMessageEdit();
   });
-  els.arrowOnlyButton.addEventListener("click",()=>{if(!composingMessage){arrowOnly=!arrowOnly;updateArrowMode();}});
-  document.querySelectorAll(".arrow").forEach(button=>button.addEventListener("click",()=>useArrow(button.dataset.value)));
   els.qrInput.addEventListener("input",()=>{
     pasteRequest++;state.qrText=els.qrInput.value;
     const saved=saveQr("content");updatePreview();
@@ -1060,9 +1034,8 @@ __QR_CODE_JS__
   els.removeSavedDialog.addEventListener("close",()=>{pendingSavedRemoval=-1;});
   els.messageModeButton.addEventListener("click",()=>{state.mode="message";saveState();renderMode();});
   els.qrModeButton.addEventListener("click",()=>{state.mode="qr";saveState();renderMode();});
-  document.querySelectorAll(".preset").forEach(button=>button.addEventListener("click",()=>{
+  document.querySelectorAll(".preset,.arrow").forEach(button=>button.addEventListener("click",()=>{
     if(composingMessage)return;
-    arrowOnly=false;updateArrowMode();
     replaceMessage(lang==="en"&&button.dataset.valueEn?button.dataset.valueEn:button.dataset.value);
   }));
   document.querySelectorAll(".color-button").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));

@@ -4,7 +4,7 @@
 
 ## 1.1.1
 
-- Put the message field first. Append an arrow without losing text, or switch to Arrow only. Presets explicitly replace text.
+- Put the message field first and keep one-tap arrows and text presets together. Keep the phone preview tall in portrait, with a compact layout on short screens.
 - Step through saved signals in full screen, without changing the editor or carrying over flashing.
 - Use a QR without saving it, or clear only the QR while keeping saved signals and other settings.
 - Stop release publication when an unreleased tag points at a different commit.

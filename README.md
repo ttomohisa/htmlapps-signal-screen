@@ -79,7 +79,7 @@ The self-extracting variant requires `DecompressionStream`. Its loader is intent
 ### Show text or arrows
 
 1. Select **Text & arrows**.
-2. Type your message. The arrow buttons add to the end. To show only an arrow, choose **Arrow only**, then pick a direction. Choosing a text preset replaces what you typed.
+2. Type your message, or tap a text preset or arrow to replace it. An arrow button shows just that arrow.
 3. Choose a background when needed.
 4. Enable Slow, Beacon, or SOS flashing only when the situation calls for it.
 5. Press **Show full screen**.
