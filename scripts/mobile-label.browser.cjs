@@ -9,7 +9,7 @@ async function main() {
   fs.mkdirSync(evidence, { recursive: true });
   const browser = await chromium.launch();
   try {
-    for (const language of ['ja', 'en']) for (const [width, height] of [[1360,900],[1280,568],[768,900],[760,780],[320,568],[393,852],[393,330],[393,252]]) {
+    for (const language of ['ja', 'en']) for (const [width, height] of [[1360,900],[1280,568],[768,900],[760,780],[320,568],[393,852],[412,915],[393,330],[393,252]]) {
       const context = await browser.newContext({ viewport: {width,height}, locale: language, reducedMotion:'reduce' });
       const page = await context.newPage();
       const errors=[], requests=[];
@@ -35,10 +35,12 @@ async function main() {
           assert.equal(await page.locator('footer a').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-signal-screen');
           assert.ok(await page.locator('#showButton').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),label+': Show above the desktop fold');
         } else if (height>=568) {
-          const arrow=await page.locator('.preset.arrow').first().boundingBox(),bar=await page.locator('.action-row').boundingBox();
+          const arrow=await page.locator('#arrowGrid .arrow').first().boundingBox(),bar=await page.locator('.action-row').boundingBox();
           assert.ok(arrow.y+arrow.height<=bar.y,label+': phone actions do not cover arrows on arrival');
+          const presets=await page.locator('#presetGrid').boundingBox();
+          assert.ok(presets.y+presets.height<=bar.y,label+': phone actions do not cover presets on arrival');
           if(width<=500) {
-            const field=await page.locator(height>=852?'#flashField':'#messageInput').boundingBox();
+            const field=await page.locator(height>=852?'#colorField':'#messageInput').boundingBox();
             assert.ok(field.y+field.height<=bar.y,label+': initial controls above the fixed action');
           }
         }
@@ -59,8 +61,8 @@ async function main() {
         assert.equal(oneLine.whiteSpace,'nowrap',label+': short signals remain on one line '+JSON.stringify(oneLine));
         assert.ok(oneLine.fontSize>=34,label+': short signal remains legible '+JSON.stringify(oneLine));
         assert.equal(oneLine.withinWidth,true,label+': short text stays inside the preview');
-        const presetFirst=await page.evaluate(()=>document.querySelector('#quickField').compareDocumentPosition(document.querySelector('#messageField'))&Node.DOCUMENT_POSITION_FOLLOWING);
-        assert.ok(presetFirst,label+': presets precede freeform entry in DOM');
+        const messageFirst=await page.evaluate(()=>document.querySelector('#messageField').compareDocumentPosition(document.querySelector('#quickField'))&Node.DOCUMENT_POSITION_FOLLOWING);
+        assert.ok(messageFirst,label+': message entry precedes both quick controls in DOM');
         if(width<=760)assert.equal(await page.locator('#mobileResetButton').isVisible(),true,label+': mobile reset is reachable');
         if(width<=760)assert.ok(await page.locator('#preview').evaluate(el=>el.clientHeight<=234),label+': mobile preview is compact');
         if(width<=760){
@@ -92,6 +94,28 @@ async function main() {
           const intro=await page.locator('.intro p').evaluate(el=>({height:el.getBoundingClientRect().height,lineHeight:parseFloat(getComputedStyle(el).lineHeight)}));
           assert.ok(intro.height<=intro.lineHeight*1.3,label+': short introduction remains one line on mobile');
         }
+
+        const left=page.locator('#arrowGrid .arrow').first(), next=page.locator('#stageSavedNext');
+        const input=page.locator('#messageInput');
+        await input.fill('Gate A\n集合');
+        await left.click();
+        assert.equal(await input.inputValue(),'Gate A\n集合 ←',label+': append preserves lines and prior text');
+        await page.locator('#arrowOnlyButton').click();
+        await left.click();
+        assert.equal(await input.inputValue(),'←',label+': arrow-only replacement');
+        await input.fill('A'.repeat(59));
+        await left.click();await left.click();
+        assert.equal(await input.inputValue(),'A'.repeat(59)+'←',label+': never truncate at the limit');
+        await input.evaluate(field=>{
+          field.dispatchEvent(new CompositionEvent('compositionstart'));
+          field.value='しゅうごう';
+          field.dispatchEvent(new InputEvent('input',{bubbles:true,isComposing:true}));
+          document.querySelector('#arrowGrid .arrow').click();
+          if(field.value!=='しゅうごう')throw Error('An in-progress composition was replaced');
+          field.value='集合';
+          field.dispatchEvent(new CompositionEvent('compositionend',{data:'集合'}));
+        });
+        await left.click();assert.equal(await input.inputValue(),'集合 ←',label+': append after composition');
 
         // Under reduced motion, a CSS transition must not interfere with synchronous fit measurement.
         await page.locator('#messageInput').fill('Gate A\nGate B\nGate C\nGate D');
@@ -127,6 +151,28 @@ async function main() {
           assert.equal(await page.locator('#removeSavedDialog').isVisible(),true,label+': removal asks for confirmation');
           await page.locator('#removeSavedDialog [data-i18n="cancel"]').click();
           assert.equal(await page.locator('.saved-item').count(),1,label+': cancel retains saved signal');
+          if(width===1360||width===320||width===412){
+            await input.fill('Gate B');
+            await page.locator('.color-button[data-color="#ffd400"]').click();
+            await page.locator('#saveSignalButton').click();
+            await input.fill('Gate C');
+            await page.locator('#showButton').click();
+            assert.equal(await page.locator('#stageText').innerText(),'Gate C',label+': start from draft');
+            await page.mouse.click(width/2,height/2);
+            const box=await next.boundingBox();
+            assert.ok(box.width>=44&&box.height>=44,label+': saved controls have touch targets');
+            await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+            assert.equal(await page.locator('#stageText').innerText(),'Gate C',label+': hidden saved control cannot switch');
+            await next.click();
+            assert.equal(await page.locator('#stageText').innerText(),'Gate A',label+': next starts from first saved');
+            await page.locator('#stageSavedPrev').click();
+            assert.equal(await page.locator('#stageText').innerText(),'Gate B',label+': backward wraps');
+            assert.equal(await page.locator('#stageSurface').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 212, 0)');
+            assert.equal(await page.locator('#stageSavedPosition').innerText(),'2 / 2');
+            await page.keyboard.press('Escape');
+            assert.equal(await input.inputValue(),'Gate C',label+': saved override leaves editor intact');
+            assert.equal(await page.evaluate(()=>document.activeElement.id),'showButton');
+          }
           await page.locator('#qrModeButton').click();
           await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=> 'https://example.test/local'}}));
           await page.locator('#pasteQrButton').click();
@@ -138,6 +184,30 @@ async function main() {
           await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:async()=>{throw Error('denied');}}}));
           await page.locator('#pasteQrButton').click();
           assert.equal(await page.locator('#qrInput').inputValue(),'https://example.test/local',label+': rejected clipboard read retains QR');
+          if(width===1360||width===320||width===412){
+            const before=await input.inputValue();
+            const count=await page.locator('.saved-item').count();
+            await page.locator('#rememberQr').uncheck();
+            assert.equal(await page.locator('#qrInput').inputValue(),'https://example.test/local');
+            assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('signal-screen:qr:v1')).qrText),'');
+            await page.locator('#showButton').click();
+            assert.equal(await page.locator('#stageSaved').isVisible(),false,label+': no saved controls on a QR sign');
+            await page.keyboard.press('Escape');
+            await page.reload();
+            assert.equal(await page.locator('#qrInput').inputValue(),'',label+': temporary QR is gone on reload');
+            assert.equal(await page.locator('#rememberQr').isChecked(),false);
+            assert.equal(await input.inputValue(),before);
+            assert.equal(await page.locator('.saved-item').count(),count);
+            await page.locator('#rememberQr').check();
+            await page.locator('#qrInput').fill('Gate A');
+            await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{readText:()=>new Promise(r=>window.__finishPaste=r)}}));
+            await page.locator('#pasteQrButton').click();
+            await page.locator('#clearQrButton').click();
+            await page.evaluate(()=>window.__finishPaste('Stale QR'));
+            assert.equal(await page.locator('#qrInput').inputValue(),'',label+': cleared QR stays empty after a late Paste');
+            assert.equal(await input.inputValue(),before);
+            assert.equal(await page.locator('.saved-item').count(),count);
+          }
           await page.locator(width<=760?'#mobileResetButton':'#resetButton').click();
           assert.equal(await page.locator('#resetDialog').isVisible(),true,label+': reset works in both layouts');
           await page.locator('#resetConfirmButton').click();

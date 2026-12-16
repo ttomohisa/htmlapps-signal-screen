@@ -490,10 +490,10 @@ test('saved signal message is inserted as text, not interpreted as HTML', () => 
   assert.equal(app.document.querySelector('.saved-text').querySelector('img'),null);
 });
 
-test('mobile preset-first order matches document and focus order', () => {
+test('message input precedes the add and replacement controls', () => {
   const app=setup('ja');
   const field=app.document.querySelector('.panel-body');
-  assert.ok(field.children.indexOf(app.el('quickField'))<field.children.indexOf(app.el('messageField')));
+  assert.ok(field.children.indexOf(app.el('messageField'))<field.children.indexOf(app.el('quickField')));
 });
 
 
@@ -504,7 +504,7 @@ for (const language of ['ja','en']) {
     assert.equal(app.el('messageInput').value, ja ? 'ここです' : 'HERE');
     assert.equal(app.document.querySelector('.mode-switch').getAttribute('aria-label'), ja ? '表示モード' : 'Display mode');
     assert.equal(app.document.querySelector('.color-button').getAttribute('aria-label'), ja ? '黒' : 'Black');
-    assert.equal(app.document.querySelector('.arrow').getAttribute('aria-label'), ja ? '左矢印' : 'Left arrow');
+    assert.equal(app.document.querySelector('.arrow').getAttribute('aria-label'), ja ? '左矢印を追加' : 'Add left arrow');
     for (const close of app.document.querySelectorAll('.dialog-close')) assert.equal(close.getAttribute('aria-label'), ja ? '閉じる' : 'Close');
     const reloaded = setup(language, {storage:[['signal-screen:v1',JSON.stringify({message:'集合 A'})]]});
     assert.equal(reloaded.el('messageInput').value, '集合 A', 'never translate entered content');
@@ -561,5 +561,208 @@ test('whitespace-only clipboard text preserves the QR; surrounding whitespace ca
   assert.equal(reloaded.el('qrInput').value.trim(),'A'.repeat(300));
 });
 
+
+const storageKey = 'signal-screen:v1';
+const qrStorageKey = 'signal-screen:qr:v1';
+const persisted = app => ({...JSON.parse(app.storage.get(storageKey)),...JSON.parse(app.storage.get(qrStorageKey)||'{}')});
+const drafts = [
+  {message:'Gate A', color:'#ffd400'},
+  {message:'集合 B\n→', color:'#1769d1'},
+  {message:'Gate C', color:'#0a7a45'}
+];
+const testInput = (app,selection) => app.document.querySelector(selection);
+const appendButton = app=>testInput(app,'.arrow[data-value="→"]');
+const seed = extra => [[storageKey,JSON.stringify({savedSignals:drafts,...extra})]];
+
+test('arrows append without replacing text, preserve newlines, and can be used alone', () => {
+  const app=setup('ja'), input=app.el('messageInput'), button=appendButton(app);
+  for(const [start,end] of [['集合','集合 →'],['集合\nA','集合\nA →'],['集合\n','集合\n→'],[' Gate A  ',' Gate A  →'],['','→'],[' \t ','→']]){
+    app.input(input,start);button.click();
+    assert.equal(input.value,end);
+    assert.equal(persisted(app).message,end);
+    assert.equal(app.el('previewMessage').textContent,end.trim());
+  }
+  const preset=testInput(app,'.preset');
+  preset.click();assert.equal(input.value,'ここです','preset intentionally replaces the message');
+});
+
+test('explicit arrow-only mode replaces text and typing resets to append', () => {
+  const app=setup('ja'), field=app.el('messageInput');
+  app.input(field,'集合 A');app.el('arrowOnlyButton').click();appendButton(app).click();
+  assert.equal(field.value,'→');assert.equal(persisted(app).message,'→');
+  assert.equal(app.el('arrowOnlyButton').getAttribute('aria-pressed'),'true');
+  app.input(field,'集合 B');assert.equal(app.el('arrowOnlyButton').getAttribute('aria-pressed'),'false');
+  appendButton(app).click();assert.equal(field.value,'集合 B →');
+});
+
+test('arrow length limit handles UTF-16 pairs and never trims non-empty user text', () => {
+  const app=setup(), input=app.el('messageInput'), button=appendButton(app);
+  const text='😀'.repeat(29)+'A';
+  app.input(input,text);button.click();
+  assert.equal(input.value,text+'→');assert.equal(input.value.length,60);
+  button.click();assert.equal(input.value,text+'→');
+  assert.equal(persisted(app).message,text+'→');
+  assert.match(app.el('statusLine').textContent,/60/);
+});
+
+test('a composition is preserved if a toolbar click occurs before the conversion completes',()=>{
+  const app=setup('ja'), field=app.el('messageInput');
+  field.dispatch('compositionstart');app.input(field,'しゅうごう');
+  appendButton(app).click();testInput(app,'.preset').click();
+  assert.equal(field.value,'しゅうごう');assert.equal(persisted(app).message,'ここです');
+  field.value='集合';field.dispatch('compositionend');appendButton(app).click();
+  assert.equal(field.value,'集合 →');
+});
+
+for (const language of ['ja','en']) {
+  test(language+': cycle saved signs manually without editing, wrapping in either direction',async ()=>{
+    const app=setup(language,{storage:seed({message:'Meeting point',color:'#ffffff'})});
+    await open(app);
+    assert.equal(app.el('stageSaved').hidden,false);assert.equal(app.el('stageText').textContent,'Meeting point');
+    app.el('stageSavedNext').click();assert.equal(app.el('stageText').textContent,'Gate A');
+    assert.equal(app.el('stageSurface').style['--stage-bg'],'#ffd400');
+    assert.equal(app.el('stageSurface').style['--stage-fg'],'#111111');
+    assert.equal(app.el('stageSavedPosition').textContent,'1 / 3');
+    app.el('stageSavedPrev').click();assert.equal(app.el('stageText').textContent,'Gate C');
+    app.el('stageSavedNext').click();app.el('stageSavedNext').click();assert.equal(app.el('stageText').textContent,'集合 B\n→');
+    app.resize(414,320); app.frame(10);
+    assert.equal(app.el('stageText').textContent,'集合 B\n→','resize must not restore the editor text');
+    assert.equal(app.el('messageInput').value,'Meeting point');
+    assert.equal(app.el('previewMessage').textContent,'Meeting point');
+    assert.equal(persisted(app).message,'Meeting point');assert.equal(persisted(app).color,'#ffffff');
+    app.el('stageCloseButton').click();await app.settle();
+    assert.equal(app.document.activeElement.id,'showButton');await open(app);
+    assert.equal(app.el('stageText').textContent,'Meeting point','override is session-only');
+  });
+}
+test('opening a sign matching a saved entry selects its position without mutating the editor',async ()=>{
+  const app=setup('en',{storage:seed(drafts[1])});
+  await open(app);assert.equal(app.el('stageSavedPosition').textContent,'2 / 3');
+  app.el('stageSavedNext').click();assert.equal(app.el('stageText').textContent,'Gate C');
+});
+
+test('saved switches are hidden and inert during QR display even if saved entries exist',async()=>{
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'Collection A'})});
+  await open(app);const qr=app.el('stageQr').innerHTML;
+  assert.ok(qr.includes('<svg'));
+  assert.equal(app.el('stageSaved').hidden,true);
+  app.el('stageSavedNext').click();assert.equal(app.el('stageQr').innerHTML,qr);
+  const press=key=>app.document.dispatch('keydown',{key});
+  press('Tab');assert.equal(app.document.activeElement.id,'stageCloseButton');
+  assert.equal(app.el('stageFlashButton').hidden,true);
+});
+test('saved switch is steady even if the editor is set to flash and does not use or set consent', async () => {
+  const app=setup('en',{storage:seed({message:'Gate A',flash:'steady',flashAcknowledged:false})});
+  await open(app);
+  // Simulate a previously acknowledged mode without starting real or mocked flashing.
+  app.run('state.flash="slow"');
+  app.el('stageSurface').classList.add('flash-off');
+  app.el('stageSavedNext').click();
+  assert.equal(app.el('stageSurface').classList.contains('flash-off'),false);
+  assert.equal(app.el('stageModeChip').textContent,'Steady');
+  assert.equal(app.run('state.flash'),'slow');
+  assert.equal(persisted(app).flashAcknowledged,false);
+  app.el('stageFlashButton').click();assert.equal(app.el('flashConfirmDialog').open,true);
+  app.el('flashCancelButton').click();assert.equal(app.el('stageModeChip').textContent,'Steady');
+});
+test('one saved sign gives one switch button; zero saved signs gives none',async()=>{
+  for(const savedSignals of [[],drafts.slice(0,1)]){
+    const app=setup('ja',{storage:seed({savedSignals,message:'Gate B'})});
+    await open(app);
+    assert.equal(app.el('stageSaved').hidden,savedSignals.length===0);
+    if(!savedSignals.length)continue;
+    assert.equal(app.el('stageSavedPrev').hidden,true);app.el('stageSavedNext').click();assert.equal(app.el('stageText').textContent,'Gate A');
+  }
+});
+
+const setRemember=(app,checked)=>{const box=app.el('rememberQr');box.checked=checked;box.dispatch('change');};
+test('temporary QR clears the older stored text, stays usable in this tab, and is absent on reload',async()=>{
+  const app=setup('ja',{storage:seed({mode:'qr',qrText:'https://example.test/remembered'})});
+  assert.equal(app.el('rememberQr').checked,true);
+  setRemember(app,false);
+  assert.equal(app.el('qrInput').value,'https://example.test/remembered');
+  assert.equal(persisted(app).qrText,'');assert.equal(persisted(app).rememberQr,false);
+  app.input(app.el('qrInput'),'集合 A');await open(app);
+  assert.equal(app.el('stageQr').innerHTML.includes('<svg'),true);
+  app.el('stageCloseButton').click();await app.settle();
+  app.el('messageModeButton').click();app.el('languageButton').click();
+  assert.equal(persisted(app).qrText,'', 'unrelated saves may not serialize in-memory QR');
+  const reload=setup('ja',{storage:[...app.storage]});reload.el('qrModeButton').click();
+  assert.equal(reload.el('rememberQr').checked,false);assert.equal(reload.el('qrInput').value,'');assert.equal(reload.el('showButton').disabled,true);
+  assert.equal(reload.run('state.savedSignals.length'),3);
+  app.el('qrModeButton').click();setRemember(app,true);
+  assert.equal(persisted(app).qrText,'集合 A','saving it again is an explicit choice');
+});
+
+test('clear removes only QR, invalidates late Paste, and preserves storage preference and other settings',async()=>{
+  let resolve;
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'before',rememberQr:false,message:'Meet',color:'#1769d1',language:'ja'}),
+    navigator:{clipboard:{readText:()=>new Promise(done=>{resolve=done})}}});
+  app.input(app.el('qrInput'),'now');
+  app.el('pasteQrButton').click();app.el('clearQrButton').click();resolve('stale');await app.settle();
+  assert.equal(app.el('qrInput').value,'');assert.equal(app.el('stageQr').innerHTML,'');assert.equal(app.el('qrPreview').innerHTML,'');
+  assert.equal(app.el('showButton').disabled,true);
+  assert.deepEqual(persisted(app),{mode:'qr',message:'Meet',qrText:'',rememberQr:false,color:'#1769d1',flash:'steady',flashAcknowledged:false,language:'ja',savedSignals:drafts});
+});
+
+test('temporary mode invalidates a clipboard request already pending before a storage preference change',async()=>{
+  let end;
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'first'}),navigator:{clipboard:{readText:()=>new Promise(r=>{end=r;})}}});
+  app.el('pasteQrButton').click();setRemember(app,false);end('old permission response');await app.settle();
+  assert.equal(app.el('qrInput').value,'first');assert.equal(persisted(app).qrText,'');
+  app.el('pasteQrButton').click();end('new temporary text');await app.settle();
+  assert.equal(app.el('qrInput').value,'new temporary text');assert.equal(persisted(app).qrText,'');
+});
+
+test('stale in-memory QR is not revived by a write after another tab clears or stops saving QR',()=>{
+  for(const rememberQr of [true,false]){
+    const app=setup('en',{storage:seed({mode:'qr',qrText:'before'})});
+    app.storage.set(qrStorageKey,JSON.stringify({qrText:'',rememberQr}));
+    app.el('messageModeButton').click();app.input(app.el('messageInput'),'Gate A');app.el('qrModeButton').click();
+    assert.equal(persisted(app).qrText,'');assert.equal(persisted(app).rememberQr,rememberQr);
+    if(!rememberQr){app.input(app.el('qrInput'),'new temporary QR');assert.equal(persisted(app).qrText,'');}
+  }
+});
+test('turning off QR storage is not silently undone by all-settings Reset',()=>{
+  const app=setup('ja',{storage:seed({mode:'qr',qrText:'before',rememberQr:false})});
+  app.el('resetButton').click();app.el('resetConfirmButton').click();
+  assert.equal(app.el('rememberQr').checked,false);assert.equal(persisted(app).rememberQr,false);
+});
+test('QR deletion reports storage failures without discarding the rest of the editor',()=>{
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'before',message:'Here'})});
+  app.globals.localStorage.setItem=()=>{throw Error('unavailable')};
+  setRemember(app,false);
+  assert.equal(app.el('qrInput').value,'before');assert.match(app.el('statusLine').textContent,/could not|couldn.t/i);
+  app.el('clearQrButton').click();assert.equal(app.el('qrInput').value,'');assert.equal(app.el('messageInput').value,'Here');
+  assert.match(app.el('statusLine').textContent,/could not|couldn.t/i);
+});
+
+
+test('QR-only writes do not revert newer editor settings from another tab',()=>{
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'before'})});
+  const newerEditor={...JSON.parse(app.storage.get(storageKey)),message:'Another tab',color:'#1769d1',savedSignals:[{message:'Gate A',color:'#ffd400'}]};
+  app.storage.set(storageKey,JSON.stringify(newerEditor));
+  setRemember(app,false);app.el('clearQrButton').click();
+  const editor=JSON.parse(app.storage.get(storageKey));
+  assert.equal(editor.message,newerEditor.message);assert.deepEqual(editor.savedSignals,newerEditor.savedSignals);
+});
+test('legacy QR migrates out of settings and its record is untouched by an editor write',()=>{
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'before'})});
+  const key='signal-screen:qr:v1';
+  assert.equal(app.el('qrInput').value,'before');
+  const qr=app.storage.get(key);
+  assert.deepEqual(JSON.parse(qr),{rememberQr:true,qrText:'before'});
+  assert.ok(!('qrText' in JSON.parse(app.storage.get(storageKey))));
+  app.el('messageModeButton').click();app.input(app.el('messageInput'),'Gate A');
+  assert.equal(app.storage.get(key),qr);
+});
+
+test('typing a QR with storage blocked keeps it usable and reports the save failure',()=>{
+  const app=setup('en',{storage:seed({mode:'qr',qrText:'before'})});
+  app.globals.localStorage.setItem=()=>{throw Error('unavailable')};
+  app.input(app.el('qrInput'),'Gate A');
+  assert.equal(app.el('showButton').disabled,false);
+  assert.match(app.el('statusLine').textContent,/could not/i);
+});
 
 (async () => { let failed = 0; for (const {name,body} of tests) { try { await body(); console.log('ok - '+name); } catch (error) { failed++; console.error('not ok - '+name+'\n'+error.stack); } } console.log(`${tests.length-failed}/${tests.length} passed`); process.exitCode = failed ? 1 : 0; })();

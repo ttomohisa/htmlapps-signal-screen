@@ -75,9 +75,29 @@
     #savedField .label-row{margin-bottom:0}#savedField+#flashField{margin-top:8px}
     textarea{display:block;width:100%;min-height:78px;padding:10px 12px;resize:vertical;border:1px solid var(--line-strong);border-radius:6px;background:#fff;font-size:16px;line-height:1.45}
     textarea:hover{border-color:var(--muted)}
-    .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-    .preset{min-height:44px;padding:7px 4px;border:0;border-radius:6px;background:#f2f3f0;font-weight:680;font-size:13px}
-    .preset:hover{background:var(--accent-soft);color:var(--accent)}.preset.arrow{font-size:24px;line-height:1}
+    .message-tools{margin-top:2px}
+    .arrow-tools{display:flex;align-items:center;gap:6px;margin-top:4px}
+    .arrow-tools .tool-grid{flex:1;min-width:0}
+    .group-title{font-size:12px;font-weight:700;color:var(--muted)}
+    #arrowLabel{display:block;color:var(--text);line-height:18px}
+    .tool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+    .arrow,.preset,.arrow-mode{min-height:44px;padding:6px 4px;border:0;border-radius:5px;font-size:13px;font-weight:650}
+    .arrow{display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+    .arrow svg{width:22px;height:22px}
+    .arrow:hover{background:#d3e9e1}
+    .arrow-mode{flex:0 0 auto;min-width:74px;padding-inline:7px;background:transparent;color:var(--muted);font-size:12px}
+    .arrow-mode:hover{background:var(--surface-muted)}
+    .arrow-mode[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .preset-tools{margin-top:8px}
+    .preset-tools .group-title{display:block;margin-bottom:4px}
+    .preset{background:var(--surface-muted)}
+    .preset:hover{background:#e4e6e1}
+    .qr-options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;margin-top:6px}
+    .qr-preference{min-height:44px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+    .qr-preference input{width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:pointer}
+    .qr-clear{color:var(--muted)}
+    .qr-clear:hover{color:var(--danger);background:#f9eeed}
+    .qr-temporary{margin:0 0 4px 26px;color:var(--muted);font-size:12px}
     .color-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
     .color-button{position:relative;min-height:44px;border:0;border-radius:6px;background:var(--swatch);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
     .color-button[aria-pressed="true"]::after{content:"";position:absolute;top:46%;left:50%;width:7px;height:14px;border:solid var(--ink);border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
@@ -145,13 +165,19 @@
     .stage-qr svg{display:block;width:100%;height:100%}.stage.qr-mode .stage-text{display:none}.stage.qr-mode .stage-qr{display:block}.stage.qr-mode .stage-surface{--stage-bg:#fff!important;--stage-fg:#111!important}.stage.qr-mode #stageFlashButton{display:none}
     .stage-ui{position:absolute;inset:0;pointer-events:none;transition:opacity .22s ease}.stage-ui.hidden:not(:focus-within){opacity:0}.stage-ui button{pointer-events:auto}
     .stage-ui.hidden:not(:focus-within) button{pointer-events:none}
-    .stage-top{position:absolute;top:var(--safe-top);left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .stage-chip{padding:7px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(12,12,12,.42);color:#fff;font-size:11px;font-weight:700;backdrop-filter:blur(7px)}
-    .stage-close{width:42px;height:42px;border:1px solid rgba(255,255,255,.26);border-radius:13px;background:rgba(12,12,12,.42);color:#fff;display:grid;place-items:center;backdrop-filter:blur(7px)}
+    .stage-top{position:absolute;top:var(--safe-top);left:10px;right:10px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(44px,1fr);align-items:center;gap:7px}
+    .stage-chip{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 10px;border:1px solid rgba(255,255,255,.26);border-radius:999px;background:rgba(12,12,12,.70);color:#fff;font-size:11px;font-weight:700;backdrop-filter:blur(7px)}
+    .stage-close{grid-column:3;grid-row:1;justify-self:end;width:44px;height:44px;border:1px solid rgba(255,255,255,.26);border-radius:9px;background:rgba(12,12,12,.70);color:#fff;display:grid;place-items:center;backdrop-filter:blur(7px)}
+    .stage-saved{grid-column:2;grid-row:1;display:flex;align-items:center;min-width:0;background:rgba(12,12,12,.82);border-radius:9px;backdrop-filter:blur(7px)}
+    .stage-saved[hidden],.stage-saved button[hidden]{display:none}
+    .stage-saved button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:#fff}
+    .stage-saved button:hover{background:rgba(255,255,255,.18)}
+    .stage-saved button svg{width:19px;height:19px}
+    .stage-saved-position{min-width:43px;padding-inline:6px;text-align:center;white-space:nowrap;color:#fff;font-size:11px;font-weight:650;font-variant-numeric:tabular-nums}
     .stage-close svg{width:21px;height:21px}
     .stage-bottom{position:absolute;left:10px;right:10px;bottom:var(--safe-bottom);display:flex;justify-content:center;gap:7px}
     .stage-control[aria-pressed="true"]{border-color:#fff;background:rgba(12,12,12,.85);box-shadow:inset 0 0 0 1px #fff}
-    .stage-control{min-width:82px;min-height:42px;padding:8px 11px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(12,12,12,.48);color:#fff;font-size:11px;font-weight:750;backdrop-filter:blur(8px)}
+    .stage-control{min-width:82px;min-height:44px;padding:8px 11px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(12,12,12,.48);color:#fff;font-size:11px;font-weight:750;backdrop-filter:blur(8px)}
     .stage-hint{position:absolute;left:50%;bottom:calc(var(--safe-bottom) + 56px);transform:translateX(-50%);padding:6px 9px;border-radius:999px;background:rgba(12,12,12,.35);color:#fff;font-size:10px;white-space:nowrap;transition:opacity .3s}
     .stage-notice{position:absolute;z-index:4;left:50%;bottom:calc(var(--safe-bottom) + 100px);transform:translateX(-50%);max-width:min(92vw,440px);padding:10px 14px;border-radius:12px;background:rgba(20,24,23,.93);color:#fff;font-size:13px;font-weight:650;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.2);pointer-events:none}
     .stage-notice[hidden]{display:none}
@@ -166,7 +192,7 @@
       .editor{background:none;border:0;border-radius:0;padding:0;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"mode" "sign" "fields";grid-template-rows:auto auto 1fr}
       .mode-switch,.segmented{background:#e6e8e3}
       .preview-reset{display:grid}.preview{min-height:0;height:clamp(144px,26dvh,220px)}
-      .preset{background:#fff;border:1px solid var(--line)}
+      .preset{background:#e9ebe6}
       .saved-item{background:var(--surface)}
       .qr-tools{gap:5px}
       .actions{display:contents}
@@ -183,8 +209,11 @@
       #messageInput{min-height:68px}
     }
     @media (max-width:360px){
-      .quick-grid,.color-grid{gap:5px}.preset,.mode-button{font-size:12px}.segment{font-size:11px}.intro p{font-size:13px}
+      .tool-grid,.color-grid{gap:5px}.preset,.mode-button{font-size:12px}.segment{font-size:11px}.intro p{font-size:13px}
       .hint{font-size:11px}#qrField .label-row{gap:3px}.subtle-button{padding-inline:6px}
+      .message-tools{margin-top:0}.arrow-tools{margin-top:3px}
+      .preset-tools{margin-top:6px}.preset-tools .group-title{margin-bottom:3px}
+      #qrInput{min-height:66px}
     }
     @media (max-height:520px){
       .app-header{position:static}.header-inner{min-height:50px;padding-block:3px}
@@ -254,27 +283,40 @@
       <div class="qr-empty" id="qrEmpty" hidden data-i18n="qrEmpty">URLか短い文章を入力してください</div>
     </div>
     <div class="panel-body">
-      <div class="field" id="quickField">
-        <div class="label-row"><label data-i18n="quickLabel">すぐ使う</label></div>
-        <div class="quick-grid" id="presetGrid">
-          <button class="preset" type="button" data-value="ここです" data-value-en="HERE" data-i18n="presetHere">ここです</button>
-          <button class="preset" type="button" data-value="助けて" data-value-en="HELP" data-i18n="presetHelp">助けて</button>
-          <button class="preset" type="button" data-value="SOS">SOS</button>
-          <button class="preset" type="button" data-value="止まって" data-value-en="STOP" data-i18n="presetStop">止まって</button>
-          <button class="preset arrow" type="button" data-value="←">←</button>
-          <button class="preset arrow" type="button" data-value="↑">↑</button>
-          <button class="preset arrow" type="button" data-value="↓">↓</button>
-          <button class="preset arrow" type="button" data-value="→">→</button>
-        </div>
-      </div>
       <div class="field" id="messageField">
         <div class="label-row"><label for="messageInput" data-i18n="messageLabel">表示する文字</label><span class="hint" id="charCount">4 / 60</span></div>
-        <textarea id="messageInput" maxlength="60" spellcheck="false">ここです</textarea>
+        <textarea id="messageInput" maxlength="60" spellcheck="false" aria-describedby="charCount">ここです</textarea>
+      </div>
+      <div class="field message-tools" id="quickField">
+        <span class="group-title" id="arrowLabel">矢印を追加</span>
+        <div class="arrow-tools">
+          <div class="tool-grid" id="arrowGrid" role="group" aria-labelledby="arrowLabel">
+            <button class="arrow" type="button" data-value="←"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-value="↑"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></button>
+            <button class="arrow" type="button" data-value="↓"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></button>
+            <button class="arrow" type="button" data-value="→"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+          </div>
+          <button class="arrow-mode" id="arrowOnlyButton" type="button" aria-pressed="false" aria-controls="arrowGrid" data-i18n="arrowOnly">矢印だけ</button>
+        </div>
+        <div class="preset-tools">
+          <span class="group-title" id="presetLabel" data-i18n="quickLabel">定型文に置き換え</span>
+          <div class="tool-grid" id="presetGrid" role="group" aria-labelledby="presetLabel">
+            <button class="preset" type="button" data-value="ここです" data-value-en="HERE" data-i18n="presetHere">ここです</button>
+            <button class="preset" type="button" data-value="助けて" data-value-en="HELP" data-i18n="presetHelp">助けて</button>
+            <button class="preset" type="button" data-value="SOS">SOS</button>
+            <button class="preset" type="button" data-value="止まって" data-value-en="STOP" data-i18n="presetStop">止まって</button>
+          </div>
+        </div>
       </div>
       <div class="field" id="qrField" hidden>
         <div class="label-row"><label for="qrInput" data-i18n="qrLabel">QRに入れる内容</label><div class="qr-tools"><span class="hint" id="qrByteCount">0 / 300 bytes</span><button class="subtle-button" id="pasteQrButton" type="button" data-i18n="paste">貼り付け</button></div></div>
         <textarea id="qrInput" maxlength="300" spellcheck="false" inputmode="url" placeholder="https://browser-kitty.com/"></textarea>
         <div class="qr-note" id="qrNote" role="status" aria-live="polite"></div>
+        <div class="qr-options">
+          <label class="qr-preference"><input id="rememberQr" type="checkbox" checked><span data-i18n="rememberQr">QRの内容を保存</span></label>
+          <button class="subtle-button qr-clear" id="clearQrButton" type="button" data-i18n="clearQr">QRだけ消去</button>
+        </div>
+        <p class="qr-temporary" id="qrTemporary" data-i18n="qrTemporary" hidden>ページを閉じるか再読み込みすると消えます。</p>
       </div>
       <div class="field" id="colorField">
         <div class="label-row"><label data-i18n="colorLabel">背景色</label></div>
@@ -336,6 +378,11 @@
     <div class="stage-top">
       <span class="stage-chip" id="stageModeChip">固定表示</span>
       <button class="stage-close" id="stageCloseButton" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <div class="stage-saved" id="stageSaved" role="group" aria-label="保存した合図" hidden>
+        <button id="stageSavedPrev" type="button" aria-label="前の合図"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button>
+        <span class="stage-saved-position" id="stageSavedPosition" aria-live="polite"></span>
+        <button id="stageSavedNext" type="button" aria-label="次の合図"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></button>
+      </div>
     </div>
     <div class="stage-hint" id="stageHint" data-i18n="stageHint">画面をタップすると操作ボタンを表示 / 非表示</div>
     <div class="stage-bottom">
@@ -1729,37 +1776,40 @@ module.exports = QRCode;
 })(window);
 
 </script>
-<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.0","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
-<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-16T10:59:26.9685697Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.0"},"dependencies":[]}</script>
+<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.1","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
+<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-16T11:39:45.8210358Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.1"},"dependencies":[]}</script>
 <script id="embedded-assets" type="application/octet-stream">eyJzY2hlbWFWZXJzaW9uIjoxLCJkZXBlbmRlbmNpZXMiOnt9fQ==</script>
 <script>
 (() => {
   "use strict";
   const config = JSON.parse(document.getElementById("app-config").textContent);
-  const STORAGE_KEY = "signal-screen:v1";
-  const DEFAULTS = {mode:"message",message:"ここです",qrText:"",color:"#101110",flash:"steady",flashAcknowledged:false,language:"auto",savedSignals:[]};
+  const STORAGE_KEY = "signal-screen:v1", QR_STORAGE_KEY = "signal-screen:qr:v1";
+  const DEFAULTS = {mode:"message",message:"ここです",qrText:"",rememberQr:true,color:"#101110",flash:"steady",flashAcknowledged:false,language:"auto",savedSignals:[]};
   const translations = {
     ja:{
       buildInfo:"アプリ情報",appVersion:"バージョン",appLicense:"ライセンス",builtAt:"生成日時",licenseTextTitle:"ライセンス全文",thirdPartyTitle:"使用ライブラリ・ライセンス",
       qrSource:"QRコードの生成には、qrcode-terminal 0.12.0 に含まれるコードをUTF-8対応に変更して使用しています。",qrTrademark:"QRコードは株式会社デンソーウェーブの登録商標です。",
       displayMode:"表示モード",colors:["黒","白","赤","黄","緑","青"],arrows:["左矢印","上矢印","下矢印","右矢印"],
-      helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが表示・非表示になります。「操作を固定」でボタンを残せます。「画面維持」をオフにすると、タブに戻ってもオフのままです。表示を閉じるとどちらも初期状態に戻ります。",
+      helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが出ます。上部の矢印で保存した合図に切り替えられます。切り替えた合図は点滅せず、編集中の文字と色は変わりません。操作の固定と画面維持は表示を閉じると元に戻ります。",
       brandMeta:"待ち合わせや会場の案内に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLか短い文章を入力してください",qrTooLong:"QRコードに入れる内容はUTF-8で300バイトまでです。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",intro:"文字や矢印、QRコードを大きく表示します。",localOnly:"完全ローカル処理",
       savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
-      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"すぐ使う",presetHere:"ここです",presetHelp:"助けて",presetStop:"止まって",
+      previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"定型文に置き換え",
+      arrowLabel:"矢印を追加",arrowReplaceLabel:"矢印に置き換え",arrowOnly:"矢印だけ",arrowLimit:"60文字までです。文字を減らして矢印を追加してください。",addArrow:"{direction}を追加",replaceArrow:"{direction}に置き換え",
+      rememberQr:"QRの内容を保存",clearQr:"QRだけ消去",qrTemporary:"ページを閉じるか再読み込みすると消えます。",qrCleared:"QRの内容を消去しました",qrStorageUnavailable:"ブラウザーの保存内容を更新できませんでした。開き直すと以前のQRが残っている場合があります。",
+      savedPrev:"前の合図",savedNext:"次の合図",savedShow:"保存した合図を表示",savedAvailable:"保存 {n}件",presetHere:"ここです",presetHelp:"助けて",presetStop:"止まって",
       colorLabel:"背景色",flashLabel:"点滅",flashOff:"なし",flashSlow:"ゆっくり",flashBeacon:"ビーコン",
       flashWarning:"光に敏感な方が近くにいるときは、点滅を使わないでください。",reset:"リセット",showFullscreen:"全画面で表示",
       tipsTitle:"見やすく使うコツ",tipLandscapeTitle:"横向きで表示",tipLandscape:"短い案内は、端末を横にすると大きく表示できます。",
       tipBrightnessTitle:"画面の明るさ",tipBrightness:"屋外では端末の設定で明るさを調整してください。",
       tipContrastTitle:"文字と背景の色",tipContrast:"文字色は背景に合わせて自動で切り替わります。",tipWakeTitle:"スリープを防ぐ",tipWake:"対応端末では、表示中の「画面維持」でスリープを防げます。",
       stageHint:"画面をタップすると操作ボタンを表示 / 非表示",stagePinnedHint:"操作ボタンを固定中。解除すると自動で隠れます",pinControls:"操作を固定",stageFlash:"点滅切替",fullscreen:"全画面",keepAwake:"画面維持",modeQrStage:"QR表示",modeSteady:"固定表示",modeSlow:"ゆっくり点滅",modeBeacon:"ビーコン",modeSos:"SOS点滅",
-      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するか矢印を選び、背景色を決めて「全画面で表示」を押します。文字と背景色の組み合わせは3件まで保存できます。",
+      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力し、必要に応じて矢印を足します。「矢印だけ」や定型文を選ぶと文字を置き換えられます。文字と背景色の組み合わせは3件まで保存できます。",
       helpQrTitle:"QR表示",helpQr:"URLや短い文章を入力します（UTF-8で300バイトまで）。「貼り付け」を押したときだけクリップボードを読み取ります。QRコードは白地に黒で表示し、点滅しません。",
       helpFlashTitle:"点滅について",helpFlash:"光に敏感な方が近くにいるときは、点滅を使わないでください。端末で動きを減らす設定が有効なときは点滅しません。",
-      helpPrivacyTitle:"プライバシー",helpPrivacy:"入力した文字やQRの内容、保存した合図、設定はこのブラウザーに保存されます。外部には送信しません。共有端末では使い終わったらリセットしてください。",
+      helpPrivacyTitle:"プライバシー",helpPrivacy:"入力内容を外部に送信しません。QRの保存をオフにすると、このページを閉じるか再読み込みするまでだけ使えます。「QRだけ消去」では、ほかの合図は消えません。",
       helpLimitsTitle:"制限事項",helpLimits:"画面の明るさは端末側で調整してください。ブラウザーによっては全画面表示や画面維持を使えません。緊急時の正式な信号の代わりには使えません。",
       flashDialogTitle:"点滅を使用しますか？",flashDialogBody:"点滅する画面は、人によって不快感や体調への影響を起こすことがあります。周囲に配慮して使用してください。",cancel:"キャンセル",enableFlash:"点滅を使う",
-      resetTitle:"設定をリセットしますか？",resetBody:"文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語は変更しません。",statusReduced:"端末の「視差効果を減らす」設定に合わせ、点滅を無効にしました。",
+      resetTitle:"設定をリセットしますか？",resetBody:"文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語とQR保存の設定は変更しません。",statusReduced:"端末の「視差効果を減らす」設定に合わせ、点滅を無効にしました。",
       statusWakeOn:"画面維持を有効にしました",statusWakeOff:"画面維持を解除しました",statusWakeUnavailable:"このブラウザーでは画面維持を利用できません",statusFullscreenUnavailable:"このブラウザーでは全画面表示を利用できません",
       emptyFallback:"ここです"
     },
@@ -1767,23 +1817,26 @@ module.exports = QRCode;
       buildInfo:"About this app",appVersion:"Version",appLicense:"License",builtAt:"Built at",licenseTextTitle:"Full license text",thirdPartyTitle:"Third-party library & license",
       qrSource:"The QR encoder comes from qrcode-terminal 0.12.0 and was modified to support UTF-8.",qrTrademark:"QR Code is a registered trademark of DENSO WAVE INCORPORATED.",
       displayMode:"Display mode",colors:["Black","White","Red","Yellow","Green","Blue"],arrows:["Left arrow","Up arrow","Down arrow","Right arrow"],
-      helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide the buttons. Pin controls keeps them visible. If you turn off Keep awake, it stays off when you return to the tab. Both options reset when you close the display.",
+      helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide controls. Use the top arrows to switch saved signals without flashing or changing the editor. Pin controls and Keep awake reset when you close the display.",
       brandMeta:"For meetups and event signs",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or short message",qrTooLong:"Use up to 300 UTF-8 bytes for a QR code.",qrGenerateError:"Could not generate the QR code. Try shorter content.",intro:"Show text, arrows, or a QR code full screen.",localOnly:"Fully local processing",
       savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
-      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signals",presetHere:"HERE",presetHelp:"HELP",presetStop:"STOP",
+      previewLabel:"Preview",messageLabel:"Message",quickLabel:"Replace with a preset",
+      arrowLabel:"Add an arrow",arrowReplaceLabel:"Replace with an arrow",arrowOnly:"Arrow only",arrowLimit:"Remove some text to add an arrow (60-character limit).",addArrow:"Add {direction}",replaceArrow:"Replace with {direction}",
+      rememberQr:"Keep QR on this device",clearQr:"Clear QR only",qrTemporary:"Cleared when you close or reload this page.",qrCleared:"QR content cleared",qrStorageUnavailable:"Could not update browser storage. The old QR may still appear when you reopen this page.",
+      savedPrev:"Previous saved signal",savedNext:"Next saved signal",savedShow:"Show saved signal",savedAvailable:"{n} saved",presetHere:"HERE",presetHelp:"HELP",presetStop:"STOP",
       colorLabel:"Background",flashLabel:"Flash pattern",flashOff:"Off",flashSlow:"Slow",flashBeacon:"Beacon",
       flashWarning:"Avoid flashing light around people who are sensitive to it.",reset:"Reset",showFullscreen:"Show full screen",
       tipsTitle:"Tips for visibility",tipLandscapeTitle:"Try landscape",tipLandscape:"Turn the screen sideways to give a short message more room.",
       tipBrightnessTitle:"Screen brightness",tipBrightness:"Adjust the brightness on your device, especially outdoors.",
       tipContrastTitle:"Text and background",tipContrast:"Text switches between black and white to suit the background.",tipWakeTitle:"Keep awake",tipWake:"On supported devices, Keep awake helps prevent sleep.",
       stageHint:"Tap the screen to show or hide controls",stagePinnedHint:"Controls are pinned. Unpin to resume auto-hide",pinControls:"Pin controls",stageFlash:"Flash mode",fullscreen:"Full screen",keepAwake:"Keep awake",modeQrStage:"QR display",modeSteady:"Steady",modeSlow:"Slow flash",modeBeacon:"Beacon",modeSos:"SOS pattern",
-      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message or pick a preset, choose a background, then select Show full screen. Save up to three messages with their colors.",
+      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message, then add an arrow if you need one. Arrow only and text presets replace your text. You can save up to three messages with their colors.",
       helpQrTitle:"QR display",helpQr:"Enter a URL or short message (up to 300 UTF-8 bytes). Only Paste reads the clipboard. QR codes stay black on white and never flash.",
       helpFlashTitle:"Flashing light",helpFlash:"Avoid flashing light around people who are sensitive to it. Flashing is disabled when your device requests reduced motion.",
-      helpPrivacyTitle:"Privacy",helpPrivacy:"This browser stores your message, QR content, saved signs, and settings locally. Nothing you enter is uploaded. Reset after use on a shared device.",
+      helpPrivacyTitle:"Privacy",helpPrivacy:"Nothing you enter is uploaded. Turn off QR storage to keep the current QR only until you leave or reload. Clear QR only leaves your other signals alone.",
       helpLimitsTitle:"Limitations",helpLimits:"Adjust brightness on your device. Full screen and Keep awake may be unavailable in some browsers. This app is not a substitute for emergency equipment.",
       flashDialogTitle:"Enable flashing?",flashDialogBody:"Flashing screens can cause discomfort or health effects for some people. Use this feature with consideration for people nearby.",cancel:"Cancel",enableFlash:"Enable flashing",
-      resetTitle:"Reset settings?",resetBody:"This restores HERE, a black background, and no flashing; switches to Text & arrows; and clears QR content, saved signals, and the flashing acknowledgement. Your language stays the same.",statusReduced:"Flashing was disabled to respect your reduced-motion preference.",
+      resetTitle:"Reset settings?",resetBody:"This restores HERE, a black background, and no flashing; switches to Text & arrows; and clears QR content, saved signals, and the flashing acknowledgement. Your language and QR storage choice stay the same.",statusReduced:"Flashing was disabled to respect your reduced-motion preference.",
       statusWakeOn:"Keep-awake enabled",statusWakeOff:"Keep-awake released",statusWakeUnavailable:"Keep-awake is not supported in this browser",statusFullscreenUnavailable:"Full screen is not supported in this browser",
       emptyFallback:"HERE"
     }
@@ -1791,35 +1844,49 @@ module.exports = QRCode;
 
   const $ = (id) => document.getElementById(id);
   const els = {
-    languageButton:$("languageButton"),helpButton:$("helpButton"),helpDialog:$("helpDialog"),messageInput:$("messageInput"),charCount:$("charCount"),
-    messageModeButton:$("messageModeButton"),qrModeButton:$("qrModeButton"),messageField:$("messageField"),quickField:$("quickField"),colorField:$("colorField"),flashField:$("flashField"),qrField:$("qrField"),qrInput:$("qrInput"),qrByteCount:$("qrByteCount"),qrNote:$("qrNote"),
+    languageButton:$("languageButton"),helpButton:$("helpButton"),helpDialog:$("helpDialog"),messageInput:$("messageInput"),charCount:$("charCount"),arrowLabel:$("arrowLabel"),arrowOnlyButton:$("arrowOnlyButton"),
+    messageModeButton:$("messageModeButton"),qrModeButton:$("qrModeButton"),messageField:$("messageField"),quickField:$("quickField"),colorField:$("colorField"),flashField:$("flashField"),qrField:$("qrField"),qrInput:$("qrInput"),qrByteCount:$("qrByteCount"),qrNote:$("qrNote"),rememberQr:$("rememberQr"),clearQrButton:$("clearQrButton"),qrTemporary:$("qrTemporary"),
     preview:$("preview"),previewMessage:$("previewMessage"),qrPreviewWrap:$("qrPreviewWrap"),qrPreview:$("qrPreview"),qrEmpty:$("qrEmpty"),colorGrid:$("colorGrid"),flashSegments:$("flashSegments"),flashWarning:$("flashWarning"),
     showButton:$("showButton"),resetButton:$("resetButton"),mobileResetButton:$("mobileResetButton"),resetDialog:$("resetDialog"),resetConfirmButton:$("resetConfirmButton"),statusLine:$("statusLine"),
     savedField:$("savedField"),savedList:$("savedList"),saveSignalButton:$("saveSignalButton"),removeSavedDialog:$("removeSavedDialog"),removeSavedConfirmButton:$("removeSavedConfirmButton"),pasteQrButton:$("pasteQrButton"),
-    stage:$("stage"),stageSurface:$("stageSurface"),stageText:$("stageText"),stageQr:$("stageQr"),stageUi:$("stageUi"),stageCloseButton:$("stageCloseButton"),stageModeChip:$("stageModeChip"),
+    stage:$("stage"),stageSurface:$("stageSurface"),stageText:$("stageText"),stageQr:$("stageQr"),stageUi:$("stageUi"),stageCloseButton:$("stageCloseButton"),stageModeChip:$("stageModeChip"),stageSaved:$("stageSaved"),stageSavedPrev:$("stageSavedPrev"),stageSavedNext:$("stageSavedNext"),stageSavedPosition:$("stageSavedPosition"),
     stageFlashButton:$("stageFlashButton"),stageFullscreenButton:$("stageFullscreenButton"),stageWakeButton:$("stageWakeButton"),stagePinButton:$("stagePinButton"),stageHint:$("stageHint"),stageNotice:$("stageNotice"),
     flashConfirmDialog:$("flashConfirmDialog"),flashCancelButton:$("flashCancelButton"),flashAllowButton:$("flashAllowButton")
   };
   const dialogOpeners = new WeakMap();
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  let pasteRequest = 0;
+  let pasteRequest = 0, composingMessage = false, arrowOnly = false;
+  let stageSavedIndex = -1, stageFlashOverride = null;
   let state = loadState();
   let lang = resolveLanguage(state.language);
   let flashTimer = 0, flashTimeout = 0, wakeLock = null, stageUiTimer = 0, pendingFlash = null;
   let controlsPinned = false, wakeWanted = false, wakeGeneration = 0, wakePending = null;
   let stageReturnFocus = null, stageBackground = [], stageOverflow = "", stageSession = 0, pendingSavedRemoval = -1;
 
+  function parseSettings(raw){
+    try{
+      const parsed=JSON.parse(raw||"{}");
+      return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{};
+    }catch{return {};}
+  }
+  function readQrSettings(saved){
+    const rememberQr=saved.rememberQr!==false;
+    return {rememberQr,qrText:rememberQr&&typeof saved.qrText==="string"?saved.qrText.slice(0,300):""};
+  }
+  function storedQrSettings(editor){
+    const raw=localStorage.getItem(QR_STORAGE_KEY);
+    return readQrSettings(raw===null?editor:parseSettings(raw));
+  }
   function loadState(){
     try{
-      const parsed=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-      const saved=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:{};
+      const saved=parseSettings(localStorage.getItem(STORAGE_KEY));
       const colors=new Set(["#101110","#ffffff","#d7261e","#ffd400","#0a7a45","#1769d1"]);
       const savedSignals=Array.isArray(saved.savedSignals)?saved.savedSignals.filter(item=>item&&typeof item.message==="string"&&item.message.trim()&&item.message.length<=60&&colors.has(item.color)).slice(0,3).map(item=>({message:item.message,color:item.color})):[];
       const language=["ja","en"].includes(saved.language)?saved.language:DEFAULTS.language;
       return {
         mode:saved.mode==="qr"?"qr":"message",
         message:typeof saved.message==="string"?saved.message.slice(0,60):translations[resolveLanguage(language)].emptyFallback,
-        qrText:typeof saved.qrText==="string"?saved.qrText.slice(0,300):DEFAULTS.qrText,
+        ...storedQrSettings(saved),
         color:colors.has(saved.color)?saved.color:DEFAULTS.color,
         flash:saved.flashAcknowledged===true&&["steady","slow","beacon","sos"].includes(saved.flash)?saved.flash:DEFAULTS.flash,
         flashAcknowledged:saved.flashAcknowledged===true,
@@ -1828,7 +1895,73 @@ module.exports = QRCode;
       };
     }catch{return {...DEFAULTS,message:translations[resolveLanguage(DEFAULTS.language)].emptyFallback,savedSignals:[]};}
   }
-  function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}}
+  function hasLegacyQr(editor){return Object.hasOwn(editor,"qrText")||Object.hasOwn(editor,"rememberQr");}
+  function saveState(){
+    try{
+      const saved=parseSettings(localStorage.getItem(STORAGE_KEY));
+      // Move legacy QR data before removing it from editor settings.
+      if(hasLegacyQr(saved)&&localStorage.getItem(QR_STORAGE_KEY)===null){
+        localStorage.setItem(QR_STORAGE_KEY,JSON.stringify(readQrSettings(saved)));
+      }
+      const {qrText,rememberQr,...editor}=state;
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(editor));
+      return true;
+    }catch{return false;}
+  }
+  function saveQr(change){
+    try{
+      const editor=parseSettings(localStorage.getItem(STORAGE_KEY));
+      const qr=storedQrSettings(editor);
+      if(change==="preference"){
+        qr.rememberQr=state.rememberQr;qr.qrText=state.rememberQr?state.qrText:"";
+      }else if(change==="clear"){
+        qr.qrText="";
+      }else{
+        // A stale tab must honor an off setting already saved by another tab.
+        if(!state.rememberQr||!qr.rememberQr)return true;
+        qr.qrText=state.qrText;
+      }
+      // QR actions and editor actions use independent records.
+      localStorage.setItem(QR_STORAGE_KEY,JSON.stringify(qr));
+      if(hasLegacyQr(editor)){
+        // Read the latest editor record again; erase only the obsolete QR fields.
+        const latest=parseSettings(localStorage.getItem(STORAGE_KEY));
+        delete latest.qrText;delete latest.rememberQr;
+        localStorage.setItem(STORAGE_KEY,JSON.stringify(latest));
+      }
+      return true;
+    }catch{return false;}
+  }
+  function updateQrPreference(){
+    els.rememberQr.checked=state.rememberQr;
+    els.qrTemporary.hidden=state.rememberQr;
+  }
+  function updateArrowMode(){
+    const key=arrowOnly?"replaceArrow":"addArrow";
+    els.arrowLabel.textContent=t(arrowOnly?"arrowReplaceLabel":"arrowLabel");
+    els.arrowOnlyButton.setAttribute("aria-pressed",String(arrowOnly));
+    document.querySelectorAll(".arrow").forEach((button,i)=>{
+      const direction=t("arrows")[i];
+      button.setAttribute("aria-label",t(key).replace("{direction}",lang==="en"?direction.toLowerCase():direction));
+    });
+  }
+  function replaceMessage(value){
+    els.messageInput.value=value;state.message=value;saveState();updatePreview();
+  }
+  function commitMessageEdit(){
+    if(arrowOnly){arrowOnly=false;updateArrowMode();}
+    state.message=els.messageInput.value;saveState();updatePreview();
+  }
+  function useArrow(arrow){
+    if(composingMessage)return;
+    if(arrowOnly){replaceMessage(arrow);return;}
+    const input=els.messageInput.value;
+    const message=input.trim()?input:"";
+    // Preserve the existing text and line breaks; separate the arrow only if there is room.
+    if(message.length>=60){showStatus(t("arrowLimit"),"warn");return;}
+    const space=message&&message.length<59&&!/\s$/.test(message)?" ":"";
+    replaceMessage(message+space+arrow);
+  }
   function resolveLanguage(value){if(value==="ja"||value==="en")return value;return navigator.language.toLowerCase().startsWith("ja")?"ja":"en";}
   function t(key){return translations[lang][key]||key;}
   function applyLanguage(){
@@ -1846,12 +1979,12 @@ module.exports = QRCode;
       b.setAttribute("aria-label",t("colors")[i]);
       b.style.setProperty("--ink",foregroundFor(b.dataset.color));
     });
-    document.querySelectorAll(".arrow").forEach((b,i)=>b.setAttribute("aria-label",t("arrows")[i]));
+    updateArrowMode();
     document.querySelectorAll(".dialog-close").forEach(b=>b.setAttribute("aria-label",lang==="ja"?"閉じる":"Close"));
     els.stageCloseButton.setAttribute("aria-label",lang==="ja"?"閉じる":"Close");
     els.stage.setAttribute("aria-label",t("showFullscreen"));
     els.mobileResetButton.setAttribute("aria-label",t("reset"));els.mobileResetButton.setAttribute("title",t("reset"));
-    els.savedList.setAttribute("aria-label",t("savedTitle"));renderSaved();
+    els.savedList.setAttribute("aria-label",t("savedTitle"));renderSaved();updateStageSaved();
     updateModeChip();updateStageControls();
   }
   function luminance(hex){
@@ -1876,24 +2009,61 @@ module.exports = QRCode;
     els.messageModeButton.setAttribute("aria-pressed",String(!isQr));els.qrModeButton.setAttribute("aria-pressed",String(isQr));
     els.messageField.hidden=isQr;els.quickField.hidden=isQr;els.savedField.hidden=isQr;els.colorField.hidden=isQr;els.flashField.hidden=isQr;els.qrField.hidden=!isQr;
     els.previewMessage.hidden=isQr;els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=true;els.stage.classList.toggle("qr-mode",isQr);els.stageFlashButton.hidden=isQr;
-    if(isQr){stopFlash();els.preview.style.background="#171817";els.preview.style.color="#fff";}renderSaved();
+    if(isQr){stopFlash();els.preview.style.background="#171817";els.preview.style.color="#fff";}renderSaved();updateQrPreference();
     updatePreview();updateModeChip();
   }
   function updateQrPreview(){
     const value=els.qrInput.value.trim(),bytes=qrBytes(),tooLong=bytes>300;
     els.qrByteCount.textContent=`${bytes} / 300 bytes`;els.qrNote.textContent=tooLong?t("qrTooLong"):"";els.qrNote.classList.toggle("error",tooLong);
-    if(!value||tooLong){els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=false;els.qrEmpty.textContent=tooLong?t("qrTooLong"):t("qrEmpty");els.stageQr.innerHTML="";els.showButton.disabled=true;return;}
-    try{const svg=makeQrSvg(value);els.qrPreview.innerHTML=svg;els.stageQr.innerHTML=svg;els.qrPreviewWrap.hidden=false;els.qrEmpty.hidden=true;els.showButton.disabled=false;}catch{els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=false;els.qrEmpty.textContent=t("qrGenerateError");els.qrNote.textContent=t("qrGenerateError");els.qrNote.classList.add("error");els.stageQr.innerHTML="";els.showButton.disabled=true;}
+    if(!value||tooLong){emptyQrPreview(tooLong?t("qrTooLong"):t("qrEmpty"));return;}
+    try{const svg=makeQrSvg(value);els.qrPreview.innerHTML=svg;els.stageQr.innerHTML=svg;els.qrPreviewWrap.hidden=false;els.qrEmpty.hidden=true;els.showButton.disabled=false;}
+    catch{emptyQrPreview(t("qrGenerateError"));els.qrNote.textContent=t("qrGenerateError");els.qrNote.classList.add("error");}
+  }
+  function emptyQrPreview(message){
+    els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=false;els.qrEmpty.textContent=message;
+    els.qrPreview.innerHTML="";els.stageQr.innerHTML="";els.showButton.disabled=true;
   }
   function updatePreview(){
     if(state.mode==="qr"){updateQrPreview();return;}
     els.showButton.disabled=false;
     const msg=displayMessage(),fg=foregroundFor(state.color);
     els.previewMessage.hidden=false;els.qrPreviewWrap.hidden=true;els.qrEmpty.hidden=true;els.previewMessage.textContent=msg;els.preview.style.background=state.color;els.preview.style.color=fg;
-    els.stageText.textContent=msg;els.stageSurface.style.setProperty("--stage-bg",state.color);els.stageSurface.style.setProperty("--stage-fg",fg);
     els.charCount.textContent=`${els.messageInput.value.length} / 60`;
     fitText(els.previewMessage,els.preview,Math.min(180,els.preview.clientHeight*.66));
-    if(els.stage.classList.contains("active"))requestAnimationFrame(()=>fitText(els.stageText,els.stageSurface,Math.min(innerWidth,innerHeight)*.34));
+    updateStageMessage();
+  }
+  function updateStageMessage(){
+    const sign=stageFlashOverride!==null?state.savedSignals[stageSavedIndex]:null;
+    const color=sign?.color||state.color;
+    els.stageText.textContent=sign?.message||displayMessage();
+    els.stageSurface.style.setProperty("--stage-bg",color);
+    els.stageSurface.style.setProperty("--stage-fg",foregroundFor(color));
+    if(els.stage.classList.contains("active")){
+      const session=stageSession;
+      requestAnimationFrame(()=>{
+        if(session===stageSession&&state.mode==="message")fitText(els.stageText,els.stageSurface,Math.min(innerWidth,innerHeight)*.34);
+      });
+    }
+  }
+  function updateStageSaved(){
+    const count=state.mode==="message"&&els.stage.classList.contains("active")?state.savedSignals.length:0;
+    els.stageSaved.hidden=count===0;
+    els.stageSavedPrev.hidden=count<2;
+    els.stageSaved.setAttribute("aria-label",t("savedTitle"));
+    els.stageSavedPrev.setAttribute("aria-label",t("savedPrev"));
+    els.stageSavedNext.setAttribute("aria-label",t(count===1?"savedShow":"savedNext"));
+    els.stageSavedPosition.textContent=!count?"":stageSavedIndex<0?t("savedAvailable").replace("{n}",count):`${stageSavedIndex+1} / ${count}`;
+  }
+  function switchSavedSignal(direction,event){
+    if(els.stageSaved.hidden||document.querySelector("dialog[open]"))return;
+    if(els.stageUi.classList.contains("hidden")&&!els.stageUi.contains(document.activeElement))return;
+    const count=state.savedSignals.length;
+    stageSavedIndex=stageSavedIndex<0?(direction>0?0:count-1):(stageSavedIndex+direction+count)%count;
+    stageFlashOverride="steady";
+    stopFlash();
+    updateStageSaved();updateStageMessage();updateModeChip();
+    if(event.detail>0)els.stage.focus({preventScroll:true});
+    scheduleStageUiHide();
   }
   function fitText(textEl,container,max){
     const style=getComputedStyle(container);
@@ -1937,7 +2107,11 @@ module.exports = QRCode;
       const swatch=document.createElement("span");swatch.className="saved-swatch";swatch.style.backgroundColor=item.color;
       const name=document.createElement("span");name.className="saved-text";name.textContent=item.message.replace(/\s+/g," ").trim();
       apply.append(swatch,name);
-      apply.addEventListener("click",()=>{els.messageInput.value=item.message;state.message=item.message;setColor(item.color);saveState();updatePreview();});
+      apply.addEventListener("click",()=>{
+        if(composingMessage)return;
+        arrowOnly=false;updateArrowMode();
+        els.messageInput.value=item.message;state.message=item.message;setColor(item.color);
+      });
       const remove=document.createElement("button");remove.className="saved-remove";remove.setAttribute("type","button");remove.setAttribute("aria-label",t("removeSaved")+": "+item.message);
       remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M8 7l1 12h6l1-12M11 10v6M13 10v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       remove.addEventListener("click",()=>{pendingSavedRemoval=index;openDialog(els.removeSavedDialog,remove);});
@@ -1959,8 +2133,21 @@ module.exports = QRCode;
       if(request!==pasteRequest||state.mode!=="qr")return;
       if(!value){showStatus(t("pasteEmpty"),"warn");return;}
       if(new TextEncoder().encode(value).length>300){showStatus(t("qrTooLong"),"warn");return;}
-      els.qrInput.value=value;state.qrText=value;saveState();updatePreview();showStatus(t("pasteDone"));
+      els.qrInput.value=value;state.qrText=value;
+      const saved=saveQr("content");updatePreview();
+      showStatus(t(saved||!state.rememberQr?"pasteDone":"qrStorageUnavailable"),saved||!state.rememberQr?"":"warn");
     }catch{if(request===pasteRequest)showStatus(t("pasteUnavailable"),"warn");}
+  }
+  function discardQrText(){
+    pasteRequest++;
+    els.qrInput.value=state.qrText="";
+    els.qrPreview.innerHTML="";els.stageQr.innerHTML="";
+    if(state.mode==="qr")updateQrPreview();
+  }
+  function clearQr(){
+    discardQrText();
+    if(saveQr("clear"))showStatus(t("qrCleared"));
+    else showStatus(t("qrStorageUnavailable"),"warn");
   }
   function setColor(color){
     state.color=color;saveState();
@@ -1990,14 +2177,20 @@ module.exports = QRCode;
       if(document.activeElement===target)return;
     }
   }
+  function currentStageFlash(){return stageFlashOverride??state.flash;}
+  function applyReducedMotion(){
+    state.flash="steady";
+    if(stageFlashOverride!==null)stageFlashOverride="steady";
+    saveState();renderFlashButtons();stopFlash();updateModeChip();showStatus(t("statusReduced"),"warn");
+  }
   function setFlash(mode,{skipConfirm=false,invoker=null}={}){
-    if(mode!=="steady"&&reduceMotion.matches){
-      state.flash="steady";saveState();renderFlashButtons();showStatus(t("statusReduced"),"warn");stopFlash();return;
-    }
+    if(mode!=="steady"&&reduceMotion.matches){applyReducedMotion();return;}
     if(mode!=="steady"&&!state.flashAcknowledged&&!skipConfirm){
       pendingFlash=mode;openDialog(els.flashConfirmDialog,invoker||document.activeElement);return;
     }
-    state.flash=mode;saveState();renderFlashButtons();stopFlash();if(els.stage.classList.contains("active"))startFlash();updateModeChip();
+    if(stageFlashOverride!==null&&els.stage.classList.contains("active"))stageFlashOverride=mode;
+    else{state.flash=mode;saveState();renderFlashButtons();}
+    stopFlash();if(els.stage.classList.contains("active"))startFlash();updateModeChip();
   }
   function renderFlashButtons(){
     document.querySelectorAll(".segment").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.flash===state.flash)));
@@ -2007,9 +2200,11 @@ module.exports = QRCode;
   function stopFlash(){clearFlashTimers();}
   function setFlashVisible(visible){els.preview.classList.toggle("flash-off",!visible);els.stageSurface.classList.toggle("flash-off",!visible);}
   function startFlash(){
-    clearFlashTimers();if(state.flash==="steady")return;
-    if(state.flash==="slow"){let on=true;flashTimer=setInterval(()=>{on=!on;setFlashVisible(on)},900);return;}
-    if(state.flash==="beacon"){let on=true;flashTimer=setInterval(()=>{on=!on;setFlashVisible(on)},650);return;}
+    clearFlashTimers();
+    const mode=currentStageFlash();
+    if(mode==="steady"||state.mode==="qr"||reduceMotion.matches||!state.flashAcknowledged)return;
+    if(mode==="slow"){let on=true;flashTimer=setInterval(()=>{on=!on;setFlashVisible(on)},900);return;}
+    if(mode==="beacon"){let on=true;flashTimer=setInterval(()=>{on=!on;setFlashVisible(on)},650);return;}
     const unit=300;const pattern=[1,0,1,0,1,0,0,0,1,1,1,0,1,1,1,0,1,1,1,0,0,0,1,0,1,0,1,0,0,0,0,0];
     let i=0;
     const tick=()=>{setFlashVisible(Boolean(pattern[i]));i=(i+1)%pattern.length;flashTimeout=setTimeout(tick,unit);};
@@ -2017,7 +2212,7 @@ module.exports = QRCode;
   }
   function updateModeChip(){
     if(state.mode==="qr"){els.stageModeChip.textContent=t("modeQrStage");return;}
-    const key={steady:"modeSteady",slow:"modeSlow",beacon:"modeBeacon",sos:"modeSos"}[state.flash];
+    const key={steady:"modeSteady",slow:"modeSlow",beacon:"modeBeacon",sos:"modeSos"}[currentStageFlash()];
     els.stageModeChip.textContent=t(key);
   }
   function showStatus(message,tone=""){
@@ -2065,6 +2260,9 @@ module.exports = QRCode;
   async function openStage(){
     if(els.stage.classList.contains("active"))return;
     updatePreview();if(els.showButton.disabled)return;
+    const draft=displayMessage();
+    stageSavedIndex=state.mode==="message"?state.savedSignals.findIndex(sign=>sign.message===draft&&sign.color===state.color):-1;
+    stageFlashOverride=null;
     pasteRequest++;
     stageSession++;
     controlsPinned=false;wakeWanted=true;wakeGeneration++;updateStageControls();
@@ -2076,7 +2274,8 @@ module.exports = QRCode;
     els.stage.classList.add("active");els.stage.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
     els.stageUi.classList.remove("hidden");els.stage.focus({preventScroll:true});
     els.stage.classList.toggle("qr-mode",state.mode==="qr");
-    if(state.mode!=="qr"){requestAnimationFrame(()=>fitText(els.stageText,els.stageSurface,Math.min(innerWidth,innerHeight)*.34));startFlash();}else{stopFlash();}
+    if(state.mode!=="qr"){updateStageMessage();startFlash();}else{stopFlash();}
+    updateStageSaved();
     // Start the timer now. A slow browser permission prompt must not undo a later tap to hide controls.
     updateModeChip();scheduleStageUiHide();
     await Promise.allSettled([requestFullscreen(),requestWake()]);
@@ -2084,10 +2283,12 @@ module.exports = QRCode;
   async function closeStage(){
     if(!els.stage.classList.contains("active"))return;
     const session=++stageSession;stopFlash();els.stageNotice.hidden=true;els.stageNotice.textContent="";els.stageNotice.dataset.tone="";els.stage.classList.remove("active");els.stage.setAttribute("aria-hidden","true");document.body.style.overflow=stageOverflow;clearTimeout(stageUiTimer);
+    stageSavedIndex=-1;stageFlashOverride=null;updateStageSaved();
     controlsPinned=false;updateStageControls();
     stageBackground.forEach(({el,inert})=>{el.inert=inert;});stageBackground=[];
     const target=stageReturnFocus?.isConnected&&!stageReturnFocus.disabled?stageReturnFocus:els.showButton;
     stageReturnFocus=null;target.focus({preventScroll:true});
+    if(state.mode==="message")updateStageMessage();
     await releaseWake();if(session===stageSession)await leaveFullscreen();
   }
   function scheduleStageUiHide(){
@@ -2095,9 +2296,14 @@ module.exports = QRCode;
     if(controlsPinned)return;
     stageUiTimer=setTimeout(()=>{if(!controlsPinned&&!els.stageUi.contains(document.activeElement)&&!document.querySelector("dialog[open]"))els.stageUi.classList.add("hidden");},2600);
   }
-  function cycleFlash(){if(state.mode==="qr")return;const modes=["steady","slow","beacon","sos"];setFlash(modes[(modes.indexOf(state.flash)+1)%modes.length],{invoker:els.stageFlashButton});scheduleStageUiHide();}
+  function cycleFlash(){if(state.mode==="qr")return;const modes=["steady","slow","beacon","sos"];setFlash(modes[(modes.indexOf(currentStageFlash())+1)%modes.length],{invoker:els.stageFlashButton});scheduleStageUiHide();}
   function resetAll(){
-    state={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language};els.messageInput.value=state.message;els.qrInput.value=state.qrText;setColor(state.color);setFlash("steady",{skipConfirm:true});saveState();renderMode();renderSaved();els.resetDialog.close();
+    state={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language,rememberQr:state.rememberQr};
+    arrowOnly=false;updateArrowMode();discardQrText();
+    const saved=saveQr("clear");
+    els.messageInput.value=state.message;setColor(state.color);setFlash("steady",{skipConfirm:true});
+    renderMode();els.resetDialog.close();
+    if(!saved)showStatus(t("qrStorageUnavailable"),"warn");
   }
 
   function updateKeyboardOffset(){
@@ -2127,9 +2333,41 @@ module.exports = QRCode;
     }).observe(els.preview);
   }
 
-  els.messageInput.addEventListener("input",()=>{state.message=els.messageInput.value;saveState();updatePreview();});
-  els.qrInput.addEventListener("input",()=>{pasteRequest++;state.qrText=els.qrInput.value;saveState();updatePreview();});
+  els.messageInput.addEventListener("compositionstart",()=>{composingMessage=true;});
+  els.messageInput.addEventListener("compositionend",()=>{composingMessage=false;commitMessageEdit();});
+  els.messageInput.addEventListener("input",event=>{
+    if(composingMessage||event.isComposing){updatePreview();return;}
+    commitMessageEdit();
+  });
+  els.arrowOnlyButton.addEventListener("click",()=>{if(!composingMessage){arrowOnly=!arrowOnly;updateArrowMode();}});
+  document.querySelectorAll(".arrow").forEach(button=>button.addEventListener("click",()=>useArrow(button.dataset.value)));
+  els.qrInput.addEventListener("input",()=>{
+    pasteRequest++;state.qrText=els.qrInput.value;
+    const saved=saveQr("content");updatePreview();
+    if(state.rememberQr&&!saved)showStatus(t("qrStorageUnavailable"),"warn");
+  });
   els.pasteQrButton.addEventListener("click",pasteQr);
+  els.clearQrButton.addEventListener("click",clearQr);
+  els.rememberQr.addEventListener("change",()=>{
+    pasteRequest++;
+    state.rememberQr=els.rememberQr.checked;updateQrPreference();
+    if(!saveQr("preference"))showStatus(t("qrStorageUnavailable"),"warn");
+  });
+  addEventListener("storage",event=>{
+    if(event.key!==QR_STORAGE_KEY&&event.key!==null)return;
+    if(event.storageArea&&event.storageArea!==localStorage)return;
+    const previous=readQrSettings(parseSettings(event.oldValue));
+    const next=readQrSettings(parseSettings(event.newValue));
+    if(event.newValue===null||previous.qrText!==next.qrText||state.rememberQr!==next.rememberQr)pasteRequest++;
+    // Treat deleted browser data as a reason to keep the current QR in memory, not to save it again.
+    state.rememberQr=event.newValue!==null&&next.rememberQr;updateQrPreference();
+  });
+  addEventListener("pagehide",()=>{
+    if(!state.rememberQr){
+      if(state.mode==="qr"&&els.stage.classList.contains("active"))closeStage();
+      discardQrText();
+    }
+  });
   els.saveSignalButton.addEventListener("click",saveSignal);
   els.removeSavedConfirmButton.addEventListener("click",()=>{
     if(pendingSavedRemoval>=0&&pendingSavedRemoval<state.savedSignals.length){
@@ -2140,7 +2378,11 @@ module.exports = QRCode;
   els.removeSavedDialog.addEventListener("close",()=>{pendingSavedRemoval=-1;});
   els.messageModeButton.addEventListener("click",()=>{state.mode="message";saveState();renderMode();});
   els.qrModeButton.addEventListener("click",()=>{state.mode="qr";saveState();renderMode();});
-  document.querySelectorAll(".preset").forEach(b=>b.addEventListener("click",()=>{const value=lang==="en"&&b.dataset.valueEn?b.dataset.valueEn:b.dataset.value;els.messageInput.value=value;state.message=value;saveState();updatePreview();}));
+  document.querySelectorAll(".preset").forEach(button=>button.addEventListener("click",()=>{
+    if(composingMessage)return;
+    arrowOnly=false;updateArrowMode();
+    replaceMessage(lang==="en"&&button.dataset.valueEn?button.dataset.valueEn:button.dataset.value);
+  }));
   document.querySelectorAll(".color-button").forEach(b=>b.addEventListener("click",()=>setColor(b.dataset.color)));
   document.querySelectorAll(".segment").forEach(b=>b.addEventListener("click",()=>setFlash(b.dataset.flash,{invoker:b})));
   els.flashCancelButton.addEventListener("click",()=>{pendingFlash=null;els.flashConfirmDialog.close();});
@@ -2161,6 +2403,8 @@ module.exports = QRCode;
   els.stage.addEventListener("click",e=>{if(e.target.closest("button")||controlsPinned)return;els.stage.focus({preventScroll:true});els.stageUi.classList.toggle("hidden");if(!els.stageUi.classList.contains("hidden"))scheduleStageUiHide();});
   els.stageUi.addEventListener("focusin",scheduleStageUiHide);
   els.stageFlashButton.addEventListener("click",cycleFlash);
+  els.stageSavedPrev.addEventListener("click",event=>switchSavedSignal(-1,event));
+  els.stageSavedNext.addEventListener("click",event=>switchSavedSignal(1,event));
   els.stageFullscreenButton.addEventListener("click",async()=>{scheduleStageUiHide();if(document.fullscreenElement)await leaveFullscreen();else await requestFullscreen();});
   els.stagePinButton.addEventListener("click",()=>{controlsPinned=!controlsPinned;updateStageControls();scheduleStageUiHide();});
   els.stageWakeButton.addEventListener("click",async()=>{
@@ -2169,17 +2413,18 @@ module.exports = QRCode;
   });
   addEventListener("resize",()=>{updatePreview();updateKeyboardOffset();});
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&wakeWanted&&els.stage.classList.contains("active")&&!wakeLock)requestWake();});
-  reduceMotion.addEventListener?.("change",()=>{if(reduceMotion.matches&&state.flash!=="steady")setFlash("steady",{skipConfirm:true});});
+  reduceMotion.addEventListener?.("change",()=>{if(reduceMotion.matches&&(state.flash!=="steady"||currentStageFlash()!=="steady"))applyReducedMotion();});
   document.addEventListener("keydown",e=>{
     if(!els.stage.classList.contains("active")||document.querySelector("dialog[open]"))return;
     if(e.key==="Escape"){e.preventDefault();closeStage();return;}
+    if(e.repeat&&(e.key==="Enter"||e.key===" ")&&(e.target===els.stageSavedPrev||e.target===els.stageSavedNext)){e.preventDefault();return;}
     if(e.key!=="Tab")return;
-    const buttons=[...els.stageUi.querySelectorAll("button")].filter(b=>!b.hidden&&!b.disabled);
+    scheduleStageUiHide();
+    const buttons=[...els.stageUi.querySelectorAll("button")].filter(b=>!b.hidden&&!b.disabled&&!b.closest("[hidden]"));
     const first=buttons[0],last=buttons[buttons.length-1];
     if(!els.stageUi.contains(document.activeElement)){e.preventDefault();(e.shiftKey?last:first)?.focus();}
     else if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
-    scheduleStageUiHide();
   });
 })();
 </script>

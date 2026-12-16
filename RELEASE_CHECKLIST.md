@@ -8,7 +8,7 @@ This checklist distinguishes automatic validation from checks that require a phy
 - [ ] Every behavior regression passes for source, readable, self-extracting, and root HTML.
 - [ ] Byte parity, favicon, ASCII-only loader, CSP `connect-src 'none'`, and offline asset checks pass.
 - [ ] Chromium checks pass for Japanese and English at desktop, 768px, 760px, 393px short landscape, and 320px.
-- [ ] QR paste, save/restore/delete/reset, keyboard-offset CSS, dialogs, reduced-motion, no horizontal overflow, and no external requests pass.
+- [ ] Arrow append and replacement, saved-stage switching, temporary QR and QR-only deletion, keyboard positioning and focus, reduced motion, no horizontal overflow, and no external requests pass.
 - [ ] Fresh Japanese/English desktop and Japanese mobile screenshots are generated from the built HTML without external runtime requests.
 - [ ] The release packaging script produces a ZIP containing both standalone files and license notices, with SHA-256 hashes.
 - [ ] The PR preview is published and returns HTTP 200.
@@ -28,7 +28,7 @@ This checklist distinguishes automatic validation from checks that require a phy
 ## After the owner merges
 
 - [ ] `main` build and GitHub Pages deployment pass.
-- [ ] Check the version in `app.config.json`. The release workflow skips an already published version. For a new version, verify that the tag points to the merged commit and the release was created after validation.
+- [ ] Check the version in `app.config.json`. The release workflow skips an already published version. An existing tag without a release may be used only if it resolves to the merged commit. For a new version, verify the tag target and that the release was created after validation.
 
 ### Only for a new release
 
