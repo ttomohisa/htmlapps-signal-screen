@@ -236,7 +236,58 @@
     @media (orientation:landscape) and (max-height:520px){.stage-text{max-height:76dvh}.stage-bottom{bottom:8px}.stage-top{top:8px}.stage-hint{display:none}}
     @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
     /* APP:END */
-</style>
+
+    /* Browser Kitty header controls. Keep the touch targets on both layouts. */
+    [data-bk-actions] {
+      --bk-control-color: #666963;
+      --bk-control-hover: #20211f;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 16px;
+    }
+    [data-bk-actions] > button[data-bk-action] {
+      box-sizing: border-box;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      color: var(--bk-control-color);
+      font: 750 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: normal;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    [data-bk-actions] > [data-bk-action="help"] svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+    }
+    [data-bk-actions] > button[data-bk-action]:hover {
+      color: var(--bk-control-hover);
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-bk-actions] > button[data-bk-action]:active { transform: none; opacity: .65; }
+    [data-bk-actions] > button[data-bk-action]:focus:not(:focus-visible) { outline: none; }
+    [data-bk-actions] > button[data-bk-action]:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
+    @media (max-width: 680px), (pointer: coarse) {
+      [data-bk-actions] { column-gap: 8px; }
+    }
+  </style>
 </head>
 <body>
 <header class="app-header">
@@ -251,9 +302,9 @@
 </svg></div>
       <div class="brand-copy"><h1 class="brand-name">Signal Screen</h1><p class="brand-meta" data-i18n="brandMeta">待ち合わせや会場の案内に</p></div>
     </div>
-    <div class="header-actions">
-      <button class="plain-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え">EN</button>
-      <button class="icon-button" id="helpButton" type="button" aria-haspopup="dialog" aria-controls="helpDialog" aria-label="使い方と注意事項" title="使い方と注意事項"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M9.7 9a2.45 2.45 0 1 1 3.66 2.13c-.88.52-1.36.94-1.36 1.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></button>
+    <div class="header-actions" data-bk-actions>
+      <button class="plain-button" id="languageButton" type="button" aria-label="英語に切り替え" title="英語に切り替え" data-bk-action="language">EN</button>
+      <button class="icon-button" id="helpButton" type="button" aria-haspopup="dialog" aria-controls="helpDialog" aria-label="使い方と注意事項" title="使い方と注意事項" data-bk-action="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.35 2.35 0 1 1 3.72 1.9c-.92.67-1.52 1.12-1.52 2.1"/><path d="M12 17h.01"/></svg></button>
     </div>
   </div>
 </header>
@@ -388,7 +439,7 @@
   </div>
 </div>
 
-<dialog id="helpDialog" aria-labelledby="helpTitle">
+<dialog id="helpDialog" aria-labelledby="helpTitle" data-bk-panel="help">
   <div class="dialog-head"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" type="button" data-close-dialog="helpDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
   <div class="dialog-body">
     <!-- APP:HELP:BEGIN -->
@@ -1771,7 +1822,7 @@ module.exports = QRCode;
 
 </script>
 <script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.1","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
-<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-16T12:32:22.7117191Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.1"},"dependencies":[]}</script>
+<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-24T22:26:59.1904978Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.1"},"dependencies":[]}</script>
 <script id="embedded-assets" type="application/octet-stream">eyJzY2hlbWFWZXJzaW9uIjoxLCJkZXBlbmRlbmNpZXMiOnt9fQ==</script>
 <script>
 (() => {
