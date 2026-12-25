@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.1.1
 
 - Put the message field first and keep one-tap arrows and text presets together. Keep the phone preview tall in portrait, with a compact layout on short screens.

@@ -27,15 +27,15 @@ async function main() {
         }
         const badge=page.locator('[data-i18n="localOnly"]');
         assert.equal(await badge.innerText(),language==='ja'?'完全ローカル処理':'Fully local processing');
-        assert.equal(await badge.isVisible(), width > 760, label+': preserve existing mobile badge hiding');
-        if(width > 760) assert.ok(await badge.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right+1;}), label+': badge not clipped');
+        assert.equal(await badge.isVisible(), width > 820, label+': preserve existing mobile badge hiding');
+        if (await badge.isVisible()) assert.ok(await badge.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right+1;}), label+': badge not clipped');
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),label+': page width');
         assert.equal(await page.locator('footer').count(),1,'Standard informational footer is added.');
-        assert.equal(await page.locator('footer').isVisible(), width > 760, label+': footer hidden on smartphones');
+        assert.equal(await page.locator('footer').isVisible(), page.viewportSize().width > 820, label+': footer hidden on smartphones');
         const config = JSON.parse(await page.locator('#app-config').textContent());
         assert.equal((await page.locator('header').innerText()).includes(config.version), false, label+': no header version');
-        if (width > 760) {
-          assert.equal((await page.locator('footer').innerText()).replace(/\s+/g,' ').trim(),'v'+config.version+' · MIT License GitHub',label+': footer text');
+        if (width > 820) {
+          assert.equal((await page.locator('footer').innerText()).replace(/\s+/g,' ').trim(),'v'+config.version+' · '+(language==='ja'?'アプリ本体':'App license')+' MIT License GitHub',label+': footer text');
           assert.equal(await page.locator('footer a').getAttribute('href'), 'https://github.com/ttomohisa/htmlapps-signal-screen');
           assert.ok(await page.locator('#showButton').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),label+': Show above the desktop fold');
         } else if (height>=568) {

@@ -51,6 +51,7 @@ $manifest = [ordered]@{
 
 $bundle = [ordered]@{ schemaVersion = 1; dependencies = [ordered]@{} }
 $template = Read-Utf8 $TemplatePath
+$template = & (Join-Path $Root 'scripts/expand-app-info.ps1') -Template $template -Timestamp $manifest.generatedAtUtc
 $qrLibrary = Read-Utf8 $QrLibraryPath
 $appLicense = (Read-Utf8 (Join-Path $Root "LICENSE")).Trim()
 $notices = Read-Utf8 (Join-Path $Root "THIRD_PARTY_NOTICES.md")
