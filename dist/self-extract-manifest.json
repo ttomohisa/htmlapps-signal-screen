@@ -1,26 +1,26 @@
 {
-  "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-25T11:27:35.4874684Z",
-  "source": {
-    "path": "index.html",
-    "bytes": 139889,
-    "sha256": "12f70ed148f01d4b7da63f5756677e5217d50f0112d72a4273df36642e78e964"
-  },
-  "compressedPayload": {
-    "format": "gzip",
-    "bytes": 37678,
-    "sha256": "ce439330a28391c1c0cdb3e49d5b2c0ca161fef8948fae9b825743ea459dfdce",
-    "encoding": "base64"
-  },
-  "output": {
-    "path": "index.self-extract.html",
-    "bytes": 55786,
-    "sha256": "ea09dcd158323642c49513b7acd58c0945e7796e7fb63f4e11ae943a64c830f5",
-    "loaderEncoding": "ascii",
-    "faviconInherited": true
-  },
-  "runtime": {
-    "decompressor": "DecompressionStream",
-    "networkRequired": false
-  }
+    "schemaVersion":  1,
+    "generatedAtUtc":  "2026-12-25T13:20:19.5188069Z",
+    "source":  {
+                   "path":  "index.html",
+                   "bytes":  139765,
+                   "sha256":  "014784c624a38bc1270ca28e54b5e7e435e439d8369cbd651f12faa33ec7750a"
+               },
+    "compressedPayload":  {
+                              "format":  "gzip",
+                              "bytes":  36907,
+                              "sha256":  "9dfe4581f799a53da6501501a89a3a8a3b1bb7e0faecb680dca9cd9fb7b53c8c",
+                              "encoding":  "base64"
+                          },
+    "output":  {
+                   "path":  "index.self-extract.html",
+                   "bytes":  54758,
+                   "sha256":  "3f0ea4d8fbdefc914b83ce38df67eb55bad4b3ad56dbecfb5653396a52d3d199",
+                   "loaderEncoding":  "ascii",
+                   "faviconInherited":  true
+               },
+    "runtime":  {
+                    "decompressor":  "DecompressionStream",
+                    "networkRequired":  false
+                }
 }

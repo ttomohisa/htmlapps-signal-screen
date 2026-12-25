@@ -9,6 +9,8 @@ on:
       - "src/**"
       - "scripts/**"
       - "app.config.json"
+      - "LICENSE"
+      - "THIRD_PARTY_NOTICES.md"
       - "dependencies.json"
       - "build-standalone.ps1"
       - "build-standalone.bat"

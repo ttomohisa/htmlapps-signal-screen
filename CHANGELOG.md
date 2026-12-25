@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.2
+
+- Complete the app’s MIT license with the standard final limitation of liability. Keep the copyright and separate QR library notice unchanged. Earlier release files are unchanged.
 
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.

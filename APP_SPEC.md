@@ -2,7 +2,7 @@
 
 ## 1. Product identity
 - **Name:** Signal Screen
-- **Version:** 1.1.1
+- **Version:** 1.1.2
 - **Purpose:** Turn a phone or computer screen into a large, high-contrast visual signal.
 - **Primary users:** People who need a temporary sign for meetups, directions, events, travel, or emergencies.
 - **Release artifacts:** `dist/index.html`, `dist/index.self-extract.html`
@@ -62,7 +62,7 @@ A user can enter a short message or choose a preset, choose a signal color and o
 - Mobile-first from 320px.
 - Mobile primary action is safe-area-aware and fixed at the bottom.
 - Desktop places the preview and Show button beside the controls, with usage tips below. The initial Show button fits in short desktop windows.
-- The header has a separate Help button and no version label. The last Help section uses config and build metadata for the version and UTC time, and includes both MIT notices offline. The desktop footer lists version, MIT License, and the repository. Phones hide the footer and local-processing badge.
+- The header has a separate Help button and no version label. The last Help section uses config and build metadata for the version and UTC time, and includes the complete first-party MIT license, including its final liability sentence, and the separate QR library notice offline. The desktop footer lists version, MIT License, and the repository. Phones hide the footer and local-processing badge.
 - Visible focus and keyboard access; display controls isolate keyboard focus from the editor and return focus to Show on exit.
 - Escape dismisses only the topmost confirmation before closing the display.
 - Reset discloses QR and saved-signal deletion, keeps the language and QR storage preference, and restores a localized default message.

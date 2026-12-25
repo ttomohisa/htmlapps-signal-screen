@@ -219,7 +219,7 @@ Bug reports and feature proposals are welcome through GitHub Issues. See [CONTRI
 
 Copyright © 2026 ttomohisa
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE). Starting with v1.1.2, the app includes the full standard text, including the final limitation of liability. Earlier downloads retain their original text.
 
 ## Version and licensing
 
