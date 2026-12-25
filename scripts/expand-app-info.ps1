@@ -28,6 +28,12 @@ $utc = [DateTimeOffset]::Parse($Timestamp, [Globalization.CultureInfo]::Invarian
 $displayTime = $utc.ToString('yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture) + ' UTC'
 $license = Read-InfoFile 'LICENSE'
 $licenseName = [string]$settings.license
+# The project's own LICENSE is shorter than the standard MIT form. Do not
+# supplement it with text from the QR library or another project.
+$licenseNote = ''
+if ((Read-InfoHash $license) -eq '3d492ef4146d444494334cf1694c3c763a4f13ad47a6c970fbb5be9a1aab4e2c') {
+    $licenseNote = '<p class="bk-credit"><span data-bk-ja>本体の LICENSE には、標準の MIT ライセンス末尾にある責任制限の一文が含まれていません。以下はこのアプリの原文です。</span><span data-bk-en>The LICENSE for this app omits the final limitation of liability sentence from the standard MIT license. Its original text appears below.</span></p>'
+}
 if (!$licenseName -or !$license.Contains([string]$settings.licenseHeading)) { throw 'Check the app license and src/app-info.json' }
 $repo = [string]$settings.repository
 if (($cfg.PSObject.Properties.Name -contains 'repository') -and $cfg.repository) {
@@ -84,6 +90,7 @@ $values = [ordered]@{
     'VARIANT' = Encode-Info $Variant
     'SOURCELINK' = $sourceLink
     'NOTICES' = $notices -join "`n"
+    'LICENSENOTE' = $licenseNote
     'ORIGINAL' = Encode-Info $license
 }
 foreach ($token in $values.Keys) {
