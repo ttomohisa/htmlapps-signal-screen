@@ -72,20 +72,10 @@ async function checkAbout(page, dialog, language) {
   }, expected, {timeout: 7000});
   const shown = (await text.innerText()).trim().replace(/\r\n/g, '\n');
   const project = original.trim().replace(/\r\n/g, '\n');
-  // The verifier is checked out from trusted main. During the 1.1.2
-  // migration only, its own LICENSE is still the earlier, shorter text.
-  const digest = value => createHash('sha256').update(value).digest('hex');
-  const transition = version === '1.1.2' &&
-    digest(project) === '3d492ef4146d444494334cf1694c3c763a4f13ad47a6c970fbb5be9a1aab4e2c' &&
-    digest(shown) === 'a2650cd4e22fa450b8355591308bbe82038c6dde9a0d305b64dbcb6af7533f2c';
-  if (!transition) assert.equal(shown, project, 'Display the complete repository LICENSE, separate from the QR code license');
-  if (transition) assert.equal(await license.locator('.bk-credit').count(), 0, 'Obsolete license warning');
-  if (!transition && expected.length <= 800) {
-    // Only this exact reviewed, shorter license is accepted.
-    assert.equal(createHash('sha256').update(project).digest('hex'),
-      '3d492ef4146d444494334cf1694c3c763a4f13ad47a6c970fbb5be9a1aab4e2c', 'Review new license terms');
-    assert.match(await license.locator('.bk-credit').innerText(), ja ? /責任制限/ : /limitation of liability/);
-  }
+  assert.equal(shown, project, 'Display the complete repository LICENSE, separate from the QR code license');
+  assert.equal(createHash('sha256').update(project).digest('hex'),
+    'a2650cd4e22fa450b8355591308bbe82038c6dde9a0d305b64dbcb6af7533f2c', 'Review new license terms');
+  assert.equal(await license.locator('.bk-credit').count(), 0, 'Obsolete license warning');
   assert.ok(await text.evaluate(node => node.scrollWidth <= node.clientWidth + 2), 'Overflow in license text');
   await license.locator(':scope > summary').click();
   await summary.click();
