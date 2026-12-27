@@ -228,3 +228,7 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.1.3
 
 A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.
+
+## v1.1.4
+
+Typing or deleting a signal keeps changes made in other tabs. Removal checks the selected text and color again. You can retry unsaved messages and settings, and a failed editor reset keeps your draft visible.

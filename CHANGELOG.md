@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4 - 2026-12-28
+
+- Typing or deleting a signal keeps changes made in other tabs. Removal checks the selected text and color again. You can retry unsaved messages and settings, and a failed editor reset keeps your draft visible.
+
 ## 1.1.3 - 2026-12-27
 
 - A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.
