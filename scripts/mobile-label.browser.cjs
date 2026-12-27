@@ -9,7 +9,7 @@ async function main() {
   fs.mkdirSync(evidence, { recursive: true });
   const browser = await chromium.launch();
   try {
-    for (const language of ['ja', 'en']) for (const [width, height] of [[1360,900],[1280,568],[768,900],[760,780],[320,568],[393,852],[412,915],[393,330],[393,252]]) {
+    for (const language of ['ja', 'en']) for (const [width, height] of [[1360,900],[1280,568],[768,900],[760,780],[320,568],[501,570],[760,700],[393,852],[412,915],[393,330],[393,252]]) {
       const context = await browser.newContext({ viewport: {width,height}, locale: language, reducedMotion:'reduce' });
       const page = await context.newPage();
       const errors=[], requests=[];

@@ -69,7 +69,7 @@
     .saved-text{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .saved-remove{display:grid;place-items:center;width:44px;min-width:44px;padding:0;border:0;background:transparent;color:var(--muted)}
     .saved-remove svg{width:17px;height:17px}
-    .field{margin-top:12px}.field:first-child,#qrField{margin-top:0}
+    .field{margin-top:12px}#messageField,#qrField{margin-top:0}
     .label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
     .field label{font-size:13px;font-weight:700}.hint{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
     #savedField .label-row{margin-bottom:0}#savedField+#flashField{margin-top:8px}
@@ -200,7 +200,7 @@
       .about-row{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:8px}
       .stage-text{max-width:94vw}.stage-bottom{gap:5px}.stage-control{min-width:0;flex:1;max-width:120px}
     }
-    @media (max-width:500px) and (min-height:521px){
+    @media (max-width:500px) and (min-height:521px), (max-width:760px) and (min-height:521px) and (max-height:720px){
       main{padding-top:10px}.intro{margin-bottom:10px}.editor{gap:10px}
       #messageInput{min-height:68px}
     }
@@ -210,6 +210,10 @@
       .message-tools{margin-top:8px}
       #qrInput{min-height:66px}
       .qr-options{margin-top:0}
+    }
+    @media (max-width:360px) and (min-height:521px) and (max-height:720px){
+      /* Leave room for a wrapped introduction above the preview. */
+      main{padding-top:6px}.intro{margin-bottom:6px}.editor{gap:6px}
     }
     @media (max-height:520px){
       .app-header{position:static}.header-inner{min-height:50px;padding-block:3px}
