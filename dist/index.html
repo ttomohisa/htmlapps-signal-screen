@@ -413,6 +413,7 @@
       <div class="field" id="savedField">
         <div class="label-row"><label data-i18n="savedTitle">保存した合図</label><button class="subtle-button" id="saveSignalButton" type="button" data-i18n="saveSignal">今の合図を保存</button></div>
         <div class="saved-list" id="savedList" aria-label="保存した合図"></div>
+            <p id="signalSaveError" role="alert" data-i18n="signalFailed" hidden>合図の変更を保存できませんでした。保存済みの一覧は変わっていません。</p>
       </div>
       <div class="field" id="flashField">
         <div class="label-row"><label data-i18n="flashLabel">点滅</label></div>
@@ -480,7 +481,7 @@
   <div class="dialog-body">
     <!-- APP:HELP:BEGIN -->
     <h3 data-i18n="helpUseTitle">基本操作</h3>
-    <p data-i18n="helpUse">文字を入力するか矢印を選び、背景色を決めて「全画面で表示」を押します。文字と背景色の組み合わせは3件まで保存できます。</p>
+    <p data-i18n="helpUse">文字を入力するか矢印を選び、背景色を決めて「全画面で表示」を押します。文字と背景色の組み合わせは3件まで保存できます。保存や削除に失敗しても、保存済みの一覧は変わりません。</p>
     <h3 data-i18n="helpStageTitle">表示中の操作</h3>
     <p data-i18n="helpStage">画面をタップすると操作ボタンが表示・非表示になります。「操作を固定」でボタンを残せます。「画面維持」をオフにすると、タブに戻ってもオフのままです。表示を閉じるとどちらも初期状態に戻ります。</p>
     <h3 data-i18n="helpQrTitle">QR表示</h3>
@@ -551,7 +552,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
       </details>
-        <div data-bk-info data-name="Signal Screen" data-version="1.1.2" data-built="2026-12-25 13:20 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="Signal Screen" data-version="1.1.3" data-built="2026-12-27 13:54 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-signal-screen" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-signal-screen</a></div>
           <div class="bk-actions">
@@ -1907,8 +1908,8 @@ module.exports = QRCode;
 })(window);
 
 </script>
-<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.2","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
-<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-25T13:20:18.6862869Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.2"},"dependencies":[]}</script>
+<script id="app-config" type="application/json">{"$schema":"./schemas/app-config.schema.json","name":"Signal Screen","nameJa":"Signal Screen","slug":"signal-screen","version":"1.1.3","description":"Turn a phone screen into a large visual signal with messages, arrows, colors, QR codes, and SOS patterns.","descriptionJa":"スマホ画面を、巨大メッセージ・矢印・色・QRコード・SOS点滅に使える視認性の高いシグナル画面へ変える単一HTMLアプリです。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-signal-screen"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"}}}</script>
+<script id="build-manifest" type="application/json">{"schemaVersion":1,"builder":"single-html-app-template/1.0","generatedAtUtc":"2026-12-27T13:54:51.1643618Z","app":{"name":"Signal Screen","slug":"signal-screen","version":"1.1.3"},"dependencies":[]}</script>
 <script id="embedded-assets" type="application/octet-stream">eyJzY2hlbWFWZXJzaW9uIjoxLCJkZXBlbmRlbmNpZXMiOnt9fQ==</script>
 <script>
 (() => {
@@ -1923,7 +1924,7 @@ module.exports = QRCode;
       displayMode:"表示モード",colors:["黒","白","赤","黄","緑","青"],arrows:["左矢印","上矢印","下矢印","右矢印"],
       helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが出ます。上部の矢印で保存した合図に切り替えられます。切り替えた合図は点滅せず、編集中の文字と色は変わりません。操作の固定と画面維持は表示を閉じると元に戻ります。",
       brandMeta:"待ち合わせや会場の案内に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLか短い文章を入力してください",qrTooLong:"QRコードに入れる内容はUTF-8で300バイトまでです。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",intro:"文字や矢印、QRコードを大きく表示します。",localOnly:"完全ローカル処理",
-      savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
+      savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",signalFailed:"合図の変更を保存できませんでした。保存済みの一覧は変わっていません。", savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
       previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"定型文・矢印",quickHint:"入力を置き換え",
       replaceArrow:"{direction}に置き換え",
       rememberQr:"QRの内容を保存",clearQr:"QRだけ消去",qrTemporary:"ページを閉じるか再読み込みすると消えます。",qrCleared:"QRの内容を消去しました",qrStorageUnavailable:"ブラウザーの保存内容を更新できませんでした。開き直すと以前のQRが残っている場合があります。",
@@ -1934,7 +1935,7 @@ module.exports = QRCode;
       tipBrightnessTitle:"画面の明るさ",tipBrightness:"屋外では端末の設定で明るさを調整してください。",
       tipContrastTitle:"文字と背景の色",tipContrast:"文字色は背景に合わせて自動で切り替わります。",tipWakeTitle:"スリープを防ぐ",tipWake:"対応端末では、表示中の「画面維持」でスリープを防げます。",
       stageHint:"画面をタップすると操作ボタンを表示 / 非表示",stagePinnedHint:"操作ボタンを固定中。解除すると自動で隠れます",pinControls:"操作を固定",stageFlash:"点滅切替",fullscreen:"全画面",keepAwake:"画面維持",modeQrStage:"QR表示",modeSteady:"固定表示",modeSlow:"ゆっくり点滅",modeBeacon:"ビーコン",modeSos:"SOS点滅",
-      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するか、定型文・矢印を選びます。定型文や矢印を押すと、入力中の文字は置き換わります。文字と背景色の組み合わせは3件まで保存できます。",
+      helpTitle:"使い方と注意事項",helpUseTitle:"基本操作",helpUse:"文字を入力するか、定型文・矢印を選びます。定型文や矢印を押すと、入力中の文字は置き換わります。文字と背景色の組み合わせは3件まで保存できます。保存や削除に失敗しても、保存済みの一覧は変わりません。",
       helpQrTitle:"QR表示",helpQr:"URLや短い文章を入力します（UTF-8で300バイトまで）。「貼り付け」を押したときだけクリップボードを読み取ります。QRコードは白地に黒で表示し、点滅しません。",
       helpFlashTitle:"点滅について",helpFlash:"光に敏感な方が近くにいるときは、点滅を使わないでください。端末で動きを減らす設定が有効なときは点滅しません。",
       helpPrivacyTitle:"プライバシー",helpPrivacy:"入力内容を外部に送信しません。QRの保存をオフにすると、このページを閉じるか再読み込みするまでだけ使えます。「QRだけ消去」では、ほかの合図は消えません。",
@@ -1950,7 +1951,7 @@ module.exports = QRCode;
       displayMode:"Display mode",colors:["Black","White","Red","Yellow","Green","Blue"],arrows:["Left arrow","Up arrow","Down arrow","Right arrow"],
       helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide controls. Use the top arrows to switch saved signals without flashing or changing the editor. Pin controls and Keep awake reset when you close the display.",
       brandMeta:"For meetups and event signs",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or short message",qrTooLong:"Use up to 300 UTF-8 bytes for a QR code.",qrGenerateError:"Could not generate the QR code. Try shorter content.",intro:"Show text, arrows, or a QR code full screen.",localOnly:"Fully local processing",
-      savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
+      savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",signalFailed:"Could not save this change. Your list of saved signals is unchanged.", savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
       previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signs",quickHint:"Replaces the text",
       replaceArrow:"Replace with {direction}",
       rememberQr:"Keep QR on this device",clearQr:"Clear QR only",qrTemporary:"Cleared when you close or reload this page.",qrCleared:"QR content cleared",qrStorageUnavailable:"Could not update browser storage. The old QR may still appear when you reopen this page.",
@@ -1961,7 +1962,7 @@ module.exports = QRCode;
       tipBrightnessTitle:"Screen brightness",tipBrightness:"Adjust the brightness on your device, especially outdoors.",
       tipContrastTitle:"Text and background",tipContrast:"Text switches between black and white to suit the background.",tipWakeTitle:"Keep awake",tipWake:"On supported devices, Keep awake helps prevent sleep.",
       stageHint:"Tap the screen to show or hide controls",stagePinnedHint:"Controls are pinned. Unpin to resume auto-hide",pinControls:"Pin controls",stageFlash:"Flash mode",fullscreen:"Full screen",keepAwake:"Keep awake",modeQrStage:"QR display",modeSteady:"Steady",modeSlow:"Slow flash",modeBeacon:"Beacon",modeSos:"SOS pattern",
-      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message or tap a preset or arrow to replace the text. You can save up to three messages with their colors.",
+      helpTitle:"How to use & notes",helpUseTitle:"Basic use",helpUse:"Type a message or tap a preset or arrow to replace the text. You can save up to three messages with their colors. Failed saves or deletions leave the saved list unchanged.",
       helpQrTitle:"QR display",helpQr:"Enter a URL or short message (up to 300 UTF-8 bytes). Only Paste reads the clipboard. QR codes stay black on white and never flash.",
       helpFlashTitle:"Flashing light",helpFlash:"Avoid flashing light around people who are sensitive to it. Flashing is disabled when your device requests reduced motion.",
       helpPrivacyTitle:"Privacy",helpPrivacy:"Nothing you enter is uploaded. Turn off QR storage to keep the current QR only until you leave or reload. Clear QR only leaves your other signals alone.",
@@ -2231,11 +2232,24 @@ module.exports = QRCode;
       row.append(apply,remove);els.savedList.append(row);
     }
   }
+  function updateSignals(next){
+    const previous=state.savedSignals;
+    state.savedSignals=next;
+    const saved=saveState();
+    $("signalSaveError").hidden=saved;
+    if(!saved){
+      state.savedSignals=previous;
+      showStatus(t("signalFailed"),"warn");
+      return false;
+    }
+    renderSaved();
+    return true;
+  }
   function saveSignal(){
     const item={message:displayMessage(),color:state.color};
     if(state.savedSignals.some(saved=>saved.message===item.message&&saved.color===item.color)){showStatus(t("alreadySaved"));return;}
     if(state.savedSignals.length>=3){showStatus(t("saveLimit"),"warn");return;}
-    state.savedSignals.push(item);saveState();renderSaved();showStatus(t("savedDone"));
+    if(updateSignals([...state.savedSignals,item]))showStatus(t("savedDone"));
   }
   async function pasteQr(){
     const request=++pasteRequest;
@@ -2482,7 +2496,7 @@ module.exports = QRCode;
   els.saveSignalButton.addEventListener("click",saveSignal);
   els.removeSavedConfirmButton.addEventListener("click",()=>{
     if(pendingSavedRemoval>=0&&pendingSavedRemoval<state.savedSignals.length){
-      state.savedSignals.splice(pendingSavedRemoval,1);saveState();renderSaved();
+      updateSignals(state.savedSignals.filter((_,index)=>index!==pendingSavedRemoval));
     }
     pendingSavedRemoval=-1;dialogOpeners.set(els.removeSavedDialog,els.saveSignalButton);els.removeSavedDialog.close();
   });

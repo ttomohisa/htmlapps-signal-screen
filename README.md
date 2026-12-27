@@ -224,3 +224,7 @@ Licensed under the [MIT License](LICENSE). Starting with v1.1.2, the app include
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard. Review the separate credits and licenses for bundled software or assets.
+
+## v1.1.3
+
+A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.
