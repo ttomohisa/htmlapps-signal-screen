@@ -103,6 +103,10 @@
     .qr-note{margin-top:7px;color:var(--muted);font-size:12px}.qr-note:empty{margin-top:0}.qr-note.error{color:var(--danger)}
     .warning{display:flex;gap:9px;margin-top:12px;padding:10px 11px;border-radius:6px;background:#fff8e8;color:#654500;font-size:12px;line-height:1.55}
     .warning[hidden]{display:none}
+    .editor-warning{align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 10px;overflow-wrap:anywhere}
+    .editor-warning span{flex:1 1 14em;min-width:0}
+    .editor-warning button{color:inherit;white-space:normal;min-height:36px;max-width:100%}
+    #resetSaveError{color:#703400;font-weight:600;overflow-wrap:anywhere}
     .warning svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px}
     .actions{grid-area:actions;align-self:start;min-width:0}
     .action-row{display:flex;gap:10px}
@@ -365,6 +369,10 @@
       <div class="qr-empty" id="qrEmpty" hidden data-i18n="qrEmpty">URLか短い文章を入力してください</div>
     </div>
     <div class="panel-body">
+      <div id="editorSaveError" class="warning editor-warning" hidden>
+        <span role="alert" data-i18n="editorUnsaved">文字や設定の変更が未保存です。ページを閉じる前に再試行してください。</span>
+        <button id="retryEditorSave" class="subtle-button" type="button" data-i18n="retryEditorSave">保存を再試行</button>
+      </div>
       <div class="field" id="messageField">
         <div class="label-row"><label for="messageInput" data-i18n="messageLabel">表示する文字</label><span class="hint" id="charCount">4 / 60</span></div>
         <textarea id="messageInput" maxlength="60" spellcheck="false" aria-describedby="charCount">ここです</textarea>
@@ -549,7 +557,7 @@
 
 <dialog id="resetDialog" aria-labelledby="resetTitle" class="confirmation-dialog">
   <div class="dialog-head"><h2 id="resetTitle" data-i18n="resetTitle">設定をリセットしますか？</h2><button class="dialog-close" type="button" data-close-dialog="resetDialog" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div>
-  <div class="dialog-body"><p data-i18n="resetBody">文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語は変更しません。</p></div>
+  <div class="dialog-body"><p data-i18n="resetBody">文字を「ここです」、背景色を黒、点滅を「なし」に戻し、文字・矢印モードに切り替えます。QRの内容、保存した合図、点滅の確認も消去します。言語は変更しません。</p><p id="resetSaveError" role="alert" hidden></p></div>
   <div class="dialog-actions"><button class="button" type="button" data-close-dialog="resetDialog" data-i18n="cancel">キャンセル</button><button class="button" id="resetConfirmButton" type="button" style="color:var(--danger)" data-i18n="reset">リセット</button></div>
 </dialog>
 
@@ -572,7 +580,7 @@ __QR_CODE_JS__
       displayMode:"表示モード",colors:["黒","白","赤","黄","緑","青"],arrows:["左矢印","上矢印","下矢印","右矢印"],
       helpStageTitle:"表示中の操作",helpStage:"画面をタップすると操作ボタンが出ます。上部の矢印で保存した合図に切り替えられます。切り替えた合図は点滅せず、編集中の文字と色は変わりません。操作の固定と画面維持は表示を閉じると元に戻ります。",
       brandMeta:"待ち合わせや会場の案内に",modeMessage:"文字・矢印",modeQr:"QR",qrLabel:"QRに入れる内容",qrEmpty:"URLか短い文章を入力してください",qrTooLong:"QRコードに入れる内容はUTF-8で300バイトまでです。",qrGenerateError:"QRを生成できませんでした。内容を短くしてください。",intro:"文字や矢印、QRコードを大きく表示します。",localOnly:"完全ローカル処理",
-      savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",signalFailed:"合図の変更を保存できませんでした。保存済みの一覧は変わっていません。", savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
+      savedTitle:"保存した合図",saveSignal:"今の合図を保存",useSaved:"合図を使う",removeSaved:"削除",removeSavedTitle:"保存した合図を削除しますか？",removeSavedBody:"保存した合図を1件削除します。入力中の文字は変わりません。",editorUnsaved:"文字や設定の変更が未保存です。ページを閉じる前に再試行してください。",retryEditorSave:"保存を再試行",resetFailed:"リセットできませんでした。空き容量や保存設定を確認して再試行してください。",signalsChanged:"別のタブで合図が変わりました。一覧を確認し、もう一度操作してください。",resetChanged:"別のタブで保存内容が変わったため、リセットしていません。キャンセルして再読み込みしてください。",signalFailed:"合図の変更を保存できませんでした。保存済みの一覧は変わっていません。", savedDone:"合図を保存しました",alreadySaved:"すでに保存されています",saveLimit:"保存できるのは3件までです",paste:"貼り付け",pasteDone:"QRの内容を貼り付けました",pasteUnavailable:"クリップボードを読み取れません。入力欄に直接貼り付けてください。",pasteEmpty:"クリップボードにテキストがありません",
       previewLabel:"プレビュー",messageLabel:"表示する文字",quickLabel:"定型文・矢印",quickHint:"入力を置き換え",
       replaceArrow:"{direction}に置き換え",
       rememberQr:"QRの内容を保存",clearQr:"QRだけ消去",qrTemporary:"ページを閉じるか再読み込みすると消えます。",qrCleared:"QRの内容を消去しました",qrStorageUnavailable:"ブラウザーの保存内容を更新できませんでした。開き直すと以前のQRが残っている場合があります。",
@@ -599,7 +607,7 @@ __QR_CODE_JS__
       displayMode:"Display mode",colors:["Black","White","Red","Yellow","Green","Blue"],arrows:["Left arrow","Up arrow","Down arrow","Right arrow"],
       helpStageTitle:"Display controls",helpStage:"Tap the screen to show or hide controls. Use the top arrows to switch saved signals without flashing or changing the editor. Pin controls and Keep awake reset when you close the display.",
       brandMeta:"For meetups and event signs",modeMessage:"Text & arrows",modeQr:"QR",qrLabel:"QR content",qrEmpty:"Enter a URL or short message",qrTooLong:"Use up to 300 UTF-8 bytes for a QR code.",qrGenerateError:"Could not generate the QR code. Try shorter content.",intro:"Show text, arrows, or a QR code full screen.",localOnly:"Fully local processing",
-      savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",signalFailed:"Could not save this change. Your list of saved signals is unchanged.", savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
+      savedTitle:"Saved signals",saveSignal:"Save current signal",useSaved:"Use signal",removeSaved:"Remove",removeSavedTitle:"Remove saved signal?",removeSavedBody:"This removes one saved signal. Your current message is not changed.",editorUnsaved:"Your message or settings are unsaved. Retry before leaving this page.",retryEditorSave:"Retry save",resetFailed:"Could not reset. Check available space and storage settings, then retry.",signalsChanged:"Signals changed in another tab. Check the new list and try again.",resetChanged:"Settings changed in another tab. Reset was stopped. Cancel and reload to review the changes.",signalFailed:"Could not save this change. Your list of saved signals is unchanged.", savedDone:"Signal saved",alreadySaved:"Already saved",saveLimit:"You can save up to 3 signals",paste:"Paste",pasteDone:"QR content pasted",pasteUnavailable:"Cannot read the clipboard. Paste directly into the field.",pasteEmpty:"No text on the clipboard",
       previewLabel:"Preview",messageLabel:"Message",quickLabel:"Quick signs",quickHint:"Replaces the text",
       replaceArrow:"Replace with {direction}",
       rememberQr:"Keep QR on this device",clearQr:"Clear QR only",qrTemporary:"Cleared when you close or reload this page.",qrCleared:"QR content cleared",qrStorageUnavailable:"Could not update browser storage. The old QR may still appear when you reopen this page.",
@@ -637,11 +645,14 @@ __QR_CODE_JS__
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let pasteRequest = 0, composingMessage = false;
   let stageSavedIndex = -1, stageFlashOverride = null;
+  const signalColors=new Set(["#101110","#ffffff","#d7261e","#ffd400","#0a7a45","#1769d1"]);
   let state = loadState();
+  let previousEditor = null;
+  let resetSource = null;
   let lang = resolveLanguage(state.language);
   let flashTimer = 0, flashTimeout = 0, wakeLock = null, stageUiTimer = 0, pendingFlash = null;
   let controlsPinned = false, wakeWanted = false, wakeGeneration = 0, wakePending = null;
-  let stageReturnFocus = null, stageBackground = [], stageOverflow = "", stageSession = 0, pendingSavedRemoval = -1;
+  let stageReturnFocus = null, stageBackground = [], stageOverflow = "", stageSession = 0, pendingSavedRemoval = null;
 
   function parseSettings(raw){
     try{
@@ -657,11 +668,14 @@ __QR_CODE_JS__
     const raw=localStorage.getItem(QR_STORAGE_KEY);
     return readQrSettings(raw===null?editor:parseSettings(raw));
   }
+  function readSignals(saved){
+    return Array.isArray(saved.savedSignals)?saved.savedSignals.filter(item=>item&&typeof item.message==="string"&&item.message.trim()&&item.message.length<=60&&signalColors.has(item.color)).slice(0,3).map(item=>({message:item.message,color:item.color})):[];
+  }
   function loadState(){
     try{
       const saved=parseSettings(localStorage.getItem(STORAGE_KEY));
-      const colors=new Set(["#101110","#ffffff","#d7261e","#ffd400","#0a7a45","#1769d1"]);
-      const savedSignals=Array.isArray(saved.savedSignals)?saved.savedSignals.filter(item=>item&&typeof item.message==="string"&&item.message.trim()&&item.message.length<=60&&colors.has(item.color)).slice(0,3).map(item=>({message:item.message,color:item.color})):[];
+      const colors=signalColors;
+      const savedSignals=readSignals(saved);
       const language=["ja","en"].includes(saved.language)?saved.language:DEFAULTS.language;
       return {
         mode:saved.mode==="qr"?"qr":"message",
@@ -676,17 +690,44 @@ __QR_CODE_JS__
     }catch{return {...DEFAULTS,message:translations[resolveLanguage(DEFAULTS.language)].emptyFallback,savedSignals:[]};}
   }
   function hasLegacyQr(editor){return Object.hasOwn(editor,"qrText")||Object.hasOwn(editor,"rememberQr");}
+  function editorFields(source){
+    const {mode,message,color,flash,flashAcknowledged,language}=source;
+    return {mode,message,color,flash,flashAcknowledged,language};
+  }
+  function writeEditor(saved,source,signals,reset=false){
+    // Move legacy QR data before removing it from editor settings.
+    if(hasLegacyQr(saved)&&localStorage.getItem(QR_STORAGE_KEY)===null){
+      localStorage.setItem(QR_STORAGE_KEY,JSON.stringify(readQrSettings(saved)));
+    }
+    const fields=editorFields(source);
+    const editor={...fields,savedSignals:signals};
+    // A color or language change should not replace another tab's newer draft.
+    if(previousEditor&&!reset){
+      for(const key of Object.keys(fields)){
+        if(fields[key]===previousEditor[key]&&Object.hasOwn(saved,key))editor[key]=saved[key];
+      }
+    }
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(editor));
+    previousEditor=fields;
+    $("editorSaveError").hidden=true;
+  }
+  function refreshSignals(signals){
+    if(JSON.stringify(signals)===JSON.stringify(state.savedSignals))return;
+    state.savedSignals=signals;
+    renderSaved();
+  }
   function saveState(){
     try{
       const saved=parseSettings(localStorage.getItem(STORAGE_KEY));
-      // Move legacy QR data before removing it from editor settings.
-      if(hasLegacyQr(saved)&&localStorage.getItem(QR_STORAGE_KEY)===null){
-        localStorage.setItem(QR_STORAGE_KEY,JSON.stringify(readQrSettings(saved)));
-      }
-      const {qrText,rememberQr,...editor}=state;
-      localStorage.setItem(STORAGE_KEY,JSON.stringify(editor));
+      const signals=readSignals(saved);
+      writeEditor(saved,state,signals);
+      refreshSignals(signals);
       return true;
-    }catch{return false;}
+    }catch{
+      $("editorSaveError").hidden=false;
+      showStatus(t("editorUnsaved"),"warn");
+      return false;
+    }
   }
   function saveQr(change){
     try{
@@ -864,7 +905,7 @@ __QR_CODE_JS__
     els.savedList.replaceChildren();
     const entries=state.savedSignals;
     els.saveSignalButton.disabled=entries.length>=3;
-    for(const [index,item] of entries.entries()){
+    for(const item of entries){
       const row=document.createElement("div");row.className="saved-item";
       const apply=document.createElement("button");apply.className="saved-apply";apply.setAttribute("type","button");apply.setAttribute("aria-label",t("useSaved")+": "+item.message);
       const swatch=document.createElement("span");swatch.className="saved-swatch";swatch.style.backgroundColor=item.color;
@@ -876,28 +917,34 @@ __QR_CODE_JS__
       });
       const remove=document.createElement("button");remove.className="saved-remove";remove.setAttribute("type","button");remove.setAttribute("aria-label",t("removeSaved")+": "+item.message);
       remove.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M8 7l1 12h6l1-12M11 10v6M13 10v6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      remove.addEventListener("click",()=>{pendingSavedRemoval=index;openDialog(els.removeSavedDialog,remove);});
+      remove.addEventListener("click",()=>{pendingSavedRemoval=item;openDialog(els.removeSavedDialog,remove);});
       row.append(apply,remove);els.savedList.append(row);
     }
   }
-  function updateSignals(next){
-    const previous=state.savedSignals;
-    state.savedSignals=next;
-    const saved=saveState();
-    $("signalSaveError").hidden=saved;
-    if(!saved){
-      state.savedSignals=previous;
+  function sameSignal(a,b){return a.message===b.message&&a.color===b.color;}
+  function updateSignals(item,remove=false){
+    try{
+      const saved=parseSettings(localStorage.getItem(STORAGE_KEY));
+      const latest=readSignals(saved);
+      const index=latest.findIndex(entry=>sameSignal(entry,item));
+      if(remove?index<0:index>=0||latest.length>=3){
+        refreshSignals(latest);
+        showStatus(t(remove?"signalsChanged":index>=0?"alreadySaved":"saveLimit"),"warn");
+        return false;
+      }
+      const next=remove?latest.filter((_,i)=>i!==index):[...latest,item];
+      writeEditor(saved,state,next);
+      $("signalSaveError").hidden=true;
+      refreshSignals(next);
+      return true;
+    }catch{
+      $("signalSaveError").hidden=false;
       showStatus(t("signalFailed"),"warn");
       return false;
     }
-    renderSaved();
-    return true;
   }
   function saveSignal(){
-    const item={message:displayMessage(),color:state.color};
-    if(state.savedSignals.some(saved=>saved.message===item.message&&saved.color===item.color)){showStatus(t("alreadySaved"));return;}
-    if(state.savedSignals.length>=3){showStatus(t("saveLimit"),"warn");return;}
-    if(updateSignals([...state.savedSignals,item]))showStatus(t("savedDone"));
+    if(updateSignals({message:displayMessage(),color:state.color}))showStatus(t("savedDone"));
   }
   async function pasteQr(){
     const request=++pasteRequest;
@@ -925,7 +972,10 @@ __QR_CODE_JS__
     else showStatus(t("qrStorageUnavailable"),"warn");
   }
   function setColor(color){
-    state.color=color;saveState();
+    state.color=color;saveState();renderColor();
+  }
+  function renderColor(){
+    const color=state.color;
     document.querySelectorAll(".color-button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.color===color)));
     updatePreview();
   }
@@ -934,6 +984,10 @@ __QR_CODE_JS__
   }
   function openDialog(dialog,opener){
     if(dialog.open)return;
+    if(dialog===els.resetDialog){
+      $("resetSaveError").hidden=true;
+      try{resetSource=localStorage.getItem(STORAGE_KEY);}catch{resetSource=undefined;}
+    }
     dialogOpeners.set(dialog,opener);
     if(canFocusDialogTarget(opener))opener.focus({preventScroll:true});
     dialog.showModal();
@@ -1073,11 +1127,28 @@ __QR_CODE_JS__
   }
   function cycleFlash(){if(state.mode==="qr")return;const modes=["steady","slow","beacon","sos"];setFlash(modes[(modes.indexOf(currentStageFlash())+1)%modes.length],{invoker:els.stageFlashButton});scheduleStageUiHide();}
   function resetAll(){
-    state={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language,rememberQr:state.rememberQr};
+    const next={...DEFAULTS,message:t("emptyFallback"),savedSignals:[],language:state.language,rememberQr:state.rememberQr};
+    const error=$("resetSaveError");
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(raw!==resetSource){
+        error.textContent=t("resetChanged");
+        error.hidden=false;
+        return;
+      }
+      writeEditor(parseSettings(raw),next,[],true);
+    }catch{
+      error.textContent=t("resetFailed");
+      error.hidden=false;
+      return;
+    }
+    state=next;
     discardQrText();
     const saved=saveQr("clear");
-    els.messageInput.value=state.message;setColor(state.color);setFlash("steady",{skipConfirm:true});
+    els.messageInput.value=state.message;
+    renderColor();renderFlashButtons();stopFlash();
     renderMode();els.resetDialog.close();
+    $("signalSaveError").hidden=true;
     if(!saved)showStatus(t("qrStorageUnavailable"),"warn");
   }
 
@@ -1141,14 +1212,21 @@ __QR_CODE_JS__
       discardQrText();
     }
   });
+  $("retryEditorSave").addEventListener("click",()=>{
+    if(saveState())(state.mode==="qr"?els.qrInput:els.messageInput).focus();
+  });
+  addEventListener("storage",event=>{
+    if(event.key!==STORAGE_KEY&&event.key!==null)return;
+    if(event.storageArea&&event.storageArea!==localStorage)return;
+    if(els.stage.classList.contains("active"))return;
+    try{refreshSignals(readSignals(parseSettings(localStorage.getItem(STORAGE_KEY))));}catch{}
+  });
   els.saveSignalButton.addEventListener("click",saveSignal);
   els.removeSavedConfirmButton.addEventListener("click",()=>{
-    if(pendingSavedRemoval>=0&&pendingSavedRemoval<state.savedSignals.length){
-      updateSignals(state.savedSignals.filter((_,index)=>index!==pendingSavedRemoval));
-    }
-    pendingSavedRemoval=-1;dialogOpeners.set(els.removeSavedDialog,els.saveSignalButton);els.removeSavedDialog.close();
+    if(pendingSavedRemoval)updateSignals(pendingSavedRemoval,true);
+    pendingSavedRemoval=null;dialogOpeners.set(els.removeSavedDialog,els.saveSignalButton);els.removeSavedDialog.close();
   });
-  els.removeSavedDialog.addEventListener("close",()=>{pendingSavedRemoval=-1;});
+  els.removeSavedDialog.addEventListener("close",()=>{pendingSavedRemoval=null;});
   els.messageModeButton.addEventListener("click",()=>{state.mode="message";saveState();renderMode();});
   els.qrModeButton.addEventListener("click",()=>{state.mode="qr";saveState();renderMode();});
   document.querySelectorAll(".preset,.arrow").forEach(button=>button.addEventListener("click",()=>{

@@ -722,6 +722,51 @@ test('QR deletion reports storage failures without discarding the rest of the ed
 });
 
 
+test('a draft edit preserves signals and unrelated settings from another tab',()=>{
+  const app=setup();
+  const entry={message:'Second tab',color:'#ffd400'};
+  const updated={...persisted(app),color:'#1769d1',savedSignals:[entry]};
+  app.storage.set(storageKey,JSON.stringify(updated));
+  app.input(app.el('messageInput'),'First tab');
+  assert.deepEqual(persisted(app).savedSignals,[entry]);
+  assert.equal(persisted(app).color,updated.color);
+  assert.equal(persisted(app).message,'First tab');
+  app.el('saveSignalButton').click();
+  assert.equal(persisted(app).savedSignals.length,2);
+});
+test('stale removal and reset cannot discard another tab’s changes',()=>{
+  const app=setup('en',{storage:seed({savedSignals:drafts.slice(0,2)})});
+  app.document.querySelector('.saved-remove').click();
+  const updated={...persisted(app),savedSignals:drafts.slice(1)};
+  app.storage.set(storageKey,JSON.stringify(updated));
+  app.el('removeSavedConfirmButton').click();
+  assert.deepEqual(persisted(app).savedSignals,updated.savedSignals);
+  app.el('resetButton').click();
+  app.storage.set(storageKey,JSON.stringify({...updated,message:'Later'}));
+  app.el('resetConfirmButton').click();
+  assert.equal(app.el('resetSaveError').hidden,false);
+  assert.equal(persisted(app).message,'Later');
+  assert.deepEqual(persisted(app).savedSignals,updated.savedSignals);
+});
+test('a failed draft can be retried and a failed reset keeps the editor',()=>{
+  const app=setup();
+  const store=app.globals.localStorage,write=store.setItem;
+  store.setItem=()=>{throw Error('unavailable');};
+  app.input(app.el('messageInput'),'Retry me');
+  assert.equal(app.el('editorSaveError').hidden,false);
+  store.setItem=write;
+  app.el('retryEditorSave').click();
+  assert.equal(app.el('editorSaveError').hidden,true);
+  assert.equal(persisted(app).message,'Retry me');
+  store.setItem=()=>{throw Error('unavailable');};
+  app.el('resetButton').click();
+  app.el('resetConfirmButton').click();
+  assert.equal(app.el('resetDialog').open,true);
+  assert.equal(app.el('resetSaveError').hidden,false);
+  assert.equal(app.el('messageInput').value,'Retry me');
+  assert.equal(persisted(app).message,'Retry me');
+});
+
 test('QR-only writes do not revert newer editor settings from another tab',()=>{
   const app=setup('en',{storage:seed({mode:'qr',qrText:'before'})});
   const newerEditor={...JSON.parse(app.storage.get(storageKey)),message:'Another tab',color:'#1769d1',savedSignals:[{message:'Gate A',color:'#ffd400'}]};

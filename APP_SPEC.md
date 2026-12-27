@@ -2,7 +2,7 @@
 
 ## 1. Product identity
 - **Name:** Signal Screen
-- **Version:** 1.1.3
+- **Version:** 1.1.4
 - **Purpose:** Turn a phone or computer screen into a large, high-contrast visual signal.
 - **Primary users:** People who need a temporary sign for meetups, directions, events, travel, or emergencies.
 - **Release artifacts:** `dist/index.html`, `dist/index.self-extract.html`
@@ -109,3 +109,7 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 ## v1.1.3 — Interaction requirements
 
 A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.
+
+## v1.1.4 — Interaction requirements
+
+Typing or deleting a signal keeps changes made in other tabs. Removal checks the selected text and color again. You can retry unsaved messages and settings, and a failed editor reset keeps your draft visible.
