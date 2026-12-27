@@ -2,7 +2,7 @@
 
 ## 1. Product identity
 - **Name:** Signal Screen
-- **Version:** 1.1.2
+- **Version:** 1.1.3
 - **Purpose:** Turn a phone or computer screen into a large, high-contrast visual signal.
 - **Primary users:** People who need a temporary sign for meetups, directions, events, travel, or emergencies.
 - **Release artifacts:** `dist/index.html`, `dist/index.self-extract.html`
@@ -105,3 +105,7 @@ Current stable Chromium, Firefox, and Safari on desktop/mobile. Core display wor
 - Copy only the public app name, version, build time, variant and source revision when available. If clipboard access fails, offer the same text for manual copying. Never read the clipboard or include file paths or user input in this operation.
 - Test both languages with a keyboard, a narrow viewport and a clean offline browser. Verify the last line of the license is reachable, Escape closes Help and keyboard focus returns to the trigger.
 - Keep `src/app-info.json` aligned with `LICENSE`, the repository configuration and the actual distributed components. The builder reads these files locally through `scripts/expand-app-info.ps1`. Review the original attribution, license, notice, applicable source and distribution terms before changing a component or its recorded digest. Bundled text hashes use UTF-8 without BOM, trimmed and with LF line endings.
+
+## v1.1.3 — Interaction requirements
+
+A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.

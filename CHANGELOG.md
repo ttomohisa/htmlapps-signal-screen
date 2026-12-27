@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3 - 2026-12-27
+
+- A failed save or removal leaves the saved signals unchanged. The current text stays available so you can try again.
+
 ## 1.1.2
 
 - Complete the app’s MIT license with the standard final limitation of liability. Keep the copyright and separate QR library notice unchanged. Earlier release files are unchanged.
